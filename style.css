@@ -6,7 +6,8 @@
 
 :root{--bg:#070d1a;--bg2:#0e1830;--card:rgba(255,255,255,.06);--line:rgba(255,255,255,.12);--ink:#eef2fa;--soft:#a9b4c9;--gold:#ffc83d;--gold2:#f0a020;--teal:#1fa596;--coral:#e0563a}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+/* Platz für die feste Kopfzeile, damit angesprungene Überschriften sichtbar bleiben */
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:800;line-height:1.12;margin:0 0 .4em;letter-spacing:-.01em}
@@ -15,7 +16,7 @@ h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:800;line-height:1.12;mar
 /* Kopfzeile */
 .nav{position:fixed;inset:0 0 auto;z-index:20;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(7,13,26,.55);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:18px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font:800 20px Fraunces,serif}
+.brand{flex:none;display:flex;align-items:center;gap:10px;color:var(--ink);font:800 20px Fraunces,serif}
 .brand img{width:34px;height:34px;border-radius:9px}
 .nav .links{margin-left:auto;display:flex;gap:22px;font-weight:600;font-size:15px}
 .nav .links a{color:var(--soft)}.nav .links a:hover,.nav .links a.on{color:var(--ink);text-decoration:none}
@@ -47,9 +48,9 @@ section.block h2{font-size:clamp(32px,4.5vw,48px)}
 .card p{margin:0;color:var(--soft);font-size:16px}
 
 /* Bildergalerie */
-.gallery{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 22px 22px;margin:0 -22px;scrollbar-width:none}
+.gallery{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:22px;padding:4px 22px 22px;margin:0 -22px;scrollbar-width:none}
 .gallery::-webkit-scrollbar{display:none}
-.shot{flex:0 0 240px;aspect-ratio:9/16;border-radius:24px;overflow:hidden;position:relative;scroll-snap-align:start;box-shadow:0 20px 50px rgba(0,0,0,.45);border:1px solid var(--line)}
+.shot{margin:0;flex:0 0 240px;aspect-ratio:9/16;border-radius:24px;overflow:hidden;position:relative;scroll-snap-align:start;box-shadow:0 20px 50px rgba(0,0,0,.45);border:1px solid var(--line)}
 .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
 .shot:hover img{transform:scale(1.05)}
 .shot figcaption{position:absolute;inset:auto 0 0;padding:60px 18px 18px;background:linear-gradient(transparent,rgba(0,0,0,.85));font:700 19px/1.25 Fraunces,serif}
@@ -83,7 +84,9 @@ footer .links a{color:var(--soft)}footer .links a:hover{color:var(--ink)}
 .doc{max-width:780px;margin:0 auto;padding:10px 22px 90px}
 .doc h2{font-size:28px;margin-top:56px;padding-top:10px}
 .doc h3{font-size:19px;margin:30px 0 6px;font-family:Inter,sans-serif;font-weight:800;letter-spacing:0}
-.doc p,.doc li{color:#d3dbe9}
+.doc p,.doc li{color:#d3dbe9;overflow-wrap:break-word}
+.doc ul{padding-left:22px;margin:.4em 0 1em}.doc li{margin:6px 0}
+.doc .law{color:var(--soft);font-size:15px;border-left:3px solid var(--gold);padding-left:14px}
 .doc .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 26px;margin:22px 0}
 .doc .box p{margin:.2em 0}
 .switch{display:flex;gap:10px;margin-top:22px}
@@ -95,5 +98,14 @@ footer .links a{color:var(--soft)}footer .links a:hover{color:var(--ink)}
  .band{padding:44px 24px}
  .band:after{background:linear-gradient(180deg,rgba(7,13,26,.92),rgba(7,13,26,.8))}
  .shot{flex-basis:200px}
- footer .links{margin-left:0}
+ footer .links{margin-left:0;flex-wrap:wrap}
 }
+/* Kleine Smartphones: nur das App-Symbol statt des Schriftzugs, damit alle Links in die Kopfzeile passen */
+@media (max-width:480px){
+ .nav .wrap{gap:10px;padding:0 16px}
+ .brand{font-size:0;gap:0}
+ .nav .links{gap:4px}.nav .links a{padding:12px 6px}
+}
+@media (max-width:340px){.nav .links{font-size:13px;gap:0}}
+a:focus-visible,.gallery:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
