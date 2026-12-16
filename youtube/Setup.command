@@ -15,7 +15,7 @@ config=$(osascript -e 'POSIX path of (choose file with prompt "Google OAuth Desk
 tmp=$(mktemp -d)
 python3 -m venv "$tmp/env"
 "$tmp/env/bin/python" -m pip install -q google-auth-oauthlib
-if gh variable list -R "$repo" --limit 1000 --json name,value --jq '.[] | select(.name=="YT_MODE") | .value' > "$tmp/mode"; then
+if gh api --paginate "repos/$repo/actions/variables" --jq '.variables[] | select(.name=="YT_MODE") | .value' > "$tmp/mode"; then
   if grep -qi '^live$' "$tmp/mode"; then echo "Live-Betrieb bereits aktiv. Abbruch."; exit 1; fi
 else exit 1; fi
 base="repos/$repo/environments"
