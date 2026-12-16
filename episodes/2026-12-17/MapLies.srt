@@ -1,0 +1,48 @@
+1
+00:00:00,000 --> 00:00:02,560
+Which city lies farther west?
+
+2
+00:00:02,560 --> 00:00:04,320
+Los Angeles sits right on the
+
+3
+00:00:04,320 --> 00:00:05,360
+Pacific.
+
+4
+00:00:05,360 --> 00:00:08,160
+Reno is inland, beyond the mountains.
+
+5
+00:00:08,160 --> 00:00:10,160
+But follow this line straight north
+
+6
+00:00:10,160 --> 00:00:12,000
+from downtown Los Angeles.
+
+7
+00:00:12,000 --> 00:00:14,160
+It misses Reno entirely.
+
+8
+00:00:14,160 --> 00:00:16,120
+Reno is farther west.
+
+9
+00:00:16,120 --> 00:00:17,960
+And so is the Nevada capital,
+
+10
+00:00:17,960 --> 00:00:19,480
+Carson City.
+
+11
+00:00:19,480 --> 00:00:20,960
+Which city fooled you?
+
+12
+00:00:20,960 --> 00:00:23,200
+Comment below and subscribe!
+
