@@ -6,7 +6,9 @@ Der Zweig enthält den Uploader. Die Veröffentlichung bleibt aus, bis der Workf
 
 1. Im [Google Cloud Projekt](https://console.cloud.google.com/apis/library/youtube.googleapis.com) die YouTube Data API v3 aktivieren. In Google Auth Platform die Zielgruppe und OAuth-Einwilligung einrichten. Für Testbetrieb alle beteiligten Google-Konten als Testnutzer hinzufügen. Bei externen Apps im Testmodus laufen Refresh-Tokens typischerweise nach sieben Tagen ab. Für Dauerbetrieb Produktionsstatus und Googles Verifizierungsvorgaben beachten.
 2. Unter [Clients](https://console.cloud.google.com/auth/clients) einen OAuth-Client vom Typ Desktop-App anlegen. Die JSON-Datei als ~/Downloads/youtube-client.json außerhalb des Repositorys speichern. Keine Schlüssel ins Chatfenster oder in Git schreiben.
-3. [GitHub-Umgebung](https://github.com/Guessland2026/guessland/settings/environments) namens youtube anlegen. Deployment ausschließlich vom Branch main zulassen. Änderungen an main und dem Produktionszweig beschränken. Die Videos im öffentlichen Repo sind vor dem geplanten Termin öffentlich abrufbar.
+3. Auf dem Mac mit Python 3.11+ und GitHub CLI genügt nach Schritt 2 ein Doppelklick auf Setup.command im heruntergeladenen youtube-Ordner. Der Assistent richtet main als einzigen Deployment-Branch ein und setzt den Testmodus check. Danach weiter bei Schritt 6. Alternativ manuell wie folgt.
+
+[GitHub-Umgebung](https://github.com/Guessland2026/guessland/settings/environments) namens youtube anlegen. Deployment ausschließlich vom Branch main zulassen. Änderungen an main und dem Produktionszweig beschränken. Die Videos im öffentlichen Repo sind vor dem geplanten Termin öffentlich abrufbar.
 4. Python 3.11 oder neuer und GitHub CLI installieren. Mit einem berechtigten GitHub-Konto anmelden und den geprüften Code lokal ausführen.
 
 ```bash
