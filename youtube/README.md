@@ -20,7 +20,7 @@ python3 -m venv .venv
 
 Dreimal das passende YouTube-Profil auswählen. Das Skript prüft die jeweilige Kanal-ID und schreibt Zugangsdaten direkt als verschlüsselte Umgebungsgeheimnisse YT_GUESSLAND, YT_HISTORYROYALE und YT_MAPLIES. Es braucht nur youtube.upload und youtube.readonly. Bei falschem Konto bricht es ab. Erneut ausführen zur Erneuerung.
 
-5. Nach Codeprüfung den Workflow in den Standardzweig übernehmen. Unter [Actions-Variablen](https://github.com/Guessland2026/guessland/settings/variables/actions) YT_MODE zunächst auf check setzen. Unter Actions den Workflow YouTube Shorts manuell starten. check prüft Dateien, Google-Zugriff und letzte 50 Uploads ohne Veröffentlichung. dry prüft ausschließlich lokal. Ein leerer Wert deaktiviert den Job.
+5. Nach Codeprüfung den Workflow in den Standardzweig übernehmen. Unter [Actions-Variablen](https://github.com/Guessland2026/guessland/settings/variables/actions) YT_MODE zunächst auf check setzen. Der manuelle Lauf prüft nur Dateien und Tests. Der zeitgesteuerte Lauf übernimmt die Einstellung der Repository-Variable. Beide Jobs sind auf öffentliche Repositories und Standard-Linux-Runner beschränkt. check prüft Dateien, Google-Zugriff und letzte 50 Uploads ohne Veröffentlichung. dry prüft ausschließlich lokal. Ein leerer Wert deaktiviert den Job.
 6. [Google-Hinweis zum API-Audit](https://developers.google.com/youtube/v3/docs/videos/insert) beachten. Ungeprüfte neue Projekte können auf private Uploads beschränkt sein. Vor Freischaltung für öffentliche Planung die nötige Prüfung abschließen. Erst dann alternative Uploader für dieselben Slots abschalten und YT_MODE auf live setzen.
 
 ## Täglich

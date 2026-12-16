@@ -1,16 +1,42 @@
 name: YouTube Shorts
 on:
   workflow_dispatch:
+    inputs:
+      episode:
+        description: 'Media test date (YYYY-MM-DD), never publishes'
+        type: string
+        required: true
+        default: '2026-12-17'
   schedule:
     - cron: '35 10,11,16 * * *'
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: youtube-production
   cancel-in-progress: false
 jobs:
+  verify:
+    if: github.event_name == 'workflow_dispatch' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: codex/daily-shorts
+          path: media
+          persist-credentials: false
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+      - run: python3 -m unittest discover -s youtube && python3 -I youtube/publish.py "$DAY"
+        env:
+          DAY: ${{ inputs.episode }}
+          MODE: dry
   upload:
-    if: github.ref == 'refs/heads/main' && vars.YT_MODE != ''
+    permissions:
+      contents: write
+    if: github.event_name == 'schedule' && github.event.repository.private == false && github.ref == 'refs/heads/main' && (vars.YT_MODE == 'check' || vars.YT_MODE == 'live')
     runs-on: ubuntu-latest
     environment: youtube
     timeout-minutes: 25
