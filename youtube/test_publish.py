@@ -26,3 +26,11 @@ class Test(unittest.TestCase):
  def test_lock(self):
     with patch.object(p.subprocess,'run',side_effect=RuntimeError),patch.dict(p.os.environ,GITHUB_REPOSITORY='a/b',GITHUB_SHA='abc'),self.assertRaises(RuntimeError):
         p.reserve('MapLies','2026-12-17')
+ def test_missing_audio(self):
+    info={'streams':[{'codec_type':'video'}]}
+    with patch.object(Path,'is_file',return_value=True),patch.object(p.subprocess,'check_output',return_value=p.json.dumps(info)),self.assertRaises(ValueError):
+        p.check_media(Path(__file__))
+ def test_silence(self):
+    info={'streams':[dict(codec_type='audio',duration=20),dict(codec_type='video',height=1920,width=1080,avg_frame_rate='30/1')],'format':dict(duration=20)}
+    with patch.object(p.subprocess,'check_output',return_value=p.json.dumps(info)),patch.object(p.subprocess,'run',return_value=Mock(stderr='Summary: I: -70.0 LUFS Peak: -90.0 dBFS')),self.assertRaises(ValueError):
+        p.check_media(Path(__file__))
