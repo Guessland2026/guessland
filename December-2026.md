@@ -1,0 +1,24 @@
+# YouTube Shorts · December 2026
+
+Vienna time. Editorial reservations only. Check the current channel inventory, Claude's plans and the upload ledger before production. Dates after Dec 17 are proposed topics, pending fact and rights checks.
+
+| Dec | Guessland 15:00 | Map Lies 21:00 | History Royale 21:00 |
+|---|---|---|---|
+|17|Three flags, Canada to Dominica|Reno vs Los Angeles|Four queens, tile conquest|
+|18|Five capitals of coastal nations|France’s border with Brazil|Roman emperors, rotating gate|
+|19|Three clues, Morocco to Oman|Diomede Islands and the date line|Renaissance painters, pendulum race|
+|20|Flag zoom, stars of Oceania|Spain’s border with Morocco|Scientists, lab grid conquest|
+|21|Capital timer, Baltic to Balkan|Why the Panama Canal runs southeast|Explorers, compass arena|
+|22|Three clues, castles of Europe|Lesotho inside South Africa|Greek gods, lightning slalom|
+|23|Flags with suns, three rounds|Detroit north of Windsor|Pharaohs, Nile floodplain grid|
+|24|Five island capitals|Christmas Island and its nearest coast|Medieval rivals, drawbridge race|
+|25|Three winter landmarks|Alaska across the 180th meridian|Norse myths, ice arena|
+|26|Flag detail, birds beyond parrots|Norway’s border with Russia|Inventors, gear maze|
+|27|Five capitals on rivers|Vienna vs Prague longitude|Ancient cities, expansion grid|
+|28|Three clues, mountain kingdoms|Singapore and the equator|Poets, rotating quill arena|
+|29|Flag zoom, diagonal stripes|What surrounds the Caspian Sea?|Astronomers, orbit obstacle race|
+|30|Five capitals in West Africa|The two sides of Saint Martin|Egyptian gods, temple grid|
+|31|Three clues, Pacific islands|Why Kiritimati celebrates New Year early|Winners’ cup, verified finalists only|
+
+## Editorial test
+Compare a zoomed detail with a full-flag opening, a moving meridian with a static choice, and an early leader with a late comeback. Compare retention and shares per thousand views at matched ages (24 hours and seven days). No performance claim until comparable data exists.
