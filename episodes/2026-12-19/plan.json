@@ -1,0 +1,18 @@
+{
+  "HistoryRoyale": {
+    "person": "Napoleon Bonaparte",
+    "title": "Napoleon Bonaparte | History Royale #shorts",
+    "script": "What lasted longer than Napoleon’s empire? A book of laws. Born on Corsica in 1769, Napoleon rose from army officer to emperor of France. In 1804, he helped turn a patchwork of laws into one civil code. It protected property rights, but gave husbands power over wives. At twenty-four, he made his name at the siege of Toulon. Six years later, he seized power in a coup. His armies swept across Europe, but the invasion of Russia ended in disaster. In 1815, he escaped exile on Elba, returned to France, and lost his final battle at Waterloo. Napoleon died in exile at fifty-one. His code still shapes French law today.",
+    "facts": "1769–1821, aged 51. Civil Code in 1804, Waterloo in 1815.",
+    "references": [
+      "https://www.britannica.com/biography/Napoleon-I",
+      "https://www.britannica.com/topic/Napoleonic-Code"
+    ],
+    "image_credits": "Four original AI illustrations made with OpenAI for History Royale. Artistic interpretations.",
+    "audio": "George, ElevenLabs. Original instrumental beat.",
+    "voice_checked": true,
+    "status": "ready",
+    "timeVienna": "21:00",
+    "date": "2026-12-19"
+  }
+}
