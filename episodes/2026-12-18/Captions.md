@@ -1,4 +1,4 @@
-# 18 December 2026 · Drafts only
+# 18 December 2026 · Ready for Claude · check queue and use next available slot if missed
 
 ## Guessland · 15:00 Vienna
 
