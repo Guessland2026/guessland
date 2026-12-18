@@ -5,7 +5,7 @@ Vienna time. Editorial reservations only. Check the current channel inventory, C
 | Dec | Guessland 15:00 | Map Lies 21:00 | History Royale 21:00 |
 |---|---|---|---|
 |17|Three flags, Canada to Dominica|Reno vs Los Angeles|Four queens, tile conquest|
-|18|Five capitals of coastal nations|France’s border with Brazil|Roman emperors, rotating gate|
+|18|Five capitals of coastal nations|France’s border with Brazil|Roman emperors, rotating gate — all three instrumental drafts, awaiting voice verification|
 |19|Three clues, Morocco to Oman|Diomede Islands and the date line|Renaissance painters, pendulum race|
 |20|Flag zoom, stars of Oceania|Spain’s border with Morocco|Scientists, lab grid conquest|
 |21|Capital timer, Baltic to Balkan|Why the Panama Canal runs southeast|Explorers, compass arena|

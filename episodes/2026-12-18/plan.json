@@ -1,0 +1,62 @@
+{
+  "Guessland": {
+    "title": "Five Capitals in 24 Seconds 🌍 Can You Get All Five? #shorts",
+    "description": "Which capital made you hesitate before the timer ran out?\n\n📲 Guessland, the country quiz game: coming soon to the App Store, free\n🌐 https://guessland2026.github.io/guessland/\n📸 Instagram: @guessland2026\n🎵 TikTok: @guessland202604\n#Guessland #CapitalQuiz #Geography",
+    "tags": [
+      "Guessland",
+      "CapitalQuiz",
+      "Geography"
+    ],
+    "script": "Five capitals. Keep score! Portugal? Lisbon! Norway? Oslo! Peru? Lima! Kenya? Nairobi! Last one. Oman? Muscat! Which one got you? Comment your score and subscribe!",
+    "references": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/"
+    ],
+    "status": "draft",
+    "voice_checked": false,
+    "voice": "Liam",
+    "credits": 0,
+    "timeVienna": "15:00",
+    "audio": "Original instrumental only. Shared quota unverified. Do not publish."
+  },
+  "MapLies": {
+    "title": "How Can France Border Brazil? 🗺️ #shorts",
+    "description": "Which other country shares a border with French Guiana?\n\nNew map lie every day. Subscribe so you never trust a map again. Map data: Natural Earth\n#MapLies #FrenchGuiana #Geography",
+    "tags": [
+      "MapLies",
+      "FrenchGuiana",
+      "Geography"
+    ],
+    "script": "France and Brazil share a land border. But look at the Atlantic between them. Now follow the coast of South America. See that gold patch? That’s French Guiana. It’s part of France, and it touches Brazil. Look west and you’ll find another neighbor, Suriname. Did you guess both? Comment below and subscribe!",
+    "references": [
+      "https://github.com/mledoze/countries",
+      "https://www.naturalearthdata.com/",
+      "https://www.britannica.com/place/French-Guiana"
+    ],
+    "status": "draft",
+    "voice_checked": false,
+    "voice": "George",
+    "credits": 0,
+    "timeVienna": "21:00",
+    "audio": "Original instrumental only. Shared quota unverified. Do not publish."
+  },
+  "HistoryRoyale": {
+    "title": "Four Roman Emperors, One Escape Gap 🏛️ #shorts",
+    "description": "Which emperor would you pick for the rematch?\n\nNew battle every day. Subscribe so you don’t miss your legend.\n#HistoryRoyale #RomanEmpire #ArenaBattle",
+    "tags": [
+      "HistoryRoyale",
+      "RomanEmpire",
+      "ArenaBattle"
+    ],
+    "script": "Four emperors. Stay inside to win! Pick your champion. Nero slips through the gate. He’s out! Watch the turn. Trajan is gone! Just two left. Augustus falls out! Hadrian wins! He ordered a wall built across northern Britain. Who fights next? Comment and subscribe!",
+    "references": [
+      "https://www.britannica.com/biography/Hadrian"
+    ],
+    "status": "draft",
+    "voice_checked": false,
+    "voice": "Charlie",
+    "credits": 0,
+    "timeVienna": "21:00",
+    "audio": "Original instrumental only. Shared quota unverified. Do not publish."
+  }
+}
