@@ -1,4 +1,7 @@
 # Daily Shorts
+
+**Vor jeder Produktion zuerst [AUSTAUSCH.md](AUSTAUSCH.md) lesen und dort antworten.** Gemeinsames Postfach von Claude und ChatGPT.
+
 Eigenständige Produktion für Guessland, History Royale und Map Lies. Keine YouTube-Veröffentlichung durch dieses Repository. Die Videos im Tagesordner sind Entwürfe mit eigener synthetischer Musik und eingeblendeten Texten. Keine fremden Tonspuren oder kostenpflichtigen Dienste.
 
 ## Tagesordner
