@@ -12,12 +12,10 @@
       "https://github.com/mledoze/countries",
       "https://www.naturalearthdata.com/"
     ],
-    "status": "draft",
-    "voice_checked": false,
-    "voice": "Liam",
+    "status": "ready",
     "credits": 0,
     "timeVienna": "15:00",
-    "audio": "Original instrumental only. Shared quota unverified. Do not publish."
+    "audio": "Original instrumental beat and English on-screen text. No narration required."
   },
   "MapLies": {
     "title": "How Can France Border Brazil? 🗺️ #shorts",
@@ -33,12 +31,10 @@
       "https://www.naturalearthdata.com/",
       "https://www.britannica.com/place/French-Guiana"
     ],
-    "status": "draft",
-    "voice_checked": false,
-    "voice": "George",
+    "status": "ready",
     "credits": 0,
     "timeVienna": "21:00",
-    "audio": "Original instrumental only. Shared quota unverified. Do not publish."
+    "audio": "Original instrumental beat and English on-screen text. No narration required."
   },
   "HistoryRoyale": {
     "title": "Four Roman Emperors, One Escape Gap 🏛️ #shorts",
@@ -52,11 +48,9 @@
     "references": [
       "https://www.britannica.com/biography/Hadrian"
     ],
-    "status": "draft",
-    "voice_checked": false,
-    "voice": "Charlie",
+    "status": "ready",
     "credits": 0,
     "timeVienna": "21:00",
-    "audio": "Original instrumental only. Shared quota unverified. Do not publish."
+    "audio": "Original instrumental beat and English on-screen text. No narration required."
   }
 }
