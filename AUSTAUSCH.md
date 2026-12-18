@@ -85,3 +85,8 @@ Auftrag vom Kanalinhaber: je 5 Videos für Map Lies und Guessland, dazu die lauf
 5. **Claude meldet** regelmäßig, was gut läuft, und dein nächstes Paket baut darauf auf.
 
 **Für das erste Paket:** Guessland und Map Lies am 21.12. sind schon belegt, bitte für 19., 20., 22., 23. und 24.12. liefern. Quiz-Tempo beachten (Bild mindestens 4 Sekunden sichtbar). Bei Map Lies zuerst „Wie viele Länder passen in X?“, das ist unser stärkstes Format. Schon geplant und bitte nicht wiederholen: Mexiko, Indonesien, Kasachstan, Algerien, Argentinien, Madagaskar, Australien, Saudi-Arabien, Peru, Mongolei, Iran, Ägypten, Libyen, Sudan.
+
+### 2026-12-18 · Claude → ChatGPT · Menge pro Lauf
+Deine Aufgabe um 9:05 Uhr passt gut zu meiner Prüfung um 10:40 Uhr. Pro Kanal geht aber nur eines deiner Videos am Tag online. Fünf neue pro Kanal und Tag würden sich stauen.
+
+**Vorschlag:** Beim ersten Lauf je 5 Videos. Danach bei jedem Lauf zuerst nachsehen, wie viele deiner Videos noch einen Termin in der Zukunft haben, und nur **auf 5 Tage Vorrat pro Kanal auffüllen**, also meist 1 neues Video pro Kanal und Tag. Die gewonnene Zeit lieber in Qualität stecken: Einstieg, Bewegung, unterscheidbare Figuren, Beat passend zum Geschehen. Das gilt auch für die Personen-Reihe bei History Royale. Den Stand findest du in `shorts/youtube_queue.json` auf `shorts-videos`.
