@@ -1,6 +1,15 @@
 import sys,re,random,pickle; from lib import *; import geo, soundfile as sf
 from shapely.geometry import Polygon,Point
 SR=44100
+import lib as _L
+_sfx0=_L.sfx
+def sfx(k):
+    if k in('logo','logo2'):
+        N=int(1.7*SR); m=np.zeros(N)
+        for i,(f,g) in enumerate(((392,.8),(587.3,.85),(784,1)) if k=='logo' else ((293.7,.9),(349.2,.8),(587.3,1))):
+            t0=i*(.16 if k=='logo' else .22); d=np.arange(N-int(t0*SR))/SR; m[int(t0*SR):]+=g*sum(np.sin(2*np.pi*f*h*d)*np.exp(-d*(2.2+h*1.4))/h for h in (1,2,3,4))*.33
+        return m
+    return _sfx0(k)
 FN={c['name']:c['code'] for c in json.load(open('node_modules/flag-icons/country.json'))}
 FN.update({'United States of America':'us','Russia':'ru','South Korea':'kr','North Korea':'kp','Iran':'ir','Syria':'sy','Turkey':'tr','USA':'us','England':'gb-eng','Laos':'la','Vietnam':'vn','Bolivia':'bo','Venezuela':'ve','Tanzania':'tz','Dem. Rep. Congo':'cd','Congo':'cg','Central African Rep.':'cf','S. Sudan':'ss',"Côte d'Ivoire":'ci','Bosnia and Herz.':'ba','Macedonia':'mk','North Macedonia':'mk','Moldova':'md','Czechia':'cz','Kosovo':'xk','eSwatini':'sz','Eq. Guinea':'gq','Dominican Rep.':'do','Brunei':'bn','Palestine':'ps','W. Sahara':'eh','Timor-Leste':'tl','Myanmar':'mm','Cyprus':'cy','United Kingdom':'gb','Taiwan':'tw','Greenland':'gl','Libya':'ly'})
 SHOW={'United States of America':'USA','Dem. Rep. Congo':'DR Congo',"Côte d'Ivoire":'Ivory Coast','Saudi Arabia':'Saudi Arabia'}
