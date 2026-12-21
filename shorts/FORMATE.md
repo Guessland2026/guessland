@@ -41,3 +41,10 @@ Aufrufe laut vidIQ; Short oder Langvideo ist dort nicht immer erkennbar.
 
 ## Quellen
 Eigene YouTube-Daten (19.12.2026) · [1] [Flags United](https://vidiq.com/youtube-stats/channel/@flagsunitedtv/) (7.12.) · [2] [Map Conquered](https://vidiq.com/youtube-stats/channel/@mapconquered/) (19.12.) · [3] [Ranked Earth](https://vidiq.com/youtube-stats/channel/@rankedearth8/videos/) (9.12.) · [4] [Crazy Marble Race](https://vidiq.com/youtube-stats/channel/@crazymarblerace/) (6.12.)
+
+## Umstellung am 21.12.2026
+- **History Royale:** Arena und Parkour auf Januar verschoben (1 pro Tag), dafür „True or false“ und neu „Which is older?“ (o1 bis o3).
+- **Map Lies:** „fit inside“ vorgezogen, neu: Südamerika, Indien, Kasachstan, Mexiko. Neues Format „Which is farther north?“ (n1 bis n3).
+- **Guessland:** neues Format „Change ONE color“ (c1, c2).
+- **Sparky:** sechs kürzere Fassungen der drei Folgen mit schnellerem Einstieg, keine identischen Datei-Uploads.
+- Werkzeug: `werkzeuge/neu.py`, Schnitt: `werkzeuge/spk.py`.
