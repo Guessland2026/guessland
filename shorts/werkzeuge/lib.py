@@ -2,7 +2,7 @@ import cairocffi as C, numpy as np, subprocess, math, io, os, json, wave
 from PIL import Image, ImageDraw, ImageFont
 import cairosvg
 W,H,FPS=1080,1920,30
-R='/home/claude/guessland/'
+R='/tmp/wk/'
 BR={'ml':dict(a='Map',b='Lies',c=(.39,.85,.78),logo=R+'marke/MapLies_Logo.png',cta='Subscribe for the next lie'),
     'hr':dict(a='History',b='Royale',c=(1,.78,.25),logo=R+'marke/HistoryRoyale_Logo.png',cta='New history every day'),
     'gl':dict(a='Guess',b='land',c=(1,.78,.25),logo=R+'img/icon.png',cta='Subscribe and beat level 3')}

@@ -55,4 +55,15 @@ Eigene YouTube-Daten (19.12.2026) · [1] [Flags United](https://vidiq.com/youtub
 - **Videos ohne Stimme:** eigene, zum Format passende Musik statt des immer gleichen Beats. Vorrat: „GL Musik 1 bis 8“ (Quiz, Arena, Hindernislauf, Landkampf, Ball, Zoom, Duell, Emoji), erstellt mit ElevenMusic Pro. Auflösung bzw. Sieger auf einen Musikakzent legen.
 - **Besser statt mehr:** pro Woche mindestens ein neues Format testen, nach 3 bis 4 Tagen vergleichen, Schwaches streichen.
 
-- Englische Reels mit Sprecherstimme: 20.12. bis 2.1. Erstfassungen, 3. bis 16.1. straffere Zweitfassungen (shorts/reels/en2). Ab 17.1. braucht es neue Reels mit neuer Stimme.
+- Englische Reels mit Sprecherstimme: 20.12. bis 2.1. Erstfassungen, 3. bis 16.1. Wiederholung in Originallänge mit neuen Titeln (shorts/reels/en2). Ab 17.1. braucht es neue Reels mit neuer Stimme.
+
+## Qualitätsstandard ab 21.12.2026 (gilt für alle neuen Videos)
+Gemessene Wiedergabe: „fit inside Africa“ 107 %, „Your world map is lying“ 90 %, Turnier-Runden 82 bis 91 %, dagegen Hindernislauf 55 bis 61 %, Eroberung 63 %, Rennen 54 %. Karten mit klarer Auflösung schlagen lange Simulationen.
+- **Neues Werkzeug `werkzeuge/v2.py`** (Guessland): Karte füllt das ganze Bild, Lösung = Land füllt sich mit seiner Flagge, 3 Stufen, 19 Sekunden, Ende blendet in den Anfang (Schleife). Formate: `z` Zoom, `m` Which country is MISSING?, `g` Which is BIGGER? (wahre Größe).
+- Erstes Bild zeigt sofort Aufgabe und Motiv, kein Vorspann. Kein stehender Abspann, Marke nur klein am Schluss.
+- Wichtiges nur zwischen y=180 und y=1450 (unten und rechts liegt die YouTube-Bedienung). Große Schrift, große Motive.
+- Quizbild mindestens 4 Sekunden vor der Lösung, Lösung mindestens 1,3 Sekunden, Musikakzent auf der letzten Lösung.
+- Lange Simulationen (Hindernislauf, Eroberung, Rennen) nur noch vereinzelt und unter 20 Sekunden.
+- Abwechslung: nie zwei gleiche Formate direkt hintereinander.
+- **Englische Sprecher-Reels:** Länge und Tempo bleiben wie im Original (meist 20 bis 34 Sekunden), nicht kürzen oder beschleunigen, nie Musik.
+- **Idee vom Kanalinhaber:** immer wieder echte Bilder und Ansichten aus der Guessland-App zeigen (Quizfotos, Weltkarte, Spielmodi), mit Bildnachweis.
