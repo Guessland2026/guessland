@@ -170,6 +170,23 @@ def music(key):
             kk=f.split('Musik ')[-1]; y,_=librosa.load(f,sr=SR,mono=False); y=np.atleast_2d(y); m=y.mean(0); h=int(.05*SR); r=np.sqrt(np.array([(m[i:i+2*h]**2).mean() for i in range(0,len(m)-2*h,h)])); db=20*np.log10(r/np.percentile(r,98)+1e-5); on=librosa.onset.onset_strength(y=m,sr=SR,hop_length=512); ot=librosa.times_like(on,sr=SR,hop_length=512); te=np.where(db>-10)[0][-1]*.05; w=(ot>te-1.6)&(ot<te+.1); M[kk[0]+kk[:-4][-1]]=(y.astype('f4'),float(ot[w][np.argmax(on[w])]))
         pickle.dump(M,open(p,'wb'))
     return pickle.load(open(p,'rb'))[key]
+_GR=np.random.default_rng(2).normal(0,1,(H//2+64,W//2+64)).astype('f4')
+def post(buf,i):
+    """einheitlicher Look: weiches Leuchten, Kontrast, warm/blau, feines Korn"""
+    import cv2
+    a=np.frombuffer(buf,np.uint8).reshape(H,W,4)[...,:3]; sm_=cv2.resize(a,(W//4,H//4),interpolation=cv2.INTER_AREA).astype('f4'); lum=sm_.max(2,keepdims=True); br=sm_*np.clip((lum-150)/90,0,1); bl=cv2.GaussianBlur(br,(0,0),7)*.20+cv2.GaussianBlur(br,(0,0),22)*.16; bl=cv2.resize(bl,(W,H),interpolation=cv2.INTER_LINEAR); f=a.astype('f4'); f=255-(255-f)*(255-np.minimum(bl,255))/255
+    f=cv2.LUT(np.clip(f,0,255).astype('u1'),_LUT).astype('f4'); ox,oy=(i*37)%60,(i*53)%60; g=cv2.resize(_GR[oy:oy+H//2,ox:ox+W//2],(W,H),interpolation=cv2.INTER_LINEAR)[...,None]*1.7; o=np.empty((H,W,4),'u1'); o[...,:3]=np.clip(f+g,0,255); o[...,3]=255; return o
+_x=np.arange(256)/255.; _s=_x+.022*np.sin(2*np.pi*(_x-.5))
+_LUT=np.stack([np.clip(_s*1.0+.014*(1-_x),0,1),np.clip(_s,0,1),np.clip(_s*1.02+.012*_x-.004*(1-_x),0,1)],1)[None]*255; _LUT=np.clip(_LUT,0,255).astype('u1')
+STIMME=None; LUECKENMUSIK=False
+def tonspur_stimme(ev,dur):
+    """Sprecher ohne Musik darunter: STIMME=(mp3, [(von,bis,platz_im_video),...]); Effekte leise"""
+    N=int(dur*SR); x=np.zeros(N); f,seg=STIMME; r=subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout; y=np.frombuffer(r,'f4').astype('f8'); y=y/np.abs(y).max()
+    for t,kn,g in ev:
+        z=sfx(kn)*g*(.16 if kn=='tick' else .22); j=int(t*SR); z=z[:max(0,N-j)]; x[j:j+len(z)]+=z
+    for a,b,p in seg:
+        z=y[int(a*SR):int(b*SR)].copy(); n=int(.03*SR); z[:n]*=np.linspace(0,1,n); z[-n:]*=np.linspace(1,0,n); j=int(p*SR); z=z[:N-j]; x[j:j+len(z)]=x[j:j+len(z)]*.45+z*.9
+    return np.stack([x,x])
 def fin(out,dur,frame,ev,T,mk,k,stills):
     XF=.22
     def draw(c,t):
@@ -177,15 +194,23 @@ def fin(out,dur,frame,ev,T,mk,k,stills):
         if t>dur-XF: c.push_group(); frame(c,0.0); c.pop_group_to_source(); c.paint_with_alpha((t-(dur-XF))/XF)
     if stills:
         for i,t in enumerate(stills):
-            s=C.ImageSurface(C.FORMAT_ARGB32,W,H); draw(C.Context(s),t); a=np.frombuffer(bytes(s.get_data()),np.uint8).reshape(H,W,4)[...,2::-1]; Image.fromarray(a).resize((360,640)).save(f'{out[:-4]}_{i}.png')
+            s=C.ImageSurface(C.FORMAT_ARGB32,W,H); draw(C.Context(s),t); s.flush(); a=post(bytes(s.get_data()),i)[...,2::-1]; Image.fromarray(a).resize((540,960),Image.LANCZOS).save(f'{out[:-4]}_{i}.png')
         return
     y,F=music(mk+'AB'[sum(map(ord,k))%2]); N=int(dur*SR); s=int((F-T)*SR); x=np.zeros((2,N)); src=y if y.shape[0]==2 else np.repeat(y,2,0); a=max(0,s); seg=src[:,a:a+N-max(0,-s)]; x[:,max(0,-s):max(0,-s)+seg.shape[1]]=seg; x=x/np.sqrt((x**2).mean()+1e-9)*.12
     for t,kn,g in ev:
         z=sfx(kn)*g*.6; j=int(t*SR); z=z[:N-j]; x[:,j:j+len(z)]+=z
+    if STIMME:
+        m=x.copy(); x=tonspur_stimme(ev,dur)
+        if LUECKENMUSIK: # Musik nur dort, wo niemand spricht
+            y1=np.concatenate([src,src,src],1); a0=max(0,int((F-T)*SR)) if F>T else 0; m=y1[:,a0:a0+N]; m=m/np.sqrt((m**2).mean()+1e-9)*.085; g=np.ones(N)
+            for a_,b_,p in STIMME[1]: g[max(0,int((p-.25)*SR)):int((p+b_-a_+.12)*SR)]=0
+            kk=int(.22*SR); g=np.convolve(g,np.ones(kk)/kk,'same'); g2=np.ones(N)
+            for a_,b_,p in STIMME[1]: g2[max(0,int((p-.02)*SR)):int((p+b_-a_)*SR)]=0
+            x=x+m*g*np.minimum(1,g2+(g<.02))*g2
     fo=int(.25*SR); x[:,-fo:]*=np.linspace(1,.2,fo); x=np.tanh(x*1.05); wav=out[:-4]+'.wav'; sf.write(wav,x.T,SR)
     p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgra','-s',f'{W}x{H}','-r','30','-i','-','-i',wav,'-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-threads','1','-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',out],stdin=subprocess.PIPE)
     S=C.ImageSurface(C.FORMAT_ARGB32,W,H); c=C.Context(S)
-    for i in range(int(dur*30)): c.save(); draw(c,i/30); c.restore(); S.flush(); p.stdin.write(S.get_data())
+    for i in range(int(dur*30)): c.save(); draw(c,i/30); c.restore(); S.flush(); p.stdin.write(post(bytes(S.get_data()),i).tobytes())
     p.stdin.close(); assert p.wait()==0; os.remove(wav); print('fertig',k,flush=True)
 from lib import _lg
 if __name__=='__main__':

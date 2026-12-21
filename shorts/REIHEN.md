@@ -1,11 +1,11 @@
 # Feste Reihen (Stand 21.12.2026)
 
-Vor jedem Lauf lesen. Alles auf Englisch, 9:16, 27 bis 32 Sekunden, Musik + großer Text. Höchste Bildqualität: lieber ein Video weniger als ein mittelmäßiges.
+Vor jedem Lauf lesen. Alles auf Englisch, 9:16. **What if: 50 bis 58 Sekunden. How X lived: 27 bis 32 Sekunden.** Großer Text. Höchste Bildqualität: lieber ein Video weniger als ein mittelmäßiges.
 
 ## 1. Guessland: „WHAT IF …?“
 **Wiedererkennung, nie ändern:** Jedes Video beginnt gleich (`what.py`, Funktion `serie`/`intro`): drehende Erdkugel, großes goldenes „WHAT IF“, darunter das Thema, derselbe Erkennungston, Flug in die Karte. Danach oben die goldene Marke „WHAT IF“.
-**Bauweise:** 4 bis 5 Szenen mit je einer überraschenden Zahl, Kamera auf der Reliefkarte, Zähler, Quelle klein unten. Vorletzte Szene: Wendung. Letzte Szene: Ja/Nein-Frage.
-**Werkzeug:** `werkzeuge/what.py`, neue Folge als eigene Funktion nach dem Muster `city` oder `pollute`.
+**Bauweise:** 9 bis 10 Szenen (je 4 bis 6,8 Sekunden) mit je einer überraschenden Zahl, Kamera auf der Reliefkarte, Zähler, Quelle klein unten. Vorletzte Szene: Wendung. Letzte Szene: Ja/Nein-Frage.
+**Werkzeug:** `werkzeuge/what.py`, neue Folge als eigene Funktion nach dem Muster `city2` oder `pollute2` (nicht die kurzen alten `city`/`pollute`).
 **Erschienen/geplant:** pollution, one city.
 **Themen als Nächstes:** all the ice melted (USGS: ca. 70 m) · Europe were one country · all borders disappeared · the Earth stopped spinning · Africa were one country · everyone lived like in the USA (Ökologischer Fußabdruck) · the Amazon disappeared · the Roman Empire never fell · the USSR never collapsed · every country were the same size · the Sahara were covered in solar panels · there were no oceans · all people moved to Australia · Alaska were still Russian · Pangaea came back.
 
@@ -15,6 +15,19 @@ Vor jedem Lauf lesen. Alles auf Englisch, 9:16, 27 bis 32 Sekunden, Musik + gro�
 **Bilder:** 6 Bilder 2:3 im Stil „cinematic, photorealistic oil painting, warm candle and window light, historically accurate“, gleiche Person in allen Bildern, Kopf in der Bildmitte, oben und unten ruhiger dunkler Bereich, keine Schrift, kein Blut. Jedes Bild ansehen: richtige Szene, Hände, Gesicht, keine falschen Gegenstände.
 **Erschienen/geplant:** Napoleon, Leonardo da Vinci.
 **Als Nächstes:** Albert Einstein · Alexander the Great · Cleopatra · Julius Caesar · Mozart · Genghis Khan · Marie Antoinette · Isaac Newton · Beethoven · Queen Victoria · Nikola Tesla · Van Gogh · Louis XIV · Marie Curie · Charles Darwin · Tutankhamun.
+
+## Fester Stil (von Adrian am 21.12.2026 freigegeben, nicht mehr ändern)
+- **Karten:** Relief-Satellitenbild aus `v3.tex()`: türkis leuchtende Küsten, dunkelblaues Meer, warme Landfarben, ziehende Wolken bei weiter Sicht. Nie flache einfarbige Karten.
+- **Länder:** erhaben mit goldener Kante, Schatten, Flagge mit Relief und Lichtstreif (`raised`).
+- **Farben:** Gold (1, .78, .25) für das Wichtigste, Weiß für den Rest, Grün für Gutes, Korallrot für Schlechtes, Nachtblau als Grund.
+- **Schrift:** Fraunces ExtraBold für große Zeilen (höchstens 2 Zeilen), Inter ExtraBold für Kleines. Weiche Schatten, keine harten Ränder.
+- **Aufbau:** Marke/Titel oben, Motiv in der Mitte, Aussage bei y=1320, Quelle bei y=1500, Logo nur am Schluss.
+- **Look:** `v2.post` (leichtes Leuchten, Kontrast, feines Korn) immer eingeschaltet lassen.
+- **History Royale:** gemalte Bilder im selben Ölgemälde-Stil, Kerzenlicht, schwebender Goldstaub, Uhr oder goldenes Schild.
+
+## Sprecherstimme
+- Stimme: ElevenLabs voice_id `Seca2SXp7hIZ3wdrjhWc`, Modell `eleven_v4`, generations_count 1, Zeilen mit [long pause] trennen. Kosten vorher mit estimate_only prüfen. **Nichts kaufen, kein Mehrverbrauch:** nur wenn `character_limit - character_count` mindestens 1,2-mal so groß ist wie die Schätzung (Guthaben kommt am 16.1.2027 wieder; danach höchstens etwa 2 Folgen-Stimmen pro Lauf, die Guessland-Reels haben Vorrang). Sonst Folge nur mit Musik und Text.
+- Unter der Stimme läuft NIE Musik. `v2.STIMME=(mp3,[(von,bis,platz)])`, Musik nur in den Lücken: `v2.LUECKENMUSIK=True`. Wortzeiten liefert creative_get_flow_run_status.
 
 ## Regeln für beide
 - Jede Zahl und jedes Detail vorher in mindestens einer guten Quelle nachlesen (Seite öffnen, nicht nur Suchtreffer). Unsicheres weglassen oder „reportedly“/Quelle nennen. Keine Erfindungen, keine Politik-Wertung.

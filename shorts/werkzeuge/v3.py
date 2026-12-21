@@ -5,14 +5,16 @@ TX='/home/claude/tex/mpl_toolkits/basemap_data/'; TEX=REL=None; G=None
 def tex():
     global TEX,REL
     if TEX is None:
-        f='/home/claude/tex/tx.npz'
+        f='/home/claude/tex/tx6.npz'
         if not os.path.exists(f):
-            s=cv2.imread(TX+'shadedrelief.jpg'); b=cv2.resize(cv2.imread(TX+'bmng.jpg'),(10800,5400),interpolation=cv2.INTER_CUBIC); e=cv2.resize(cv2.imread(TX+'etopo1.jpg'),(10800,5400),interpolation=cv2.INTER_CUBIC)
-            L=cv2.cvtColor(s,6).astype('f4'); lo=cv2.GaussianBlur(L,(0,0),22); r=np.clip(L/np.maximum(lo,20),.45,1.5)
-            sea=np.full((5400,10800),255,'u1'); [cv2.fillPoly(sea,[np.round(np.stack([(q[:,0]+180)*30,(90-q[:,1])*30],1)).astype('i4')],0) for r_ in geo.load('10m').values() for q in r_ if len(q)>3 and np.ptp(q[:,0])<350]; sea[5100:]=0; sea=(sea/255).astype('f4'); sea=cv2.GaussianBlur(sea,(0,0),1.2)[...,None]
-            land=b.astype('f4')*1.25+18; g=land.mean(2,keepdims=True); land=(g+(land-g)*1.25)*(r[...,None]**1.5); land=land*.8+s.astype('f4')*.22
-            d=cv2.GaussianBlur(cv2.cvtColor(e,6).astype('f4'),(0,0),1.5)[...,None]/255; wat=np.array([92,54,16],'f4')*(.45+1.0*d)+np.array([26,22,4],'f4')*d
-            T=np.clip(land*(1-sea)+wat*sea,0,255).astype('u1'); r=np.where(sea[...,0]>.5,1,r); np.savez(f,T=T,R=np.clip(r*128,0,255).astype('u1'))
+            s=cv2.imread(TX+'shadedrelief.jpg'); L=cv2.cvtColor(s,6).astype('f4'); lo=cv2.GaussianBlur(L,(0,0),22); R=np.clip(L/np.maximum(lo,20),.45,1.5).astype('f4'); del L,lo
+            sea=np.full((5400,10800),255,'u1'); [cv2.fillPoly(sea,[np.round(np.stack([(q[:,0]+180)*30,(90-q[:,1])*30],1)).astype('i4')],0) for r_ in geo.load('10m').values() for q in r_ if len(q)>3 and (np.ptp(q[:,0])<350 or q[:,1].mean()<-60)]; sea[5060:]=0
+            ds=cv2.distanceTransform((sea>128).astype('u1'),cv2.DIST_L2,5); sea=cv2.GaussianBlur((sea/255).astype('f4'),(0,0),1.2)
+            b=cv2.resize(cv2.imread(TX+'bmng.jpg'),(10800,5400),interpolation=cv2.INTER_CUBIC); e=cv2.GaussianBlur(cv2.resize(cv2.imread(TX+'etopo1.jpg',0),(10800,5400),interpolation=cv2.INTER_CUBIC),(0,0),1.5); T=np.empty((5400,10800,3),'u1'); A=lambda *x:np.array(x,'f4')
+            for y in range(0,5400,300):
+                k=slice(y,y+300); r=R[k][...,None]; q=sea[k][...,None]; d=e[k][...,None].astype('f4')/255; land=b[k].astype('f4')*1.25+18; g=land.mean(2,keepdims=True); land=(g+(land-g)*1.25)*r**1.5; land=np.clip(land*.8+s[k].astype('f4')*.22,0,255); g=land.mean(2,keepdims=True); land=(g+(land-g)*1.18)*1.05+A(-6,2,7)
+                c1=np.exp(-ds[k]/3.2)[...,None]; c2=np.exp(-ds[k]/16.)[...,None]; wat=(A(92,54,16)*(.45+d)+A(26,22,4)*d)*1.06+A(150,128,24)*c2*.42+A(205,190,90)*c1*.42; T[k]=np.clip(land*(1-q)+wat*q,0,255)
+            R=np.where(sea>.5,1,R); np.savez(f,T=T,R=np.clip(R*128,0,255).astype('u1')); del b,e,ds,sea,s
         z=np.load(f); TEX,REL=z['T'],z['R']
     return TEX,REL
 def world():
@@ -30,6 +32,17 @@ def raster(c0,ctr,w,ow,oh):
 def surf(a):
     if a.ndim==2: a=np.repeat(a[...,None],3,2)
     b=np.dstack([a,np.full(a.shape[:2],255,'u1')]); b=np.ascontiguousarray(b); s=C.ImageSurface(C.FORMAT_ARGB32,b.shape[1],b.shape[0],data=memoryview(b.reshape(-1)).cast('B') if False else bytearray(b.tobytes()),stride=b.shape[1]*4); return s
+_MN=None
+def micro(B,w,ctr):
+    global _MN
+    k=np.clip((1100-w)/800,0,1)
+    if k<=0: return B
+    if _MN is None:
+        r=np.random.default_rng(8); n=np.zeros((1024,1024),'f4')
+        for sc,a in ((32,1),(16,.7),(8,.5),(4,.35)): q=r.random((1024//sc,1024//sc)).astype('f4'); q=np.pad(q,2,mode='wrap'); n+=cv2.resize(q,None,fx=sc,fy=sc,interpolation=cv2.INTER_CUBIC)[2*sc:2*sc+1024,2*sc:2*sc+1024]*a
+        gx=cv2.Sobel(n,5,1,0)+cv2.Sobel(n,5,0,1); _MN=np.clip(gx/gx.std(),-2.5,2.5)
+    km=w/W; X=((np.arange(W)-W/2)*km+ctr[0])*3.2; Y=((np.arange(H)-CY)*km+ctr[1])*3.2; m=_MN[np.ix_(np.mod(Y,1024).astype(int),np.mod(X,1024).astype(int))] if km*3.2>=1 else cv2.remap(_MN,np.tile(np.mod(X,1023).astype('f4'),(H,1)),np.tile(np.mod(Y,1023).astype('f4')[:,None],(1,W)),cv2.INTER_LINEAR)
+    return np.clip(B.astype('f4')*(1-.10*k*m),0,255).astype('u1')
 class View:
     def __init__(s,n,wmax,wmin,maxd=700,ow=1500,cy=CY,hh=H):
         w=world(); g,c0=geo.shape(w[n],maxd); a,b,c_,d=g.bounds; s.n=n; s.ctr=((a+c_)/2,(b+d)/2); s.need=max((c_-a)/.78,(d-b)/.66); s.c0=c0; s.big=max(geo.polys(g),key=lambda p:p.area); s.rep=s.big.representative_point().coords[0]; s.g=g; s.cy=cy; s.P=[]; W1=s.need*wmax*1.06
@@ -140,7 +153,7 @@ def mapquiz(k,names,mode,hook,o,stills=None):
         if u>Q_[i]: w=w1*(1-.10*back((u-Q_[i])/.5))
         return w,(p[0]+(s.ctr[0]-p[0])*q,p[1]+(s.ctr[1]-p[1])*q)
     def frame(c,t):
-        i=2 if t>=T0[2] else (1 if t>=T0[1] else 0); u=t-T0[i]; rev=u-Q_[i]; s=sc[i]; w,ctr=cam(i,u); f=W/w; A,B=s.bg(w,ctr,st[i]); c.set_source_surface(surf(grade(A,1 if rev<=0 else 1-.35*ease(rev/.4))),0,0); c.paint(); rel=relsurf(B,1.5); QQ=[]
+        i=2 if t>=T0[2] else (1 if t>=T0[1] else 0); u=t-T0[i]; rev=u-Q_[i]; s=sc[i]; w,ctr=cam(i,u); f=W/w; A,B=s.bg(w,ctr,st[i]); c.set_source_surface(surf(grade(A,1 if rev<=0 else 1-.35*ease(rev/.4))),0,0); c.paint(); rel=relsurf(micro(B,w,ctr),1.5); QQ=[]
         for m,ps in s.L:
             Q=[q for q in (pts(z,ctr,f,CY) for z in ps) if q is not None and len(q)>2]
             if not Q: continue

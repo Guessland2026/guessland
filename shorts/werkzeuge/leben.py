@@ -1,5 +1,5 @@
 """History Royale: "How X REALLY lived" - Bilder mit Kamerafahrt, Uhr, grossem Text. Aufruf: leben.py <spec.json> [-s]"""
-import sys,json,random; import v3; from v3 import *; from what import lines,src,sm,lerp
+import sys,json,random; import v2,v3; from v3 import *; from what import lines,src,sm,lerp
 def cover_img(p):
     im=cv2.imread(p); h,w=im.shape[:2]; k=max(W*1.10/w,H*.98/h); return cv2.resize(im,(int(w*k),int(h*k)),interpolation=cv2.INTER_LANCZOS4)
 def clock(c,x,y,hh,r=70):
@@ -27,5 +27,6 @@ def run(sp,out,st=None):
         lines(c,[(x,GOLD if g_ else WHITE) for x,g_ in s['text']],1300,q-.15,82,94)
         if s.get('klein'): text(c,s['klein'],W/2,1300+94*len(s['text'])+4,36,(.86,.84,.80),False,ease((q-.6)/.4),maxw=W-140)
         if i==len(S)-1: b=BR['hr']; wa=tw(c,'History',46); wb=tw(c,'Royale',46); x=W/2-(wa+wb+14)/2; text(c,'History',x,1590,46,align=-1); text(c,'Royale',x+wa+14,1590,46,b['c'],align=-1)
+    if sp.get('stimme'): v2.STIMME=(sp['stimme'],sp['stimme_teile'])
     fin(out,D_,frame,ev,T[-2]+.25,sp.get('musik','4'),sp['id'],[T[i]+min(2.2,S[i]['dauer']*.7) for i in range(len(S))] if st else None)
 if __name__=='__main__': sp=json.load(open(sys.argv[1])); run(sp,f"/home/claude/prod/v3/{sp['id']}.mp4",'-s' in sys.argv)

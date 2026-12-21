@@ -3,7 +3,7 @@
 set -e
 S=$(cd "$(dirname "$0")" && pwd); P=/home/claude/prod; R=$(cd "$S/../.." && pwd)
 mkdir -p $P/v3 /home/claude/gm/Guessland-Musik /home/claude/tex /root/.fonts
-cp $S/*.py $S/*.json $P/; cp $S/musik/*.mp3 /home/claude/gm/Guessland-Musik/; cp $S/schrift/*.ttf /root/.fonts/; fc-cache -f >/dev/null || true
+cp $S/*.py $S/*.json $P/; mkdir -p $P/stimme; cp $S/stimme/*.mp3 $P/stimme/; cp $S/musik/*.mp3 /home/claude/gm/Guessland-Musik/; cp $S/schrift/*.ttf /root/.fonts/; fc-cache -f >/dev/null || true
 fc-list | grep -qi "Inter ExtraBold" || (apt-get install -y fonts-inter >/dev/null 2>&1 || echo "WARNUNG: Schrift Inter fehlt")
 [ -d /home/claude/guessland/marke ] || { mkdir -p /home/claude/guessland; for d in marke img; do git -C $R archive origin/main $d 2>/dev/null | tar -x -C /home/claude/guessland || true; done; }
 cd $P; npm install --silent >/dev/null 2>&1

@@ -1,8 +1,157 @@
-{"id":"h_davinci","titel":["How da Vinci","REALLY lived"],"musik":"4","szenen":[
-{"bild":"img_leo/leo_1.jpg","dauer":3.4,"zeit":"Around 1500","text":[["One of the smartest men ever",0],["lived very differently.",1]]},
-{"bild":"img_leo/leo_2.jpg","dauer":4.4,"zeit":"His clothes","text":[["Bright colours, short tunic:",0],["fashion for much younger men",1]],"klein":"His favourite outfit was unusual for his age"},
-{"bild":"img_leo/leo_3.jpg","dauer":4.8,"zeit":"At the market","text":[["He bought caged birds,",0],["just to set them FREE",1]],"klein":"Told by his biographer Vasari"},
-{"bild":"img_leo/leo_4.jpg","dauer":4.6,"zeit":"His notebooks","text":[["He wrote backwards,",0],["readable only in a mirror",1]],"klein":"He was left-handed, so the ink did not smear"},
-{"bild":"img_leo/leo_5.jpg","dauer":4.4,"zeit":"At night","text":[["He studied dead bodies",0],["to draw how humans work",1]]},
-{"bild":"img_leo/leo_6.jpg","dauer":4.6,"zeit":"His last years","text":[["The King of France",0],["gave him his own castle",1]],"klein":"Clos Lucé, from 1516"},
-{"bild":"img_leo/leo_1.jpg","dauer":3.2,"zeit":"Your turn","text":[["Genius or just weird?",1],["Tell us in the comments!",0]]}]}
+{
+ "id": "h_davinci",
+ "titel": [
+  "How da Vinci",
+  "REALLY lived"
+ ],
+ "musik": "4",
+ "szenen": [
+  {
+   "bild": "img_leo/leo_1.jpg",
+   "dauer": 3.4,
+   "zeit": "Around 1500",
+   "text": [
+    [
+     "One of the smartest men ever",
+     0
+    ],
+    [
+     "lived very differently.",
+     1
+    ]
+   ]
+  },
+  {
+   "bild": "img_leo/leo_2.jpg",
+   "dauer": 4.4,
+   "zeit": "His clothes",
+   "text": [
+    [
+     "Bright colours, short tunic:",
+     0
+    ],
+    [
+     "fashion for much younger men",
+     1
+    ]
+   ],
+   "klein": "His favourite outfit was unusual for his age"
+  },
+  {
+   "bild": "img_leo/leo_3.jpg",
+   "dauer": 4.8,
+   "zeit": "At the market",
+   "text": [
+    [
+     "He bought caged birds,",
+     0
+    ],
+    [
+     "just to set them FREE",
+     1
+    ]
+   ],
+   "klein": "Told by his biographer Vasari"
+  },
+  {
+   "bild": "img_leo/leo_4.jpg",
+   "dauer": 4.6,
+   "zeit": "His notebooks",
+   "text": [
+    [
+     "He wrote backwards,",
+     0
+    ],
+    [
+     "readable only in a mirror",
+     1
+    ]
+   ],
+   "klein": "He was left-handed, so the ink did not smear"
+  },
+  {
+   "bild": "img_leo/leo_5.jpg",
+   "dauer": 4.4,
+   "zeit": "His research",
+   "text": [
+    [
+     "He studied dead bodies",
+     0
+    ],
+    [
+     "to draw how humans work",
+     1
+    ]
+   ]
+  },
+  {
+   "bild": "img_leo/leo_6.jpg",
+   "dauer": 4.6,
+   "zeit": "His last years",
+   "text": [
+    [
+     "The King of France",
+     0
+    ],
+    [
+     "gave him his own castle",
+     1
+    ]
+   ],
+   "klein": "Clos Lucé, from 1516"
+  },
+  {
+   "bild": "img_leo/leo_1.jpg",
+   "dauer": 3.2,
+   "zeit": "Your turn",
+   "text": [
+    [
+     "Genius or just weird?",
+     1
+    ],
+    [
+     "Tell us in the comments!",
+     0
+    ]
+   ]
+  }
+ ],
+ "stimme": "stimme/leo.mp3",
+ "stimme_teile": [
+  [
+   0.1,
+   2.85,
+   0.3
+  ],
+  [
+   3.8,
+   7.35,
+   3.6
+  ],
+  [
+   8.04,
+   11.0,
+   8.0
+  ],
+  [
+   11.84,
+   14.95,
+   12.8
+  ],
+  [
+   15.68,
+   19.0,
+   17.4
+  ],
+  [
+   19.7,
+   22.1,
+   21.8
+  ],
+  [
+   22.7,
+   24.72,
+   26.3
+  ]
+ ]
+}
