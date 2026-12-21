@@ -1,6 +1,6 @@
 # Feste Reihen (Stand 21.12.2026)
 
-Vor jedem Lauf lesen. Alles auf Englisch, 9:16. **What if: 50 bis 58 Sekunden. How X lived: 27 bis 32 Sekunden.** Großer Text. Höchste Bildqualität: lieber ein Video weniger als ein mittelmäßiges.
+Vor jedem Lauf lesen. Alles auf Englisch, 9:16. **Alle Reihen: knapp eine Minute, 50 bis 58 Sekunden.** Großer Text. Höchste Bildqualität: lieber ein Video weniger als ein mittelmäßiges.
 
 ## 1. Guessland: „WHAT IF …?“
 **Wiedererkennung, nie ändern:** Jedes Video beginnt gleich (`what.py`, Funktion `serie`/`intro`): drehende Erdkugel, großes goldenes „WHAT IF“, darunter das Thema, derselbe Erkennungston, Flug in die Karte. Danach oben die goldene Marke „WHAT IF“.
@@ -11,10 +11,16 @@ Vor jedem Lauf lesen. Alles auf Englisch, 9:16. **What if: 50 bis 58 Sekunden. H
 
 ## 2. History Royale: „How X REALLY lived“
 **Wiedererkennung, nie ändern:** `leben.py`: Titel oben weiß/gold, derselbe Erkennungston, zuerst Porträt mit Blick in die Kamera, Uhr oder goldenes Schild, am Ende wieder das Porträt mit einer Frage.
-**Bauweise:** 7 Szenen aus 6 Bildern: Porträt, 5 überraschende Alltagsdetails (Aufstehen, Essen, Kleidung, Marotte, Nacht), Frage. Beschreibung als JSON wie `werkzeuge/nap.json`.
-**Bilder:** 6 Bilder 2:3 im Stil „cinematic, photorealistic oil painting, warm candle and window light, historically accurate“, gleiche Person in allen Bildern, Kopf in der Bildmitte, oben und unten ruhiger dunkler Bereich, keine Schrift, kein Blut. Jedes Bild ansehen: richtige Szene, Hände, Gesicht, keine falschen Gegenstände.
+**Bauweise:** 10 bis 12 Szenen aus 9 bis 10 Bildern: Porträt, 8 bis 9 überraschende Alltagsdetails (Aufstehen, Essen, Kleidung, Arbeit, Marotte, Nacht), Frage. (Napoleon und da Vinci waren noch kürzer.) Beschreibung als JSON wie `werkzeuge/nap.json`.
+**Bilder:** 9 bis 10 Bilder 2:3 im Stil „cinematic, photorealistic oil painting, warm candle and window light, historically accurate“, gleiche Person in allen Bildern, Kopf in der Bildmitte, oben und unten ruhiger dunkler Bereich, keine Schrift, kein Blut. Jedes Bild ansehen: richtige Szene, Hände, Gesicht, keine falschen Gegenstände.
 **Erschienen/geplant:** Napoleon, Leonardo da Vinci.
 **Als Nächstes:** Albert Einstein · Alexander the Great · Cleopatra · Julius Caesar · Mozart · Genghis Khan · Marie Antoinette · Isaac Newton · Beethoven · Queen Victoria · Nikola Tesla · Van Gogh · Louis XIV · Marie Curie · Charles Darwin · Tutankhamun.
+
+## 3. History Royale: „Could you survive 24 hours in …?“
+**Idee:** Der Zuschauer wacht in einer anderen Zeit auf und erlebt einen Tag Stunde für Stunde. Direkte Ansprache mit „you“.
+**Wiedererkennung, nie ändern:** Titel oben „Could you survive / 24 hours in <Ort>?“ (weiß/gold), immer die Uhr, die von 6 AM bis zum nächsten Morgen weiterläuft, derselbe Erkennungston wie bei „How X lived“, dieselbe Figur (junger Mann oder junge Frau aus der jeweiligen Zeit) in allen Bildern, am Ende die Frage „Would you survive? Yes or no?“.
+**Bauweise:** mit `leben.py`, 10 bis 12 Szenen: Aufwachen, Wasser und Waschen, Frühstück, Arbeit, Gefahr, Mittag, Medizin, Unterhaltung, Abendessen, Nacht, Frage. Gefahren andeuten, nichts Blutiges zeigen.
+**Themen:** Ancient Rome · medieval London during the Black Death · Ancient Egypt · a Viking village · Paris in 1789 · the Wild West · Sparta · Edo Japan · the Titanic · Pompeii 79 AD · the Stone Age · a pirate ship · Victorian London · the Aztec capital.
 
 ## Fester Stil (von Adrian am 21.12.2026 freigegeben, nicht mehr ändern)
 - **Karten:** Relief-Satellitenbild aus `v3.tex()`: türkis leuchtende Küsten, dunkelblaues Meer, warme Landfarben, ziehende Wolken bei weiter Sicht. Nie flache einfarbige Karten.
