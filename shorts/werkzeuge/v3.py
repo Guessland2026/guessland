@@ -179,7 +179,7 @@ def mapquiz(k,names,mode,hook,o,stills=None):
     fin(f'{o}/{k}.mp4',DUR,frame,ev,T0[2]+Q_[2],'6' if mode=='zoom' else '8',k,stills)
 def bigger(k,pairs,o,stills=None):
     S=[];
-    MD=lambda n:300 if n in('Norway','Spain','Ecuador','France','New Zealand') else 1500
+    MD=lambda n:300 if n in('Norway','Spain','Ecuador','France','New Zealand','Portugal') else 1500
     for a,b in pairs:
         r=[]
         for n in (a,b): v=View(n,1.6,1.3,MD(n),ow=1300); r.append((n,v,v.g.area))
