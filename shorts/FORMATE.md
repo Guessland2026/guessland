@@ -54,3 +54,5 @@ Eigene YouTube-Daten (19.12.2026) · [1] [Flags United](https://vidiq.com/youtub
 - **Englische Guessland-Reels mit Sprecherstimme:** jeden Tag eines um 16:00 Uhr (Wien), IMMER ohne Musik darunter. Die Stimme muss klar verständlich sein.
 - **Videos ohne Stimme:** eigene, zum Format passende Musik statt des immer gleichen Beats. Vorrat: „GL Musik 1 bis 8“ (Quiz, Arena, Hindernislauf, Landkampf, Ball, Zoom, Duell, Emoji), erstellt mit ElevenMusic Pro. Auflösung bzw. Sieger auf einen Musikakzent legen.
 - **Besser statt mehr:** pro Woche mindestens ein neues Format testen, nach 3 bis 4 Tagen vergleichen, Schwaches streichen.
+
+- Englische Reels mit Sprecherstimme: 20.12. bis 2.1. Erstfassungen, 3. bis 16.1. straffere Zweitfassungen (shorts/reels/en2). Ab 17.1. braucht es neue Reels mit neuer Stimme.
