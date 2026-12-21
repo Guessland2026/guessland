@@ -48,3 +48,9 @@ Eigene YouTube-Daten (19.12.2026) · [1] [Flags United](https://vidiq.com/youtub
 - **Guessland:** neues Format „Change ONE color“ (c1, c2).
 - **Sparky:** sechs kürzere Fassungen der drei Folgen mit schnellerem Einstieg, keine identischen Datei-Uploads.
 - Werkzeug: `werkzeuge/neu.py`, Schnitt: `werkzeuge/spk.py`.
+
+## Feste Regeln (Stand 21.12.2026)
+- **Guessland hat Vorrang:** Reicht die Zeit oder das Upload-Limit nicht für alle Kanäle, kommt Guessland zuerst dran.
+- **Englische Guessland-Reels mit Sprecherstimme:** jeden Tag eines um 16:00 Uhr (Wien), IMMER ohne Musik darunter. Die Stimme muss klar verständlich sein.
+- **Videos ohne Stimme:** eigene, zum Format passende Musik statt des immer gleichen Beats. Vorrat: „GL Musik 1 bis 8“ (Quiz, Arena, Hindernislauf, Landkampf, Ball, Zoom, Duell, Emoji), erstellt mit ElevenMusic Pro. Auflösung bzw. Sieger auf einen Musikakzent legen.
+- **Besser statt mehr:** pro Woche mindestens ein neues Format testen, nach 3 bis 4 Tagen vergleichen, Schwaches streichen.
