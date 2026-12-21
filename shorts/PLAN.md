@@ -16,5 +16,19 @@ Diese Datei nicht kürzen oder ersetzen, nur ergänzen. Alle Aufgaben, die Video
 - Quizvideos mit `werkzeuge/v3.py`: Zoom, Missing, Bigger. Quizbild mindestens 4 Sekunden vor der Lösung. Nie zwei gleiche Formate direkt hintereinander.
 - What if: 20:00 Uhr, 50 bis 58 Sekunden.
 
+## Werkzeug `werkzeuge/v4.py` (seit 22.12.2026, alle Kanäle im gleichen Look)
+Aufruf `python3 v4.py k1 f1 n4` (mit `-s` nur Standbilder), Ergebnis in `/home/claude/prod/v4`. Neue Folgen: in v4.py den passenden Datensatz ergänzen.
+- **Guessland:** `k` Hauptstadt A oder B (CAP, KQ), `f` Whose flag is this? (FQ), dazu `z`, `m`, `g` aus v3 (v3.Z, v3.MI, v3.BI).
+- **Map Lies:** `fit_` Länder passen hinein (FIT), `n`/`e` Farther north, south, west (CT, NQ), `s` Land wandert auf der Karte und zeigt die wahre Größe (SQ).
+- **History Royale:** `o` Which is older (OQ), `t_` True or false mit Zeitstrahl (hr.V), `w` Who am I mit 3 Hinweisen (WQ).
+- Jahreszahlen und Hinweise vorher prüfen. Flächenangaben kommen aus Natural Earth: Libyen, Saudi-Arabien, Jemen und Indonesien weichen ab, dort keine km²-Zahlen zeigen.
+- Titel, Beschreibungen und Tags: die Einträge ab 29.12.2026 in youtube_queue.json als Vorlage nehmen.
+- Feste Plätze (Wien): Guessland 6, 12, 18 Uhr und Reel 16 Uhr, What if 20 Uhr. Map Lies 6 und 18 Uhr. History Royale 12 und 18 Uhr, Personen 15 Uhr.
+- Auffüllen: jeden Montag, immer mindestens 3 Wochen voraus.
+
+## Instagram
+Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Reel mit Sprecherstimme.
+
 ## Verlauf
 - 21.12.2026: Karten mit Auflösung halten 80 bis 107 Prozent, lange Rennen und Eroberungen 54 bis 63 Prozent. Folge: kürzere Kartenquizze, neue Reliefgrafik, neue Reihen „What if“, „How X really lived“, „24 hours in“.
+- 22.12.2026: 95 neue Videos (v4) für 29.12. bis 16.1. eingeplant, 6 neue Formate. Nach 4 Tagen Wiedergabe vergleichen: k, f, s, w sind Tests.
