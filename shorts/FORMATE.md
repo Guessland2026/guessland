@@ -1,5 +1,7 @@
 # Shorts-Formate: was als Nächstes
 
+> Zuerst PLAN.md und REIHEN.md lesen, sie gelten dauerhaft. Beim Neuschreiben dieser Datei diesen Hinweis und den Abschnitt „Qualitätsstandard“ behalten.
+
 Stand: 19.12.2026, ca. 19:40 UTC. Stil: Beat + Text, 9:16.
 
 ## Was bei uns läuft und was nicht
@@ -59,7 +61,7 @@ Eigene YouTube-Daten (19.12.2026) · [1] [Flags United](https://vidiq.com/youtub
 
 ## Qualitätsstandard ab 21.12.2026 (gilt für alle neuen Videos)
 Gemessene Wiedergabe: „fit inside Africa“ 107 %, „Your world map is lying“ 90 %, Turnier-Runden 82 bis 91 %, dagegen Hindernislauf 55 bis 61 %, Eroberung 63 %, Rennen 54 %. Karten mit klarer Auflösung schlagen lange Simulationen.
-- **Neues Werkzeug `werkzeuge/v2.py`** (Guessland): Karte füllt das ganze Bild, Lösung = Land füllt sich mit seiner Flagge, 3 Stufen, 19 Sekunden, Ende blendet in den Anfang (Schleife). Formate: `z` Zoom, `m` Which country is MISSING?, `g` Which is BIGGER? (wahre Größe).
+- **Neues Werkzeug `werkzeuge/v3.py`** (Guessland, Aufruf z. B. `python3 v3.py m1`, neue Ländersätze in v2.py ergänzen): Karte füllt das ganze Bild, Lösung = Land füllt sich mit seiner Flagge, 3 Stufen, 19 Sekunden, Ende blendet in den Anfang (Schleife). Formate: `z` Zoom, `m` Which country is MISSING?, `g` Which is BIGGER? (wahre Größe).
 - Erstes Bild zeigt sofort Aufgabe und Motiv, kein Vorspann. Kein stehender Abspann, Marke nur klein am Schluss.
 - Wichtiges nur zwischen y=180 und y=1450 (unten und rechts liegt die YouTube-Bedienung). Große Schrift, große Motive.
 - Quizbild mindestens 4 Sekunden vor der Lösung, Lösung mindestens 1,3 Sekunden, Musikakzent auf der letzten Lösung.

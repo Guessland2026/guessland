@@ -1,6 +1,6 @@
 # Feste Reihen (Stand 21.12.2026)
 
-Vor jedem Lauf lesen. Alles auf Englisch, 9:16. **Alle Reihen: knapp eine Minute, 50 bis 58 Sekunden.** Großer Text. Höchste Bildqualität: lieber ein Video weniger als ein mittelmäßiges.
+Vor jedem Lauf lesen, zusammen mit PLAN.md. Alles auf Englisch, 9:16. **Alle Reihen: knapp eine Minute, 50 bis 58 Sekunden.** Großer Text. Höchste Bildqualität: lieber ein Video weniger als ein mittelmäßiges.
 
 ## 1. Guessland: „WHAT IF …?“
 **Wiedererkennung, nie ändern:** Jedes Video beginnt gleich (`what.py`, Funktion `serie`/`intro`): drehende Erdkugel, großes goldenes „WHAT IF“, darunter das Thema, derselbe Erkennungston, Flug in die Karte. Danach oben die goldene Marke „WHAT IF“.
