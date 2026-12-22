@@ -4115,5 +4115,30 @@
     "publish_at": "2026-12-24T09:00:00+01:00"
    }
   ]
+ },
+ "sport": {
+  "channel_id": "UCwwDpOrUm5QcwQowzfA7iqw",
+  "authuser": "maplies2026@gmail.com",
+  "windsor_account": "",
+  "videos": [
+   {
+    "video_url": "https://raw.githubusercontent.com/Guessland2026/guessland/e2c2c78a78b064385a09c9791f37da27b76d5fe8/shorts/sport/bolt.mp4",
+    "title": "Usain Bolt: the record nobody can beat ⚡🐐 #shorts",
+    "description": "9.58 seconds. Berlin, 2009. Is Usain Bolt the greatest sprinter ever? Our verdict: yes.\n\nWho is YOUR sport GOAT? Tell us in the comments and subscribe for a new legend every day.\n\n#usainbolt #goat #sports\n\nIllustrations are AI-generated.",
+    "tags": [
+     "usain bolt",
+     "goat",
+     "sports",
+     "athletics",
+     "world record",
+     "100m",
+     "sprint",
+     "olympics",
+     "shorts",
+     "legends"
+    ],
+    "publish_at": "2026-12-23T18:00:00+01:00"
+   }
+  ]
  }
 }

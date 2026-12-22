@@ -51,3 +51,10 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 | Ja/Nein-Weltkarte, z. B. Linksverkehr (v5.py l) | Map Lies | 24.12. | 31.12. | 1 Video, noch 2 bauen |
 | Du wachst hier auf, welches Jahr? (leben.py) | History Royale | folgt | 7 Tage nach Start | noch zu bauen |
 | Eine Flagge ist falsch (v6.py f) | Guessland | 25.12. | 1.1. | 1 Video, noch 2 bauen |
+
+## Sportkanal „GOAT Vault" (seit 23.12.2026, früher „The Streets Will Never Forget")
+- Wunsch von Adrian: beliebter Sport aller Art, 1 Video pro Tag um 18:00 Wien, Warteschlange `sport`. Claude betreut den Kanal allein.
+- Serien: Who is the GOAT? · Top 5 aller Zeiten · Guess the legend · Unglaubliche Rekorde. Jedes Video mit eigenem Urteil und Frage am Ende.
+- Keine Spielszenen, Spielerfotos, Logos oder erkennbaren Gesichter. Bilder gemalt (ChatGPT, Schattenfiguren), Werkzeug `werkzeuge/v8.py`.
+- Zahlen vor dem Bauen prüfen. Saison: Jänner Australian Open, 14.2. Super Bowl, Sommer Frauen-WM.
+- Alle Kanäle: Grafik soll sich laufend weiterentwickeln (mehr Tiefe, Bewegung, 3D-Tests).
