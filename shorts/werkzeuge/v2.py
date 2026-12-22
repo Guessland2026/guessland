@@ -181,7 +181,7 @@ def post(buf,i):
     f=cv2.LUT(np.clip(f,0,255).astype('u1'),_LUT).astype('f4'); ox,oy=(i*37)%60,(i*53)%60; g=cv2.resize(_GR[oy:oy+H//2,ox:ox+W//2],(ow,oh),interpolation=cv2.INTER_LINEAR)[...,None]*1.0; o=np.empty((oh,ow,4),'u1'); o[...,:3]=np.clip(f+g,0,255); o[...,3]=255; return o
 _x=np.arange(256)/255.; _s=_x+.022*np.sin(2*np.pi*(_x-.5))
 _LUT=np.stack([np.clip(_s*1.0+.014*(1-_x),0,1),np.clip(_s,0,1),np.clip(_s*1.02+.012*_x-.004*(1-_x),0,1)],1)[None]*255; _LUT=np.clip(_LUT,0,255).astype('u1')
-STIMME=None; LUECKENMUSIK=False; AKZENT2=None
+STIMME=None; LUECKENMUSIK=False; AKZENT2=None; SONG=None # SONG=Pfad: eigener Titel ab Sekunde 0
 def tonspur_stimme(ev,dur):
     """Sprecher ohne Musik darunter: STIMME=(mp3, [(von,bis,platz_im_video),...]); Effekte leise"""
     N=int(dur*SR); x=np.zeros(N); f,seg=STIMME; r=subprocess.run(['ffmpeg','-v','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout; y=np.frombuffer(r,'f4').astype('f8'); y=y/np.abs(y).max()
@@ -199,7 +199,9 @@ def fin(out,dur,frame,ev,T,mk,k,stills):
         for i,t in enumerate(stills):
             s,c=surf(); draw(c,t); s.flush(); a=post(bytes(s.get_data()),i)[...,2::-1]; Image.fromarray(a).resize((540,960),Image.LANCZOS).save(f'{out[:-4]}_{i}.png')
         return
-    y,F=music(mk+'AB'[sum(map(ord,k))%2]); N=int(dur*SR); s=int((F-T)*SR); x=np.zeros((2,N)); src=y if y.shape[0]==2 else np.repeat(y,2,0); a=max(0,s); seg=src[:,a:a+N-max(0,-s)]; x[:,max(0,-s):max(0,-s)+seg.shape[1]]=seg
+    if SONG: y=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',SONG,'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,'f4').reshape(-1,2).T; F=T
+    else: y,F=music(mk+'AB'[sum(map(ord,k))%2])
+    N=int(dur*SR); s=int((F-T)*SR); x=np.zeros((2,N)); src=y if y.shape[0]==2 else np.repeat(y,2,0); a=max(0,s); seg=src[:,a:a+N-max(0,-s)]; x[:,max(0,-s):max(0,-s)+seg.shape[1]]=seg
     if AKZENT2: # lange Videos ohne Stimme: nach dem ersten Akzent weich in das Musikende uebergehen, Schlussakzent bei AKZENT2
         s2=int((F-AKZENT2)*SR); z=np.zeros((2,N)); sg=src[:,max(0,s2):max(0,s2)+N-max(0,-s2)]; z[:,max(0,-s2):max(0,-s2)+sg.shape[1]]=sg; tt=np.arange(N)/SR; u=np.clip((tt-(T+1.6))/.9,0,1); x=x*np.cos(u*np.pi/2)+z*np.sin(u*np.pi/2)
     x=x/np.sqrt((x**2).mean()+1e-9)*.12
