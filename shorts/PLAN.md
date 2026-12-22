@@ -55,6 +55,7 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 ## Sportkanal „GOAT Vault" (seit 23.12.2026, früher „The Streets Will Never Forget")
 - Wunsch von Adrian: beliebter Sport aller Art, 1 Video pro Tag um 18:00 Wien, Warteschlange `sport`. Claude betreut den Kanal allein.
 - Serien: Who is the GOAT? · Top 5 aller Zeiten · Guess the legend · Unglaubliche Rekorde. Jedes Video mit eigenem Urteil und Frage am Ende.
+- Themen und Reihenfolge: Abschnitt „GOAT Vault: Themenplan bis Februar 2027“ weiter unten. Die Bau-Aufgabe hält sich daran.
 - Keine Spielszenen, Spielerfotos, Logos oder erkennbaren Gesichter. Bilder gemalt (ChatGPT, Schattenfiguren), Werkzeug `werkzeuge/v8.py`.
 - Zahlen vor dem Bauen prüfen. Saison: Jänner Australian Open, 14.2. Super Bowl, Sommer Frauen-WM.
 - Alle Kanäle: Grafik soll sich laufend weiterentwickeln (mehr Tiefe, Bewegung, 3D-Tests).
@@ -65,7 +66,7 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 ## Qualitätsregeln (wöchentlich ergänzt, alle Bau-Aufgaben halten sich daran)
 - Jede Woche muss die Qualität sichtbar steigen, ohne dass Adrian es sagt (Auftrag 23.12.2026).
 
-### GOAT Vault: Themenplan bis 31.1.2027 (2 pro Tag, 12:00 Legende/Rekord, 18:00 Duell/Quiz)
+## GOAT Vault: Themenplan bis Februar 2027 (2 pro Tag, 12:00 Legende/Rekord, 18:00 Duell/Quiz)
 Die Bau-Aufgabe nimmt je Woche die nächsten noch fehlenden Themen der Reihe nach. Alle Zahlen vorher prüfen.
 
 - 24.–31.12. „Die Größten“: Michael Phelps · Messi oder Ronaldo · Roger Federer · Jordan oder LeBron · Muhammad Ali · Guess the legend 1 · Michael Schumacher · Hamilton oder Schumacher · Pelé · Djokovic, Federer oder Nadal · Serena Williams · Guess the legend 2 · Top 5 Rekorde, die vielleicht nie fallen · Top 5 Sportmomente · Lionel Messi · Wer ist der GOAT aller Sportarten? (Abstimmung)
