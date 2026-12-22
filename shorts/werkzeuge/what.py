@@ -257,7 +257,165 @@ def pollute2(st=None):
         if i==9: lines(c,[('What should change FIRST?',GOLD),('Tell us in the comments',WHITE)],1320,q+.1,80,90); v2.brand(c,1590)
     O=.8; pl=lambda i,d=.2: TT[i]+O+d; v2.LUECKENMUSIK=True; v2.STIMME=('stimme/w1.mp3',[(.1,2.1,.35),(3.2,7.45,pl(3)),(8.18,11.9,pl(4,.4)),(12.58,16.2,pl(5,.4)),(17.1,18.9,pl(7)),(19.7,21.04,pl(9))])
     serie('/home/claude/prod/v3/w1.mp4',TT[-1],frame,ev,TT[7]+.1,'4','w1b',st and [2.6,6.5,12.5,18.2,24.5,31,37,42.5,48,54],[('we keep polluting',WHITE),('like this?',WHITE)],15,15)
+ICE=(.62,.9,1); _HO=None
+def hoehen():
+    """Anstieg in m, ab dem eine Stelle vom Meer erreicht wird (bild/hoehe.png, siehe hoehe.py) und flacher Schelf (ETOPO1-Farben)"""
+    global _HO
+    if _HO is None:
+        e=cv2.imread('bild/hoehe.png',0); b=cv2.imread(v3.TX+'etopo1.jpg'); _HO=(cv2.GaussianBlur(e,(0,0),.8),cv2.GaussianBlur(b[...,2],(0,0),1.2))
+    return _HO
+class Flut(Cam):
+    """Kamera, bei der das Meer steigen (lev>0) oder fallen (lev<0) kann"""
+    def __init__(s,c0,ctr,w,shelf=False):
+        super().__init__(c0,ctr,[w]); rw=w*1.1; n,m=1500,2850; k=rw/n; X,Y=np.meshgrid(ctr[0]+(np.arange(n)-n/2)*k,ctr[1]+(np.arange(m)-m/2)*k); rho=np.sqrt(X*X+Y*Y)+1e-6; cc=2*np.arcsin(np.clip(rho/2/6371,0,1)); f0=math.radians(c0[1]); y=-Y
+        la=np.degrees(np.arcsin(np.clip(np.cos(cc)*math.sin(f0)+y*np.sin(cc)*math.cos(f0)/rho,-1,1))); lo=c0[0]+np.degrees(np.arctan2(X*np.sin(cc),rho*math.cos(f0)*np.cos(cc)-y*math.sin(f0)*np.sin(cc))); E,S=hoehen(); rm=lambda B,q: cv2.remap(B,(((lo+180)%360)*q-.5).astype('f4'),((90-la)*q-.5).astype('f4'),cv2.INTER_CUBIC,borderMode=cv2.BORDER_WRAP)
+        h=rm(E,12).astype('f4')/2; A,R=s.R[0][2:]; h=h+(R.astype('f4')/128-1)*9+(noise(m,n,26,31)-.5)*7*np.clip(h/12,0,1); sea=((A[...,0].astype('i4')-A[...,2])>22).astype('u1'); s.sea=cv2.GaussianBlur(sea.astype('f4'),(0,0),1); s.h=h; s.sh=(rm(S,15).astype('f4') if shelf else None); s.lat=la.astype('f4'); s.gl=1; s.w0=rw; s.ctr0=ctr
+    def M(s,w,ctr): k=(s.w0/1500)*(W/w); return np.float32([[k,0,W/2+(s.ctr0[0]-ctr[0])*W/w-k*750],[0,k,CY+(s.ctr0[1]-ctr[1])*W/w-k*1425]])
+    def wp(s,B,w,ctr): return cv2.warpAffine(B,s.M(w,ctr),(W,H),borderMode=cv2.BORDER_REPLICATE)
+    def bild(s,w,ctr,lev,t=0):
+        A=s.at(w,ctr).astype('f4'); se=s.wp(s.sea,w,ctr)[...,None]
+        if lev>0:
+            d=lev-s.wp(s.h,w,ctr); m=np.clip(d/2.2+.5,0,1)[...,None]*(1-se); dd=np.maximum(d,0)[...,None]; wat=np.array([150,92,28],'f4')*1.0+np.array([75,95,40],'f4')*np.exp(-dd/9)+A*.10; g=np.exp(-(d/3.2)**2)[...,None]*(1-se)*min(1,lev/8)*s.gl; A=A*(1-m)+wat*m; A=A+np.array([190,170,70],'f4')*g*.75
+        elif lev<0:
+            sh=s.wp(s.sh,w,ctr); lim=lerp(236,158,sm(-lev/125)); m=np.clip((sh-lim)/7,0,1)[...,None]*se*np.clip(-lev/12,0,1); r=(sh/200)[...,None]; tun=np.array([74,122,118],'f4')*(.75+.5*noise_(w,ctr))[...,None]*r**.3; g=np.exp(-((sh-lim)/6)**2)[...,None]*se*.35; A=A*(1-m)+tun*m+np.array([190,170,70],'f4')*g*(1-m)
+        return A
+_NN=None
+def noise_(w,ctr):
+    global _NN
+    if _NN is None: _NN=noise(2048,2048,240,41)*.6+noise(2048,2048,40,42)*.4
+    k=2048/8000*w/W; M=np.float32([[k,0,1024+ctr[0]*.256-k*W/2],[0,k,1024+ctr[1]*.256-k*CY]]); return cv2.warpAffine(_NN,M,(W,H),flags=cv2.INTER_LINEAR|cv2.WARP_INVERSE_MAP,borderMode=cv2.BORDER_REFLECT)
+def pegel(c,v,vmax,a=1,x0=905,y0=470,h=700,einh='m',vz='+'):
+    """Wasserstandsanzeige rechts"""
+    w_=112; c.push_group(); rr(c,x0,y0,w_,h,40); c.set_source_rgba(.02,.05,.13,.80); c.fill_preserve(); c.save(); c.clip(); Y=y0+h-26-(h-110)*abs(v)/vmax if vz=='+' else y0+84+(h-110)*abs(v)/vmax
+    for k,al in ((0,.5),(1,.9)):
+        c.new_path(); c.move_to(x0,y0+h)
+        for X in range(x0,x0+w_+8,8): c.line_to(X,Y+k*7+6*math.sin(X/22+_T[0]*3+k*1.6))
+        c.line_to(x0+w_,y0+h); c.close_path(); g=C.LinearGradient(0,Y,0,y0+h); g.add_color_stop_rgba(0,.35,.85,1,al); g.add_color_stop_rgba(1,.02,.25,.55,al); c.set_source(g); c.fill()
+    for j in range(1,10): yy=y0+84+(h-110)*j/10; c.move_to(x0+8,yy); c.line_to(x0+(40 if j==5 else 26),yy); c.set_source_rgba(1,1,1,.7); c.set_line_width(4); c.stroke()
+    c.restore(); rr(c,x0,y0,w_,h,40); c.set_source_rgb(*GOLD); c.set_line_width(5); c.stroke(); s=f'{vz}{abs(int(round(v)))} {einh}'; w2=tw(c,s,64)+44; X=min(x0+w_/2,W-28-w2/2); y=max(y0+44,min(Y,y0+h-30)); rr(c,X-w2/2,y-48,w2,92,30); c.set_source_rgba(.02,.05,.13,.95); c.fill_preserve(); c.set_source_rgb(*GOLD); c.set_line_width(4); c.stroke(); text(c,s,X,y+21,64,GOLD); c.pop_group_to_source(); c.paint_with_alpha(a)
+_T=[0]
+def stadt(c,x,y,s,q,qs,seite=1,size=48):
+    """Stadt-Nadel, die ab qs versinkt"""
+    if q<=0: return
+    a=ease(q/.35); u=sm((q-qs)/.7); 
+    if u>0:
+        for k in range(3):
+            r=((q-qs)*.55+k/3)%1; c.new_path(); c.save(); c.translate(x,y); c.scale(1,.5); c.arc(0,0,10+70*r,0,7); c.restore(); c.set_source_rgba(.75,.95,1,(1-r)*.9*u); c.set_line_width(5); c.stroke()
+    c.push_group(); hh=64*a+(1-a)*160; yy=y+u*46; c.save(); c.rectangle(0,0,W,y+6+(200 if u==0 else 0)); c.clip(); c.move_to(x,yy); c.line_to(x,yy-hh); c.set_source_rgb(1,1,1); c.set_line_width(7); c.stroke(); c.new_path(); c.arc(x,yy-hh,20,0,7); c.set_source_rgb(*((1,.35,.28) if u>0 else GOLD)); c.fill_preserve(); c.set_source_rgb(1,1,1); c.set_line_width(5); c.stroke(); c.restore()
+    al=-1; tx=x+34 if seite>0 else x-34-tw(c,s,size,False); 
+    for d,b in ((12,.14),(7,.3)): font(c,False,size); c.move_to(tx,y-46); c.text_path(s); c.set_source_rgba(0,.01,.05,b); c.set_line_width(d*2); c.set_line_join(C.LINE_JOIN_ROUND); c.stroke()
+    text(c,s,tx,y-46,size,(.6,.92,1) if u>.5 else WHITE,False,align=-1); c.pop_group_to_source(); c.paint_with_alpha(a)
+def ice(st=None):
+    D=[5.6,5.4,6.0,6.0,5.4,5.4,5.8,5.4,6.2,4.2]; TT=zeit(D); wd=world(); rnd=random.Random(4)
+    C0=[(-38,36),(-83,29),(6,51),(105,29),(-57,-6),(135,-27),(0,-90),None,(-172,62),(-38,36)]; w0=Flut(C0[0],(0,0),12600); K=[w0]+[Flut(C0[i],(0,0),w_) for i,w_ in ((1,2700),(2,2300),(3,5200),(4,5600),(5,5600))]+[Flut(C0[6],(700,0),7900),None,Flut(C0[8],(480,0),5600,True),w0]
+    WS=[(12300,11700),(2450,2150),(2150,1950),(4900,4500),(5300,4700),(5200,4900),(7500,7000),None,(5200,4700),(12200,11700)]
+    XY=lambda i,lo,la,w,ctr=(0,0): (lambda z:(W/2+(z[0]-ctr[0])*W/w,CY+(z[1]-ctr[1])*W/w))(geo.laea(np.array([[lo,la]],'f8'),*C0[i])[0])
+    def laender(i,names,all_=False):
+        L=[]
+        for m,r in wd.items():
+            if m=='Antarctica' or (names and m not in names): continue
+            for q in r:
+                if len(q)<(4 if names else 40): continue
+                la,lo=math.radians(q[:,1].mean()),math.radians(q[:,0].mean()-C0[i][0]); f0=math.radians(C0[i][1])
+                if math.sin(f0)*math.sin(la)+math.cos(f0)*math.cos(la)*math.cos(lo)<.2: continue
+                z=geo.laea(q,*C0[i])
+                if np.abs(np.diff(z,axis=0)).max()<900: L.append((m,z))
+        return L
+    GR={i:laender(i,None) for i in (1,2,3,4,5)}
+    # Lichter in den Ebenen Chinas, die ueberflutet wuerden
+    E,_=hoehen(); LI=[]; k3=K[3]
+    from shapely.geometry import Polygon,Point
+    cn=Polygon(max(wd['China'],key=len)).buffer(0)
+    while len(LI)<620:
+        lo,la=rnd.uniform(110,123),rnd.uniform(21,41.5); e=E[int((90-la)*12),int((lo+180)*12)]/2
+        if e<66 and (rnd.random()<.25 or la>28) and cn.contains(Point(lo,la)): z=geo.laea(np.array([[lo,la]]),*C0[3])[0]; LI.append((z[0],z[1],e,rnd.uniform(1.6,4.2),rnd.uniform(0,6.3)))
+    K[5].gl=.35; SCH=[(rnd.uniform(0,6.28),rnd.uniform(1650,2500),rnd.uniform(9,30),rnd.uniform(0,2.6),rnd.uniform(0,6.28),rnd.randrange(5,8)) for _ in range(90)]; nz=noise(H,W,300,51); nf=noise(H,W,36,52); yy,xx=np.mgrid[0:H,0:W].astype('f4'); ge=noise(H,W,330,61)*1.0+np.abs(noise(H,W,150,62)-.5)*1.1+np.abs(noise(H,W,60,63)-.5)*.55+noise(H,W,16,64)*.10; gx,gy=np.gradient(cv2.GaussianBlur(ge,(0,0),1.4)); li=np.clip(.62-(gx+gy)*26,.18,1.35)[...,None]; he=np.clip((ge-ge.min())/(ge.max()-ge.min()),0,1)[...,None]; FE=(np.array([62,92,112],'f4')*(1-he)+np.array([120,150,172],'f4')*he)*li
+    SCHIFF=[(-46,1.2),(-49.8,-.4),(-51.6,-1.6),(-54.6,-2.3),(-57,-2.7),(-59.6,-3.3)]; WEG=[(-178,66.2),(-174,65.6),(-170.5,65.4),(-167,65.2),(-163,65),(-158,65)]
+    ev=[(t,'whoosh',.7) for t in TT[1:-1]]+[(TT[i]+a,'boom',.45) for i,a in ((1,2.2),(2,2.4),(3,2.4),(4,1.6),(5,1.8),(6,1.2))]+[(TT[7]+2.9,'ding',.8),(TT[8]+3.2,'ding',.9)]
+    def grenzen(c,i,w,ctr,a):
+        f=W/w
+        for m,z in GR[i]:
+            P=pts(z,ctr,f,CY)
+            if P is not None and len(P)>2: allp(c,[P]); c.set_line_join(C.LINE_JOIN_ROUND); c.set_source_rgba(1,1,1,a); c.set_line_width(2.4); c.stroke()
+    def erhaben(c,i,n,code,w,ctr,q,weg):
+        """Land steigt auf und versinkt ab weg"""
+        P=[p for p in (pts(z,ctr,W/w,CY) for m,z in GR2[i] if m==n) if p is not None and len(p)>2 and max(np.ptp(p[:,0]),np.ptp(p[:,1]))>6]
+        if not P or q<=0: return
+        u=sm((q-weg)/1.5); c.push_group(); raised(c,P,code,None,.5*back(q/.4)*(1-u),0,(.5,.5,.5),1,(q-.3)/.8); c.pop_group_to_source(); c.paint_with_alpha(1-u)
+        if u>0: allp(c,P); c.set_source_rgba(.75,.95,1,.75*u); c.set_line_width(5); c.set_dash([16,12]); c.stroke(); c.set_dash([])
+    GR2={2:laender(2,('Netherlands','Denmark')),3:laender(3,('Bangladesh',)),5:laender(5,('Australia',))}
+    def frame(c,t):
+        t=min(t,TT[-1]-.001); i=max(j for j in range(10) if t>=TT[j]); q=t-TT[i]; _T[0]=t; p=q/D[i]
+        if i!=7: w=math.exp(lerp(math.log(WS[i][0]),math.log(WS[i][1]),sm(p*.5)*2)); ctr=(700 if i==6 else 480 if i==8 else 0,0)
+        lev=70*sm((q-.9)/3.4) if i==0 else 70*sm((q-1.3)/2.3) if i in(1,2,3,4,5) else 0
+        if i in(0,9):
+            if i==9: lev=35+35*math.sin(q*1.7-1.57)
+            A=w0.bild(w,ctr,lev); la=w0.wp(w0.lat,w,ctr); wh=np.clip((A.min(2)-120)/60,0,1)*((la>59)|(la<-60)); k=sm((q-1.5)/3) if i==0 else lev/70; A=A*(1-(wh*k*.62)[...,None])+np.array([70,92,112],'f4')*(wh*k*.5)[...,None]; A=A+np.array([90,60,20],'f4')*(wh*(1-k)*(.5+.5*math.sin(t*5)))[...,None]; A=clouds(A*VIG,t,w,ctr,.4)
+        elif i==6:
+            A=K[6].at(w,ctr).astype('f4'); r=np.sqrt((xx-W/2+700*W/w)**2+(yy-CY)**2)*w/W; lim=lerp(3100,-900,sm((q-.7)/4.2)); fld=(lim-r)/520+(nz-.5)*2.6+(nf-.5)*.8; wh=1-K[6].wp(K[6].sea,w,ctr); eis=np.clip(fld*4,0,1); L=A.mean(2,keepdims=True)/255; fels=FE; rand=np.exp(-(fld*2.2)**2)*wh; g=(wh*(1-eis))[...,None]; Eis=np.clip(A*.35+np.array([225,205,178],'f4')*(.52+.22*nf[...,None]),0,250); A=A*(1-wh[...,None])+Eis*wh[...,None]; A=A*(1-g)+fels*g+np.array([210,170,60],'f4')*rand[...,None]*.75; A=A*np.clip(VIG,0,1)
+        elif i==7:
+            e=sm(q/.5); A=globe(-40+q*95,12,lerp(500,405,e),W/2,CY-40); k=sm((q-.6)/3.6)
+        elif i==8: lev=-125*sm((q-.6)/2.2); A=K[8].bild(w,ctr,lev)*VIG
+        else: A=K[i].bild(w,ctr,lev)*VIG
+        c.set_source_surface(surf(np.ascontiguousarray(np.clip(A,0,255).astype('u1'))),0,0); c.paint()
+        if i in GR: grenzen(c,i,w,ctr,.42 if i!=1 else .5)
+        if i==1:
+            for n,lo,la,qs,s_ in (('New Orleans',-90.07,29.95,1.5,1),('Charleston',-79.93,32.78,1.8,1),('Orlando',-81.38,28.54,2.4,-1),('Miami',-80.2,25.76,2.0,-1),('Houston',-95.37,29.76,1.9,-1)):
+                x,y=XY(1,lo,la,w)
+                if 40<x<W-40: stadt(c,x,y,n,q-.4,qs,s_,44)
+        if i==2:
+            erhaben(c,2,'Netherlands','nl',w,ctr,q-.4,1.9); erhaben(c,2,'Denmark','dk',w,ctr,q-.7,2.0)
+            for n,lo,la,qs,s_ in (('London',-.12,51.5,2.4,-1),('Venice',12.33,45.43,2.2,-1)): x,y=XY(2,lo,la,w); stadt(c,x,y,n,q-.9,qs,s_,50)
+        if i==3:
+            for x,y,e,z,ph in LI:
+                X,Y=W/2+x*W/w,CY+y*W/w; an=ease((q-.2-ph*.1)/.4)*(1-sm((lev-e+3)/7)); fl=.75+.25*math.sin(q*6+ph)
+                if an>0: g=C.RadialGradient(X,Y,0,X,Y,z*3.2); g.add_color_stop_rgba(0,1,.93,.6,an*fl); g.add_color_stop_rgba(.3,1,.75,.25,.55*an*fl); g.add_color_stop_rgba(1,1,.6,.1,0); c.set_source(g); c.new_path(); c.arc(X,Y,z*3.2,0,7); c.fill()
+            erhaben(c,3,'Bangladesh','bd',w,ctr,q-.4,2.0)
+            for n,lo,la,qs,s_ in (('Shanghai',121.47,31.23,1.7,-1),('Beijing',116.4,39.9,2.6,-1)): x,y=XY(3,lo,la,w); stadt(c,x,y,n,q-.7,qs,s_,46)
+        if i==4:
+            u=sm((q-2.2)/2.9)*(len(SCHIFF)-1.001); j=int(u); PS=[XY(4,a,b,w) for a,b in SCHIFF]; X=lerp(PS[j][0],PS[j+1][0],u-j); Y=lerp(PS[j][1],PS[j+1][1],u-j); a=ease((q-1.9)/.4)
+            for n,lo,la,qs,s_ in (('Belém',-48.5,-1.45,1.6,-1),('Manaus',-60.02,-3.1,2.3,-1)): x,y=XY(4,lo,la,w); stadt(c,x,y,n,q-.4,qs,s_,48)
+            if a>0:
+                c.push_group(); c.move_to(*PS[0]); [c.line_to(*P) for P in PS[1:j+1]]; c.line_to(X,Y); c.set_source_rgba(1,1,1,.8); c.set_line_width(5); c.set_dash([4,16]); c.set_line_cap(C.LINE_CAP_ROUND); c.stroke(); c.set_dash([]); c.save(); c.translate(X,Y-8+4*math.sin(q*5)); c.rotate(.06*math.sin(q*4)); c.scale(1.5,1.5)
+                c.move_to(-30,0); c.line_to(30,0); c.line_to(20,16); c.line_to(-22,16); c.close_path(); c.set_source_rgb(.45,.24,.10); c.fill_preserve(); c.set_source_rgb(1,.9,.7); c.set_line_width(2.5); c.stroke(); c.move_to(0,0); c.line_to(0,-58); c.set_source_rgb(.9,.8,.6); c.set_line_width(4); c.stroke(); c.move_to(-4,-54); c.line_to(-4,-8); c.line_to(-32,-8); c.close_path(); c.set_source_rgb(1,1,1); c.fill(); c.move_to(4,-50); c.curve_to(26,-40,28,-20,24,-8); c.line_to(4,-8); c.close_path(); c.set_source_rgb(*GOLD); c.fill(); c.restore(); c.pop_group_to_source(); c.paint_with_alpha(a)
+        if i==5:
+            erhaben(c,5,'Australia','au',w,ctr,q-.2,.9)
+            x,y=XY(5,142.4,-34.6,w); r=ease((q-3)/.6)
+            if r>0: c.new_path(); c.arc(x,y,92*r+5*math.sin(q*5),0,7); c.set_source_rgba(*GOLD,.95); c.set_line_width(8); c.stroke(); soft(c,'New sea',x-60,y+170,54,GOLD,False)
+            for j in range(5):
+                a=back((q-.9-j*.12)/.35); X=250+j*145; Y=520; u=sm((q-2.6-j*.12)/.5) if j<4 else 0; col=[lerp(b,d,u) for b,d in zip((1,1,1),(.25,.72,1))] if j<4 else GOLD
+                if q>.9+j*.12: c.save(); c.translate(X,Y); c.scale(max(.01,a),max(.01,a)); [(c.new_path(),c.arc(0,-46,21,0,7),rr(c,-29,-20,58,74,24),c.set_source_rgba(0,0,.05,.5),c.set_line_width(12),c.stroke()) for _ in (0,)]; c.new_path(); c.arc(0,-46,21,0,7); c.set_source_rgb(*col); c.fill(); rr(c,-29,-20,58,74,24); c.fill(); c.restore()
+        if i==6:
+            for an,R,z,s,ro,n in SCH:
+                u=(q-1.0-s)/2.6
+                if 0<u<1:
+                    r=(R+900*u)*W/w; X,Y=W/2-700*W/w+r*math.cos(an),CY+r*math.sin(an); c.save(); c.translate(X,Y); c.rotate(ro+u); al=min(1,u*6)*(1-u)
+                    for dx,co in ((5,(.05,.18,.32)),(0,(.93,.98,1))): c.new_path(); [c.line_to(dx+z*(.75+.35*math.sin(b*2.3+ro))*math.cos(b*6.283/n),dx+z*(.75+.35*math.sin(b*2.3+ro))*math.sin(b*6.283/n)) for b in range(n)]; c.close_path(); c.set_source_rgba(*co,al); c.fill()
+                    c.restore()
+        if i==7:
+            x,y=W/2,CY-40; R=lerp(500,405,sm(q/.5))+34; c.new_path(); c.arc(x,y,R,0,7); c.set_source_rgba(.02,.05,.13,.75); c.set_line_width(30); c.stroke(); c.new_path(); c.arc(x,y,R,-math.pi/2,-math.pi/2+2*math.pi*max(.002,k)); c.set_source_rgb(*GOLD); c.set_line_width(22); c.set_line_cap(C.LINE_CAP_ROUND); c.stroke(); s_=f'{int(5000*k):,} years'; w2=800; rr(c,x-w2/2,y-105,w2,190,60); c.set_source_rgba(.02,.05,.13,.82); c.fill_preserve(); c.set_source_rgb(*GOLD); c.set_line_width(5); c.stroke(); soft(c,s_,x,y+34,122,GOLD)
+        if i==8:
+            PS=[XY(8,a,b,w,(480,0)) for a,b in WEG]; u=sm((q-2.6)/2.8); n=13; a0=ease((q-.5)/.4)
+            for lo,la,s_ in ((-190,67.5,'ASIA'),(-152,66.2,'ALASKA')): x,y=XY(8,lo,la,w,(480,0)); c.push_group(); soft(c,s_,max(170,min(W-330 if s_=='ALASKA' else W,x)),y-60,66,WHITE,False); c.pop_group_to_source(); c.paint_with_alpha(a0)
+            for b in range(int(n*u)+1):
+                if u<=0: break
+                v_=min(b/n,u)*(len(PS)-1.001); j=int(v_); X=lerp(PS[j][0],PS[j+1][0],v_-j); Y=lerp(PS[j][1],PS[j+1][1],v_-j); dy=9 if b%2 else -9; c.save(); c.translate(X,Y+dy); c.scale(1.7,1); c.new_path(); c.arc(0,0,7,0,7); c.restore(); c.set_source_rgba(.02,.03,.08,.6); c.set_line_width(5); c.stroke_preserve(); c.set_source_rgb(*GOLD); c.fill()
+        if i in(0,1,2,3,4): pass
+        topbar(c); bottom(c); lines(c,[('What if all the ice',WHITE),('on Earth melted?',ICE)] if i<7 or i==9 else [('But here is',WHITE),('the twist!',GOLD)],238,(q if i==7 else 9) if i>=7 else t+.5,84,96)
+        if i==0: pegel(c,lev,75,ease((q-1.1)/.4)); lines(c,[('The sea would rise',WHITE),(f'about {int(round(lev))} metres',GOLD)],1330,q-1.2,84,92); src(c,'About 230 feet · USGS')
+        if i==1: lines(c,[('Florida? GONE.',(1,.5,.4)),('And the whole US Atlantic coast',WHITE)],1320,q-.2,88,90); src(c,'National Geographic')
+        if i==2: lines(c,[('The Netherlands: under water',WHITE),('Most of Denmark too',(1,.5,.4))],1320,q-.2,78,90); src(c,'London and Venice as well · National Geographic')
+        if i==3: lines(c,[(f'{int(600*ease((q-.1)/3.2))} million people in China',GOLD),('and ALL of Bangladesh flooded',WHITE)],1320,q-.2,78,90); src(c,'Land they live on today · National Geographic')
+        if i==4: lines(c,[('The Amazon would become',WHITE),('a giant bay of the ocean',ICE)],1320,q-.2,80,90); src(c,'“Atlantic inlet” · National Geographic')
+        if i==5: lines(c,[('Australia gets a NEW sea, but loses',WHITE),('the coast where 4 in 5 live',(1,.5,.4))],1320,q-.2,78,90); src(c,'Much of the coastal strip · National Geographic')
+        if i==6: pegel(c,58*ease((q-.2)/4.4),75,ease((q-.5)/.4)); lines(c,[('Antarctica alone',WHITE),(f'holds {int(round(58*ease((q-.2)/4.4)))} m of sea level',ICE)],1320,q-.2,82,90); src(c,'Rock shown simplified · NSIDC')
+        if i==7: lines(c,[('It would take more than',WHITE),('5,000 years to melt it all',GREEN)],1330,q-.3,80,90); src(c,'Estimate by some scientists · National Geographic')
+        if i==8: pegel(c,lev,140,ease((q-.3)/.4),vz='-'); lines(c,[('The sea was once 125 m lower:',WHITE),('you could WALK to America',GREEN)],1320,q-.2,76,90); src(c,'From Asia, about 20,000 years ago · USGS, NPS')
+        if i==9: lines(c,[('Would YOUR home be under water?',GOLD),('Yes or no? Comment!',WHITE)],1330,q+.2,76,90); v2.brand(c,1590)
+    v2.AKZENT2=TT[9]+.8+.3 # Guthaben fuer Stimme fehlte: nur Musik und Text
+    serie('/home/claude/prod/v3/w3.mp4',TT[-1],frame,ev,TT[7]+.1,'4','w3',st and [x if isinstance(x,(int,float)) else TT[x[0]]+x[1] for x in [2.6,5.2,(1,1.6),(1,4.6),(2,1.9),(2,5),(3,1.9),(3,4.8),(4,2.2),(4,4.9),(5,1.0),(5,4.6),(6,2.2),(6,5),(7,3),(8,1.0),(8,5.4),(9,2)]],[('all the ice on Earth',WHITE),('melted?',ICE)],-35,55)
 if __name__=='__main__':
     st='-s' in sys.argv
     if 'w1' in sys.argv: pollute2(st)
     if 'w2' in sys.argv: city2(st)
+    if 'w3' in sys.argv: ice(st)

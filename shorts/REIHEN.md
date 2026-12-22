@@ -6,8 +6,11 @@ Vor jedem Lauf lesen, zusammen mit PLAN.md. Alles auf Englisch, 9:16. **Alle Rei
 **Wiedererkennung, nie ändern:** Jedes Video beginnt gleich (`what.py`, Funktion `serie`/`intro`): drehende Erdkugel, großes goldenes „WHAT IF“, darunter das Thema, derselbe Erkennungston, Flug in die Karte. Danach oben die goldene Marke „WHAT IF“.
 **Bauweise:** 9 bis 10 Szenen (je 4 bis 6,8 Sekunden) mit je einer überraschenden Zahl, Kamera auf der Reliefkarte, Zähler, Quelle klein unten. Vorletzte Szene: Wendung. Letzte Szene: Ja/Nein-Frage.
 **Werkzeug:** `werkzeuge/what.py`, neue Folge als eigene Funktion nach dem Muster `city2` oder `pollute2` (nicht die kurzen alten `city`/`pollute`).
-**Erschienen/geplant:** pollution, one city.
-**Themen als Nächstes:** all the ice melted (USGS: ca. 70 m) · Europe were one country · all borders disappeared · the Earth stopped spinning · Africa were one country · everyone lived like in the USA (Ökologischer Fußabdruck) · the Amazon disappeared · the Roman Empire never fell · the USSR never collapsed · every country were the same size · the Sahara were covered in solar panels · there were no oceans · all people moved to Australia · Alaska were still Russian · Pangaea came back.
+**Erschienen/geplant:** pollution, one city, all the ice melted (28.12.).
+**Themen als Nächstes:** Europe were one country · all borders disappeared · the Earth stopped spinning · Africa were one country · everyone lived like in the USA (Ökologischer Fußabdruck) · the Amazon disappeared · the Roman Empire never fell · the USSR never collapsed · every country were the same size · the Sahara were covered in solar panels · there were no oceans · all people moved to Australia · Alaska were still Russian · Pangaea came back.
+
+**Bausteine in `what.py`:** `Flut` (Meer steigt oder fällt auf der Reliefkarte, Höhen aus `bild/hoehe.png`), `pegel` (Wasserstandsanzeige), `stadt` (Stadt-Nadel, die versinken kann). Folgen ohne Stimme: `v2.AKZENT2` setzen, sonst endet die Musik nach 45 Sekunden. Nach dem Rendern Lautheit messen und auf -14 LUFS nachstellen.
+**Kartenfehler behoben (22.12.2026):** In der Grundkarte fehlte ganz Russland (als Meer gezeichnet). `v3.tex()` ist korrigiert. Die Folgen one city und pollution gibt es korrigiert als `whatif_onecity_v2.mp4` und `whatif_pollution_v2.mp4`; ob sie die eingeplanten Fassungen ersetzen, entscheidet Adrian.
 
 ## 2. History Royale: „How X REALLY lived“
 **Wiedererkennung, nie ändern:** `leben.py`: Titel oben weiß/gold, derselbe Erkennungston, zuerst Porträt mit Blick in die Kamera, Uhr oder goldenes Schild, am Ende wieder das Porträt mit einer Frage.

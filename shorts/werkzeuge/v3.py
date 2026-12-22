@@ -2,13 +2,17 @@ import sys,random; import cv2; from lib import *; import geo, v2
 from v2 import FN,SHOW,Z,MI,BI,fflag,path,fin,ring,LV,LC,Q_,A_,T0,DUR,CY
 from shapely.geometry import Polygon,Point
 TX='/home/claude/tex/mpl_toolkits/basemap_data/'; TEX=REL=None; G=None
+def ring_x(q):
+    """Laengen eines Rings; Ringe ueber die Datumsgrenze (Russland, Fidschi) werden abgewickelt und zweimal gezeichnet"""
+    if np.ptp(q[:,0])<350 or q[:,1].mean()<-60: return [q[:,0]]
+    x=np.where(q[:,0]<0,q[:,0]+360,q[:,0]); return [x,x-360]
 def tex():
     global TEX,REL
     if TEX is None:
-        f='/home/claude/tex/tx6.npz'
+        f='/home/claude/tex/tx7.npz'
         if not os.path.exists(f):
             s=cv2.imread(TX+'shadedrelief.jpg'); L=cv2.cvtColor(s,6).astype('f4'); lo=cv2.GaussianBlur(L,(0,0),22); R=np.clip(L/np.maximum(lo,20),.45,1.5).astype('f4'); del L,lo
-            sea=np.full((5400,10800),255,'u1'); [cv2.fillPoly(sea,[np.round(np.stack([(q[:,0]+180)*30,(90-q[:,1])*30],1)).astype('i4')],0) for r_ in geo.load('10m').values() for q in r_ if len(q)>3 and (np.ptp(q[:,0])<350 or q[:,1].mean()<-60)]; sea[5060:]=0
+            sea=np.full((5400,10800),255,'u1'); [cv2.fillPoly(sea,[np.round(np.stack([(x+180)*30,(90-q[:,1])*30],1)).astype('i4')],0) for r_ in geo.load('10m').values() for q in r_ if len(q)>3 for x in ring_x(q)]; sea[5060:]=0
             ds=cv2.distanceTransform((sea>128).astype('u1'),cv2.DIST_L2,5); sea=cv2.GaussianBlur((sea/255).astype('f4'),(0,0),1.2)
             b=cv2.resize(cv2.imread(TX+'bmng.jpg'),(10800,5400),interpolation=cv2.INTER_CUBIC); e=cv2.GaussianBlur(cv2.resize(cv2.imread(TX+'etopo1.jpg',0),(10800,5400),interpolation=cv2.INTER_CUBIC),(0,0),1.5); T=np.empty((5400,10800,3),'u1'); A=lambda *x:np.array(x,'f4')
             for y in range(0,5400,300):
