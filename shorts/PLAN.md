@@ -61,3 +61,6 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 - Stil fest (Adrian, 23.12.): IMMER der gezeichnete Comic-Stil (dicke Konturen, klar als Zeichnung erkennbar), mehrere Bilder je Folge, immer der eine berühmte Moment (z. B. Bolt neben der 9.58-Uhr). Keine Fotos, keine Logos.
 - Kanal-Song für jede Folge: shorts/sport/goat_theme.mp3 („Champion's Rally", instrumental), in v8.py über v2.SONG.
 - 2 Videos pro Tag (12:00 und 18:00 Wien), viele Rekorde und Fakten.
+
+## Qualitätsregeln (wöchentlich ergänzt, alle Bau-Aufgaben halten sich daran)
+- Jede Woche muss die Qualität sichtbar steigen, ohne dass Adrian es sagt (Auftrag 23.12.2026).
