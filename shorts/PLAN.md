@@ -74,3 +74,9 @@ Die Bau-Aufgabe nimmt je Woche die nächsten noch fehlenden Themen der Reihe nac
 - 10.–16.1. „Winter und Comebacks“: Mikaela Shiffrin · Shiffrin oder Stenmark · Marcel Hirscher · Hirscher oder Stenmark · Hermann Maier (Comeback) · Guess the legend 5 · Niki Lauda (Comeback) · Senna oder Schumacher · Marit Bjørgen · Top 5 Comebacks · Lindsey Vonn · Federer oder Nadal · Tom Brady (Karriere) · Guess the legend 6
 - 17.–31.1. „Australian Open“: Novak Djokovic · Djokovic oder Federer · Rafael Nadal · Nadal oder Djokovic auf Sand · Steffi Graf · Graf oder Serena · Rod Laver · Top 5 Tennis-Rekorde · Margaret Court · Guess the legend (Tennis) 1 · Andre Agassi (Comeback) · Sampras oder Federer · Martina Navratilova · Längstes Match der Geschichte · Carlos Alcaraz · Alcaraz oder Sinner · Björn Borg · Borg oder McEnroe · Venus und Serena · Top 5 Grand-Slam-Momente · Jannik Sinner · Guess the legend (Tennis) 2 · Monica Seles · Jugend-Rekorde · Ashleigh Barty · Aufschlag-Tempo-Vergleich · Thomas Muster · Tennis-GOAT (Abstimmung) · Guess the legend (Tennis) 3 · Australian-Open-Rekorde
 - 1.–14.2. „Super Bowl“ (14.2.): NFL-Legenden, Brady, Mahomes, Rice, Montana, Super-Bowl-Rekorde; dazu weiter gemischte Duelle.
+
+## GOAT Vault: Tagesplan und Trends (Stand 23.12.2026)
+- Verbindlicher Tagesplan bis 16.1.: shorts/sport/plan.json (Datum, Uhrzeit, Thema). Er geht dem Wochenplan oben vor.
+- YouTube-Shorts zurzeit (Suche „sports shorts", diese Woche): Ranking-Videos, Respekt-Momente, Überraschungen („unterschätzt"), Vergleiche, Fan-Momente zum Lachen. Einbauen als Top-5, Respekt-Momente, Tempo- und Größenvergleiche.
+- Jetzt aktuell: Darts-WM bis 3.1., Vierschanzentournee 29.12.–6.1., Handball-WM ab 13.1.
+- Jeden Mittwoch (Qualitäts-Aufgabe): Trends neu ansehen und noch nicht gebaute Themen in plan.json bei Bedarf tauschen.
