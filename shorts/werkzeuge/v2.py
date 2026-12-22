@@ -171,11 +171,14 @@ def music(key):
         pickle.dump(M,open(p,'wb'))
     return pickle.load(open(p,'rb'))[key]
 _GR=np.random.default_rng(2).normal(0,1,(H//2+64,W//2+64)).astype('f4')
+HD=4/3 # Ausgabe 1440x2560: gezeichnet wird weiter in 1080x1920, nur schaerfer
+def surf():
+    s=C.ImageSurface(C.FORMAT_ARGB32,int(round(W*HD)),int(round(H*HD))); c=C.Context(s); c.scale(HD,HD); return s,c
 def post(buf,i):
     """einheitlicher Look: weiches Leuchten, Kontrast, warm/blau, feines Korn"""
     import cv2
-    a=np.frombuffer(buf,np.uint8).reshape(H,W,4)[...,:3]; sm_=cv2.resize(a,(W//4,H//4),interpolation=cv2.INTER_AREA).astype('f4'); lum=sm_.max(2,keepdims=True); br=sm_*np.clip((lum-150)/90,0,1); bl=cv2.GaussianBlur(br,(0,0),7)*.20+cv2.GaussianBlur(br,(0,0),22)*.16; bl=cv2.resize(bl,(W,H),interpolation=cv2.INTER_LINEAR); f=a.astype('f4'); f=255-(255-f)*(255-np.minimum(bl,255))/255
-    f=cv2.LUT(np.clip(f,0,255).astype('u1'),_LUT).astype('f4'); ox,oy=(i*37)%60,(i*53)%60; g=cv2.resize(_GR[oy:oy+H//2,ox:ox+W//2],(W,H),interpolation=cv2.INTER_LINEAR)[...,None]*1.7; o=np.empty((H,W,4),'u1'); o[...,:3]=np.clip(f+g,0,255); o[...,3]=255; return o
+    oh=int(round(H*HD)); ow=int(round(W*HD)); a=np.frombuffer(buf,np.uint8).reshape(oh,ow,4)[...,:3]; sm_=cv2.resize(a,(W//4,H//4),interpolation=cv2.INTER_AREA).astype('f4'); lum=sm_.max(2,keepdims=True); br=sm_*np.clip((lum-150)/90,0,1); bl=cv2.GaussianBlur(br,(0,0),7)*.20+cv2.GaussianBlur(br,(0,0),22)*.16; bl=cv2.resize(bl,(ow,oh),interpolation=cv2.INTER_LINEAR); f=a.astype('f4'); f=255-(255-f)*(255-np.minimum(bl,255))/255
+    f=cv2.LUT(np.clip(f,0,255).astype('u1'),_LUT).astype('f4'); ox,oy=(i*37)%60,(i*53)%60; g=cv2.resize(_GR[oy:oy+H//2,ox:ox+W//2],(ow,oh),interpolation=cv2.INTER_LINEAR)[...,None]*1.0; o=np.empty((oh,ow,4),'u1'); o[...,:3]=np.clip(f+g,0,255); o[...,3]=255; return o
 _x=np.arange(256)/255.; _s=_x+.022*np.sin(2*np.pi*(_x-.5))
 _LUT=np.stack([np.clip(_s*1.0+.014*(1-_x),0,1),np.clip(_s,0,1),np.clip(_s*1.02+.012*_x-.004*(1-_x),0,1)],1)[None]*255; _LUT=np.clip(_LUT,0,255).astype('u1')
 STIMME=None; LUECKENMUSIK=False; AKZENT2=None
@@ -194,7 +197,7 @@ def fin(out,dur,frame,ev,T,mk,k,stills):
         if t>dur-XF: c.push_group(); frame(c,0.0); c.pop_group_to_source(); c.paint_with_alpha((t-(dur-XF))/XF)
     if stills:
         for i,t in enumerate(stills):
-            s=C.ImageSurface(C.FORMAT_ARGB32,W,H); draw(C.Context(s),t); s.flush(); a=post(bytes(s.get_data()),i)[...,2::-1]; Image.fromarray(a).resize((540,960),Image.LANCZOS).save(f'{out[:-4]}_{i}.png')
+            s,c=surf(); draw(c,t); s.flush(); a=post(bytes(s.get_data()),i)[...,2::-1]; Image.fromarray(a).resize((540,960),Image.LANCZOS).save(f'{out[:-4]}_{i}.png')
         return
     y,F=music(mk+'AB'[sum(map(ord,k))%2]); N=int(dur*SR); s=int((F-T)*SR); x=np.zeros((2,N)); src=y if y.shape[0]==2 else np.repeat(y,2,0); a=max(0,s); seg=src[:,a:a+N-max(0,-s)]; x[:,max(0,-s):max(0,-s)+seg.shape[1]]=seg
     if AKZENT2: # lange Videos ohne Stimme: nach dem ersten Akzent weich in das Musikende uebergehen, Schlussakzent bei AKZENT2
@@ -211,8 +214,8 @@ def fin(out,dur,frame,ev,T,mk,k,stills):
             for a_,b_,p in STIMME[1]: g2[max(0,int((p-.02)*SR)):int((p+b_-a_)*SR)]=0
             x=x+m*g*np.minimum(1,g2+(g<.02))*g2
     fo=int(.25*SR); x[:,-fo:]*=np.linspace(1,.2,fo); x=np.tanh(x*1.05); wav=out[:-4]+'.wav'; sf.write(wav,x.T,SR)
-    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgra','-s',f'{W}x{H}','-r','30','-i','-','-i',wav,'-c:v','libx264','-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-threads','1','-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',out],stdin=subprocess.PIPE)
-    S=C.ImageSurface(C.FORMAT_ARGB32,W,H); c=C.Context(S)
+    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgra','-s',f'{int(round(W*HD))}x{int(round(H*HD))}','-r','30','-i','-','-i',wav,'-c:v','libx264','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-preset','medium','-crf','20','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',out],stdin=subprocess.PIPE)
+    S,c=surf()
     for i in range(int(dur*30)): c.save(); draw(c,i/30); c.restore(); S.flush(); p.stdin.write(post(bytes(S.get_data()),i).tobytes())
     p.stdin.close(); assert p.wait()==0; os.remove(wav); print('fertig',k,flush=True)
 from lib import _lg

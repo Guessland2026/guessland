@@ -129,7 +129,7 @@ def render(path,dur,draw,ev,seed,stills=None):
             s=C.ImageSurface(C.FORMAT_ARGB32,W,H); draw(C.Context(s),t); a=np.frombuffer(bytes(s.get_data()),np.uint8).reshape(H,W,4)[...,2::-1]; Image.fromarray(a).resize((360,640)).save(f'{path[:-4]}_{i}.jpg')
         return
     os.makedirs(os.path.dirname(path),exist_ok=True); wav=path[:-4]+'.wav'; beat(dur,seed,ev,wav)
-    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgra','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',wav,'-c:v','libx264','-preset','veryfast','-crf','20','-pix_fmt','yuv420p','-threads','1','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',path],stdin=subprocess.PIPE)
+    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgra','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-i',wav,'-c:v','libx264','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-preset','medium','-crf','20','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',path],stdin=subprocess.PIPE)
     s=C.ImageSurface(C.FORMAT_ARGB32,W,H); c=C.Context(s)
     for i in range(int(dur*FPS)):
         c.save(); draw(c,i/FPS); c.restore(); s.flush(); p.stdin.write(s.get_data())
