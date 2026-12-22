@@ -11,6 +11,8 @@ Diese Datei nicht kürzen oder ersetzen, nur ergänzen. Alle Aufgaben, die Video
 7. **Fester Stil und Reihen:** siehe REIHEN.md. Aktuelle Formatempfehlungen: FORMATE.md.
 8. Nie Geld ausgeben, nichts erfinden, Sprecherstimme nie mit Musik darunter.
 
+9. **Tägliche Auswertung:** Vor dem Bauen neuer Videos immer zuerst `AUSWERTUNG.md` lesen (falls vorhanden). Formate mit „mehr davon“ bevorzugen, „weglassen“ nicht mehr bauen, dazu immer ein kleiner Anteil neuer Tests.
+
 ## Feste Regeln für Guessland
 - Englische Reels mit Sprecherstimme: täglich eines um 16:00 Uhr Wien, Originallänge, nie Musik darunter.
 - Quizvideos mit `werkzeuge/v3.py`: Zoom, Missing, Bigger. Quizbild mindestens 4 Sekunden vor der Lösung. Nie zwei gleiche Formate direkt hintereinander.
