@@ -84,3 +84,7 @@ Die Bau-Aufgabe nimmt je Woche die nächsten noch fehlenden Themen der Reihe nac
 ## GOAT Vault: 2 bis 3 Videos pro Tag (Adrian, 23.12.2026)
 - 24.12. bis 6.1.: 3 pro Tag (12:00, 15:00, 18:00). Danach 2 pro Tag (12:00, 18:00); ein drittes, wenn gerade viel los ist. Maßgeblich ist shorts/sport/plan.json.
 - Jedes Video im Stil des Bolt-Videos (bolt_comic), Bilder immer von ChatGPT, immer derselbe Song (shorts/sport/goat_theme.mp3).
+
+## GOAT Vault: Uhrzeiten und Urteil (Adrian, 23.12.2026) – ersetzt die alten Uhrzeiten oben
+- 3 pro Tag: 14:00, 18:00, 22:00. 2 pro Tag: 14:00 und 18:00.
+- Messi gegen Ronaldo (und jedes Video dazu): am Ende ist Messi der Bessere, klar als Urteil des Kanals. Nicht mit „Ronaldo hat aber mehr Tore“ o. Ä. enden. Alle genannten Zahlen müssen stimmen.
