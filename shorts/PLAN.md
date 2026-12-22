@@ -36,6 +36,10 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 - 22.12.2026: 95 neue Videos (v4) für 29.12. bis 16.1. eingeplant, 6 neue Formate. Nach 4 Tagen Wiedergabe vergleichen: k, f, s, w sind Tests.
 - 22.12.2026 (Marktlauf): Bestes Video „7 countries fit inside Africa“ (5.836 Aufrufe, 106 Prozent). Schwächstes nach angesehenem Anteil, bei genug Aufrufen: „Napoleon vs Caesar vs Cleopatra: who wins the race?“ (1.285 Aufrufe, 53 Prozent). Eine Änderung: In „fit inside“ fällt das erste Land schon in der ersten Sekunde, statt nach 3 Sekunden Countdown.
 
+## Jahreszeit (Wunsch vom 22.12.2026, gilt dauerhaft)
+- Die Kanäle sollen zur Jahreszeit passen. Zu jedem Anlass etwa eine Woche vorher passende Videos bauen und einplanen.
+- Nächste Anlässe: Weihnachten bis 25.12., Silvester und Neujahr 30.12. bis 1.1., Winter im Jänner, Valentinstag, Fasching, Ostern, Sommer.
+
 ## Testformate (Auftrag vom 22.12.2026, gilt dauerhaft)
 - Ein neues Format wird 1 bis 2 Wochen beobachtet. Geurteilt wird erst nach mindestens 7 Tagen und ab 3 öffentlichen Videos (je mindestens 48 Stunden alt), spätestens nach 14 Tagen.
 - Vergleich mit dem Median des Kanals: ab gleich gut (höchstens 25 % darunter) behalten, ab dem 1,5-Fachen ausbauen, klar darunter einstellen und durch eine neue Idee aus dem aktuellen Markt (FORMATE.md „Nächste Formate“) ersetzen.
