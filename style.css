@@ -109,3 +109,15 @@ footer .links a{color:var(--soft)}footer .links a:hover{color:var(--ink)}
 @media (max-width:340px){.nav .links{font-size:13px;gap:0}}
 a:focus-visible,.gallery:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Soziale Netzwerke */
+footer .social{display:flex;gap:10px}
+footer .social a{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;border:1px solid var(--line);color:var(--soft)}
+footer .social a:hover{color:var(--ink);border-color:var(--soft);text-decoration:none}
+footer .social svg,.fcard svg{width:20px;height:20px}
+.follow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.fcard{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:20px;border:1px solid var(--line);border-radius:18px;color:var(--ink)}
+.fcard svg{width:28px;height:28px;color:var(--gold,#ffc83d);margin-bottom:6px}
+.fcard b{font-size:18px}.fcard small{color:var(--soft);overflow-wrap:anywhere}
+.fcard:hover{text-decoration:none;border-color:var(--soft)}
+@media (max-width:640px){.follow{grid-template-columns:1fr}.fcard{flex-direction:row;align-items:center;gap:12px}.fcard svg{margin:0}.fcard small{margin-left:auto}}
