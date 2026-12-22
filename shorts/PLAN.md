@@ -80,3 +80,7 @@ Die Bau-Aufgabe nimmt je Woche die nächsten noch fehlenden Themen der Reihe nac
 - YouTube-Shorts zurzeit (Suche „sports shorts", diese Woche): Ranking-Videos, Respekt-Momente, Überraschungen („unterschätzt"), Vergleiche, Fan-Momente zum Lachen. Einbauen als Top-5, Respekt-Momente, Tempo- und Größenvergleiche.
 - Jetzt aktuell: Darts-WM bis 3.1., Vierschanzentournee 29.12.–6.1., Handball-WM ab 13.1.
 - Jeden Mittwoch (Qualitäts-Aufgabe): Trends neu ansehen und noch nicht gebaute Themen in plan.json bei Bedarf tauschen.
+
+## GOAT Vault: 2 bis 3 Videos pro Tag (Adrian, 23.12.2026)
+- 24.12. bis 6.1.: 3 pro Tag (12:00, 15:00, 18:00). Danach 2 pro Tag (12:00, 18:00); ein drittes, wenn gerade viel los ist. Maßgeblich ist shorts/sport/plan.json.
+- Jedes Video im Stil des Bolt-Videos (bolt_comic), Bilder immer von ChatGPT, immer derselbe Song (shorts/sport/goat_theme.mp3).
