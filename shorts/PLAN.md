@@ -34,3 +34,4 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 ## Verlauf
 - 21.12.2026: Karten mit Auflösung halten 80 bis 107 Prozent, lange Rennen und Eroberungen 54 bis 63 Prozent. Folge: kürzere Kartenquizze, neue Reliefgrafik, neue Reihen „What if“, „How X really lived“, „24 hours in“.
 - 22.12.2026: 95 neue Videos (v4) für 29.12. bis 16.1. eingeplant, 6 neue Formate. Nach 4 Tagen Wiedergabe vergleichen: k, f, s, w sind Tests.
+- 22.12.2026 (Marktlauf): Bestes Video „7 countries fit inside Africa“ (5.836 Aufrufe, 106 Prozent). Schwächstes nach angesehenem Anteil, bei genug Aufrufen: „Napoleon vs Caesar vs Cleopatra: who wins the race?“ (1.285 Aufrufe, 53 Prozent). Eine Änderung: In „fit inside“ fällt das erste Land schon in der ersten Sekunde, statt nach 3 Sekunden Countdown.

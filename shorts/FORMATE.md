@@ -2,47 +2,49 @@
 
 > Zuerst PLAN.md und REIHEN.md lesen, sie gelten dauerhaft. Beim Neuschreiben dieser Datei diesen Hinweis und den Abschnitt „Qualitätsstandard“ behalten.
 
-Stand: 19.12.2026, ca. 19:40 UTC. Stil: Beat + Text, 9:16.
+Stand: 22.12.2026, ca. 19:35 UTC. Stil: Beat + Text, 9:16.
 
 ## Was bei uns läuft und was nicht
-Nur öffentliche Videos, alle höchstens 4 Tage alt: Hinweise, keine Beweise. Wiedergabedauer fehlt.
+Nur öffentliche Videos, höchstens 6 Tage alt. In Klammern Alter und angesehener Anteil. Den Anteil gibt es erst für Videos ab etwa 2,5 Tagen: Hinweise, keine Beweise.
 
-- **Map Lies (7 Videos):** Klar vorn „7 countries fit inside Africa“ mit 5.441 Aufrufen (3 Tage). Der Rest ab 15 Std. liegt bei 1.036 bis 1.429.
-- **Guessland (13):** Vorn „Your world map is lying to you“ mit 2.414 (33 Std.). Arena, Turnier, Parkour und Quiz ab 15 Std. liegen eng bei 962 bis 1.526. „Can the ball escape“: schon 1.151 nach 9 Std., meiste Likes (18). Schwach: „Whoever leads plays the song“ mit 274 (15 Std.).
-- **History Royale (8):** Karten-Eroberung 1.266, Parkour 669, Arena 88 (je 3 Tage). Alles ab 18.12. steht bei 0 bis 60, in jedem Format. Das spricht eher für fehlende Ausspielung; Ursache offen.
+- **Map Lies (14 Videos):** Weiter klar vorn „7 countries fit inside Africa“ mit 5.836 Aufrufen (6 Tage, 106 %). Sonst liegt alles ab 2 Tagen eng bei 1.233 bis 1.448. Hoher Anteil: Chile als Länge (96 %), Brasilien gegen Europa (88 %). Schwächer: Reno oder Los Angeles (65 %). Nachfolger: Australien 1.120 (26 Std.), China 590 schon nach 2 Std.
+- **Guessland (30):** Vorn „Your world map is lying to you“ mit 2.574 (4 Tage, 92 %). „One flag is FAKE“ hat den höchsten Anteil (93 %, 1.206), Teil 2 steht bei 1.289 (56 Std.). „Which country is bigger“ 87 %. Niedrig: Napoleon-Rennen (53 %), Ball (57 %, aber meiste Likes: 19), Hindernislauf (61 %). Emoji-Rätsel: 782 bis 947 nach 20 bis 38 Std., noch zu jung für ein Urteil.
+- **Kaum ausgespielt:** Stadt-Fotos (102 nach 28 Std.), Namibia-Frage englisch und deutsch (36 und 47 nach 47 Std.). Einzelfälle, Ursache offen.
+- **History Royale (16):** Eroberung 1.268 (63 %), Hindernislauf 665 (55 %), Arena vom 21.12. 384 nach 32 Std., das erste Video seit dem 16.12. mit nennenswerter Ausspielung. Die übrigen stehen bei 1 bis 92, auch „True or false“ und Fakten. Bei so wenigen Aufrufen ist kein Format bewertbar.
 
 ## Was im Markt auffällt
-Aufrufe laut vidIQ; Short oder Langvideo ist dort nicht immer erkennbar.
+Belegt sind Prinzipien, keine Garantie. Bei [1] und [2] sind es überwiegend oder vermutlich Langvideos.
 
-- **Flaggen verschmelzen:** 983 Tsd. [1] und 577 Tsd. [2], bei [2] zuletzt aber stark fallend.
-- **Arena mit einer Regel:** „If Your Flag Has THIS, the Floor Opens“, 606 Tsd. [1]
-- **Flaggen-Quiz als Short (34 Sek.):** alte oder neue Flagge 112 Tsd., eine Farbe ändern 107 Tsd. [3]
-- **Murmelrennen:** Survival und Elimination vorn, Spitzenvideos aber von 2021 bis 2024 [4].
-- **Nicht belegt:** keine verlässlichen aktuellen Zahlen zu „true size“ und Geschichts-Duellen. Dort zählen nur unsere Daten.
+- **Ja/Nein-Weltkarte:** „Where in the World is Roblox BANNED?“ 1,1 Mio., dasselbe mit YouTube 724 Tsd. Eine Frage, zwei Farben, die Karte füllt sich. [1]
+- **„What if“ mit einer klaren Regel:** „What If Asia Had A Battle Royale? #1“ 746 Tsd. [1]. Älter: „What Happens if Sea Levels Drop by 1000 Metres?“ 3,49 Mio. und „What If the Three Largest Countries Were Removed from Each Continent?“ 1,83 Mio. [2]
+- **Survival-Shorts mit Du-Ansprache:** Uncle Dijon, letzte 48 Shorts im Median 28 Sekunden und 137.615 Aufrufe, „What to do if you are swallowed by a snake“ 5,55 Mio. seit 28.11. Kein Geschichtskanal, übertragbar ist nur der Einstieg: sofort in der Gefahr. [3]
+- **„POV: You wake up in …“:** Schwarze Pest 1351 über 19,5 Mio., Tschernobyl über 21,8 Mio. auf TikTok. Stand Februar 2025, also kein Beleg für heute. Der Artikel bemängelt historische Fehler: unsere Chance ist Genauigkeit. [4]
+- **Nicht belegt:** Für Kartenquiz und „guess the country“ fanden wir Videos, aber keine verlässlichen aktuellen Aufrufzahlen. Dort zählen nur unsere Daten.
 
 ## Nächste Formate
 
 | Kanal | Hook (1. Sekunde) | Ablauf | Titelidee |
 |---|---|---|---|
-| Guessland | Frankreichs Flagge: „Change 1 color. New country?“ | 3 Stufen, je 3 Sek. raten, Farbe kippt auf den Beat (Blau zu Grün = Italien) | Change ONE color, get a new country 🎨 |
-| Guessland | „Star on your flag? You fall.“ | 16 Flaggen, jede Runde eine neue Regel, eine bleibt | Does YOUR flag survive every rule? 🕳️ |
-| Guessland | Ball knallt an die Grenze | Umriss ohne Namen, Lücke wächst, Auflösung beim Ausbruch | Name it before the ball escapes 🤔 |
-| Map Lies | Erstes Land fällt in den Umriss: „Guess how many fit“ | Ein Land pro Beat, Zähler läuft, Restfläche am Ende | How many countries fit inside Africa? 🌍 |
-| Map Lies | Zwei Städte: „Which is farther north?“ | 3 Sek. raten, Linie fährt über die Karte (Rom liegt nördlicher) | Rome or New York: which is farther north? 🧭 |
-| Map Lies | Riesiges Grönland: „This is fake“ | 3 Länder gleiten zum Äquator und schrumpfen | Watch these countries shrink 🤯 |
-| History Royale | Karte umkämpft: „Who takes it all?“ | 4 große Namen, Führungswechsel, knappes Ende | Napoleon vs Caesar vs Alexander vs Cleopatra 👑 |
-| History Royale | Zwei Bilder: „Which came first?“ | 3 Paare, je 3 Sek. raten, Zeitstrahl löst auf | Which is older? Number 3 is a trap ⏳ |
-| History Royale | Einer stürzt: „1 down. 3 left.“ | Parkour mit 4 statt 10 Figuren, Zielfoto (Test) | Caesar falls first. Who finishes? 🏁 |
+| Guessland **(Test)** | Drei Länder brechen weg: „3 biggest countries GONE. Which continent?“ | 3 Stufen, je 4 Sek. raten: Südamerika ohne Brasilien, Argentinien, Peru; Afrika ohne Algerien, DR Kongo, Sudan; zuletzt Asien. Lösung: die Länder fallen mit Flagge zurück | The 3 biggest countries are gone. Name the continent 🕳️ |
+| Guessland | Vier Flaggen: „One is FAKE“ | 3 Stufen, je 4 Sek., Fehler wird kleiner, Lösung zeigt falsch und echt nebeneinander | One of these flags is wrong. Which one? 👀 |
+| Guessland | Grönland riesig: „This map lies“ | 3 Paare in Kartengröße, dann schrumpfen sie auf wahre Größe | Your map lied 3 times. Spot it 🗺️ |
+| Map Lies | Erstes Land fällt sofort in den Umriss: „How many fit?“ | Ein Land pro Beat, großer Zähler läuft mit, Restfläche am Ende | How many countries fit inside Africa? Part 2 🌍 |
+| Map Lies | Ein langes Land hebt ab und dreht sich: „How far does it reach?“ | Wie Chile: Land liegt quer über Europa, Städte leuchten am Anfang und Ende auf, Länge vorher prüfen | Norway is longer than you think 🇳🇴 |
+| Map Lies | Leere Weltkarte: „Left or right?“ | Ja/Nein-Karte: Länder mit Linksverkehr füllen sich nach Erdteil, Zähler, letzte Überraschung am Schluss | Where in the world do they drive on the LEFT? 🚗 |
+| History Royale **(Test)** | Blick aus dem Bett: „You wake up here. What YEAR is it?“ | 3 gemalte Szenen, je 4 Sek. und 2 Hinweise im Bild, Zeitstrahl löst auf, etwa 20 Sek. | You wake up here. What year is it? ⏳ |
+| History Royale | Uhr 6 AM, Gefahr schon im ersten Bild: „Could you survive?“ | Feste Reihe nach REIHEN.md, zuerst London zur Zeit der Pest, Pompeji oder Titanic | Could you survive 24 hours in London, 1348? 🕯️ |
+| History Royale | Vier Gesichter, eines wird rot: „One never met the others“ | 3 Runden, je 4 Sek. raten, Lebensbalken lösen auf | Who does NOT belong in this era? 👑 |
 
 ## Was wir weglassen
-- Turniere über mehrere Videos: vom Viertelfinale (1.526) zum Finale (962) gefallen.
-- „Whoever leads plays the song“ und die Arena mit 10 Legenden vorerst pausieren.
+- Lange Rennen und Hindernisläufe: 53 bis 61 % in vier von fünf gemessenen Videos (das fünfte 70 %). Keine neuen bauen. Für History Royale sind im Januar noch vier Hindernisläufe und mehrere Arenen eingeplant: möglichst durch „Which is older“, „Who am I“ oder die feste Reihe ersetzen.
+- „fit inside“ nicht zweimal am selben Tag und nicht mit fast gleichem Titel, sonst nutzt sich unser bestes Format ab.
+- Turniere über mehrere Videos: das Finale hielt nur 64 %, die Runden davor 84 bis 92 %.
+- Marktthemen „Who loves and hates …“ und Verbots-Karten zu Tagespolitik: heikel und schwer sauber zu belegen.
 - Bei History Royale die Menge nicht erhöhen, bis die Ausspielung wieder läuft.
-- Fast gleiche Serientitel („obstacle course 2, 3, 4“).
-- Fremde Videos, Musik, Figuren: nur das Prinzip nutzen.
+- Fremde Videos, Bilder, Musik, Texte, Figuren: nur das Prinzip nutzen.
 
 ## Quellen
-Eigene YouTube-Daten (19.12.2026) · [1] [Flags United](https://vidiq.com/youtube-stats/channel/@flagsunitedtv/) (7.12.) · [2] [Map Conquered](https://vidiq.com/youtube-stats/channel/@mapconquered/) (19.12.) · [3] [Ranked Earth](https://vidiq.com/youtube-stats/channel/@rankedearth8/videos/) (9.12.) · [4] [Crazy Marble Race](https://vidiq.com/youtube-stats/channel/@crazymarblerace/) (6.12.)
+Eigene YouTube-Daten (22.12.2026) · [1] [Geo Map Animations](https://outlierkit.com/channel/geomapanimations) (Stand 14.11.2026) · [2] [The Geography Bible](https://vidiq.com/youtube-stats/channel/@thegeographybible/) (19.10.2026) · [3] [Uncle Dijon](https://vidiq.com/youtube-stats/channel/@uncledijonsurvives/videos/) (22.12.2026) · [4] [Dexerto zum POV-Trend](https://www.dexerto.com/tiktok/tiktoks-viral-ai-history-pov-trend-lets-you-go-back-in-time-in-first-person-sort-of-3137127/) (19.2.2025). Nicht abrufbar in diesem Lauf: Map Conquered und Ranked Earth, ihre alten Zahlen sind deshalb entfernt.
 
 ## Umstellung am 21.12.2026
 - **History Royale:** Arena und Parkour auf Januar verschoben (1 pro Tag), dafür „True or false“ und neu „Which is older?“ (o1 bis o3).
