@@ -46,3 +46,4 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 | Drei größte Länder weg (v5.py h) | Guessland | 24.12. | 31.12. | 1 Video, noch 2 bauen |
 | Ja/Nein-Weltkarte, z. B. Linksverkehr (v5.py l) | Map Lies | 24.12. | 31.12. | 1 Video, noch 2 bauen |
 | Du wachst hier auf, welches Jahr? (leben.py) | History Royale | folgt | 7 Tage nach Start | noch zu bauen |
+| Eine Flagge ist falsch (v6.py f) | Guessland | 25.12. | 1.1. | 1 Video, noch 2 bauen |
