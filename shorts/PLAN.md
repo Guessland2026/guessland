@@ -64,3 +64,12 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 
 ## Qualitätsregeln (wöchentlich ergänzt, alle Bau-Aufgaben halten sich daran)
 - Jede Woche muss die Qualität sichtbar steigen, ohne dass Adrian es sagt (Auftrag 23.12.2026).
+
+### GOAT Vault: Themenplan bis 31.1.2027 (2 pro Tag, 12:00 Legende/Rekord, 18:00 Duell/Quiz)
+Die Bau-Aufgabe nimmt je Woche die nächsten noch fehlenden Themen der Reihe nach. Alle Zahlen vorher prüfen.
+
+- 24.–31.12. „Die Größten“: Michael Phelps · Messi oder Ronaldo · Roger Federer · Jordan oder LeBron · Muhammad Ali · Guess the legend 1 · Michael Schumacher · Hamilton oder Schumacher · Pelé · Djokovic, Federer oder Nadal · Serena Williams · Guess the legend 2 · Top 5 Rekorde, die vielleicht nie fallen · Top 5 Sportmomente · Lionel Messi · Wer ist der GOAT aller Sportarten? (Abstimmung)
+- 1.–9.1. „Neues Jahr, Rekorde“: Cristiano Ronaldo · Pelé oder Maradona · Michael Jordan · Brady oder Mahomes · Simone Biles · Phelps oder Bolt · Diego Maradona · Top 5 Fußballvereine · Kobe Bryant · Guess the legend 3 · LeBron James · Messi gegen die Rekordbücher · Tiger Woods · Tempo-Vergleich Sprinter gegen Tiere · Mondo Duplantis · Guess the legend 4 · Wayne Gretzky · Top 5 NBA-Teams
+- 10.–16.1. „Winter und Comebacks“: Mikaela Shiffrin · Shiffrin oder Stenmark · Marcel Hirscher · Hirscher oder Stenmark · Hermann Maier (Comeback) · Guess the legend 5 · Niki Lauda (Comeback) · Senna oder Schumacher · Marit Bjørgen · Top 5 Comebacks · Lindsey Vonn · Federer oder Nadal · Tom Brady (Karriere) · Guess the legend 6
+- 17.–31.1. „Australian Open“: Novak Djokovic · Djokovic oder Federer · Rafael Nadal · Nadal oder Djokovic auf Sand · Steffi Graf · Graf oder Serena · Rod Laver · Top 5 Tennis-Rekorde · Margaret Court · Guess the legend (Tennis) 1 · Andre Agassi (Comeback) · Sampras oder Federer · Martina Navratilova · Längstes Match der Geschichte · Carlos Alcaraz · Alcaraz oder Sinner · Björn Borg · Borg oder McEnroe · Venus und Serena · Top 5 Grand-Slam-Momente · Jannik Sinner · Guess the legend (Tennis) 2 · Monica Seles · Jugend-Rekorde · Ashleigh Barty · Aufschlag-Tempo-Vergleich · Thomas Muster · Tennis-GOAT (Abstimmung) · Guess the legend (Tennis) 3 · Australian-Open-Rekorde
+- 1.–14.2. „Super Bowl“ (14.2.): NFL-Legenden, Brady, Mahomes, Rice, Montana, Super-Bowl-Rekorde; dazu weiter gemischte Duelle.
