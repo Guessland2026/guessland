@@ -1,18 +1,54 @@
 """Sportkanal „GOAT Vault": Legenden-Videos mit gemalten Hintergruenden (ohne echte Gesichter).
 python3 v8.py bolt [-s]   Bilder: /home/claude/prod/sport/<name>/1..4.jpg"""
-import sys; from lib import *; import v2
+import sys,random; from lib import *; import v2
+from PIL import ImageFilter
 from v2 import fin,HD
 OUT='/home/claude/prod/x'; IMG='/home/claude/prod/sport'
 def laden(k):
     n=len([f for f in os.listdir(f'{IMG}/{k}') if f.endswith('.jpg')]); L=[]
     for i in range(1,n+1):
         im=Image.open(f'{IMG}/{k}/{i}.jpg').convert('RGBA'); s=W*HD*1.06/im.width
-        L.append(pil2surf(im.resize((int(im.width*s),int(im.height*s)),Image.LANCZOS)))
+        L.append(pil2surf(im.resize((int(im.width*s),int(im.height*s)),Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.6,70,2))))
     return L
-def bild(c,s,p,dx=0):
-    """Comicbild in voller Breite, langsame Kamerafahrt"""
-    c.set_source_rgb(.012,.02,.07); c.paint()
-    z=(1+.05*p)/(1.05*HD); c.save(); c.translate(W/2+dx*(p-.5)*14,150); c.scale(z,z); c.set_source_surface(s,-s.get_width()/2,0); c.paint(); c.restore()
+def bild(c,s,p,art=0,u=9,off=0,a=1):
+    """Comicbild mit Kamerafahrt (4 Arten), Zoom-Schlag am Szenenanfang"""
+    z,x,y=((1.02+.10*p,0,-30*p),(1.13-.10*p,0,0),(1.10,44-88*p,0),(1.10,-44+88*p,0))[art%4]
+    k=max(0,1-u/.35)**2; z+=.10*k
+    if off==0 and art==0 and a==1: z=.99+.02*p+.10*k; y=0
+    sh=9*max(0,1-abs(u-1.3)/.18); x+=sh*math.sin(u*90); y+=sh*math.cos(u*77)
+    z/=1.05*HD; c.save(); c.translate(W/2+x+off,150+y+420*(1-(1.05*HD)*z)); c.scale(z,z); c.set_source_surface(s,-s.get_width()/2,0); c.paint_with_alpha(a); c.restore()
+R=random.Random(7); P=[(R.random()*W,R.random()*H,R.uniform(2,7),R.uniform(40,150),R.random()*6.3) for _ in range(70)]
+def staub(c,t):
+    """goldener Staub in zwei Tiefen"""
+    for x,y,r,v,f in P:
+        X=x+30*math.sin(t*.9+f); Y=(y-v*t)%H; al=(.35+.3*math.sin(t*2.5+f))*(.6 if r>4.5 else 1)
+        for rr_,q in ((r*3,al*.18),(r,al)): c.new_path(); c.arc(X,Y,rr_,0,7); c.set_source_rgba(1,.83,.45,q); c.fill()
+def strahl(c,t):
+    """wandernder Lichtstrahl"""
+    x=-500+((t*.33)%1.6)*(W+1000); c.save(); c.set_operator(C.OPERATOR_ADD); c.translate(x,0); c.rotate(.32)
+    g=C.LinearGradient(-190,0,190,0); g.add_color_stop_rgba(0,1,.85,.55,0); g.add_color_stop_rgba(.5,1,.85,.55,.10); g.add_color_stop_rgba(1,1,.85,.55,0); c.set_source(g); c.rectangle(-190,-300,380,H+600); c.fill(); c.restore()
+def kranz(c,y,t,a):
+    """Strahlen hinter dem Urteil"""
+    c.save(); c.translate(W/2,y); c.rotate(t*.25)
+    for i in range(16):
+        c.rotate(math.pi/8); c.move_to(0,0); c.line_to(620,-55); c.line_to(620,55); c.close_path()
+    g=C.RadialGradient(0,0,40,0,0,620); g.add_color_stop_rgba(0,1,.8,.3,.34*a); g.add_color_stop_rgba(1,1,.8,.3,0); c.set_source(g); c.fill(); c.restore()
+def gross(c,s,y,size,sc,t,maxw=W-110):
+    """grosse Zahl: Goldverlauf, Schein, wandernder Glanz"""
+    while tw(c,s,size)>maxw: size-=2
+    c.save(); c.translate(W/2,y-size*.34); c.scale(sc,sc); c.translate(-W/2,-(y-size*.34)); font(c,True,size); x=W/2-c.text_extents(s)[4]/2
+    c.set_line_join(C.LINE_JOIN_ROUND)
+    for lw,al in ((60,.10),(40,.16)): c.move_to(x,y); c.text_path(s); c.set_source_rgba(1,.75,.2,al); c.set_line_width(lw); c.stroke()
+    c.move_to(x,y); c.text_path(s); c.set_source_rgba(0,.02,.08,1); c.set_line_width(22); c.stroke()
+    c.move_to(x,y); c.text_path(s); g=C.LinearGradient(0,y-size*.75,0,y)
+    g.add_color_stop_rgb(0,1,1,.93); g.add_color_stop_rgb(.55,1,.84,.34); g.add_color_stop_rgb(1,.86,.56,.08); c.set_source(g); c.fill_preserve(); c.clip()
+    gx=-300+((t*.55)%1)*(W+600); g=C.LinearGradient(gx-110,0,gx+110,80); g.add_color_stop_rgba(0,1,1,1,0); g.add_color_stop_rgba(.5,1,1,1,.75); g.add_color_stop_rgba(1,1,1,1,0); c.set_source(g); c.paint(); c.restore()
+def balken(c,i,n,p):
+    w=(W-120-(n-1)*10)/n
+    for j in range(n):
+        x=60+j*(w+10); rr(c,x,66,w,12,6); c.set_source_rgba(1,1,1,.25); c.fill()
+        f=1 if j<i else (p if j==i else 0)
+        if f>.04: rr(c,x,66,w*f,12,6); c.set_source_rgb(*GOLD); c.fill()
 def schatten(c):
     for y0,y1,a0,a1 in ((0,420,1,0),(1120,1600,0,.96),(1599,H,.96,1)):
         g=C.LinearGradient(0,y0,0,y1); g.add_color_stop_rgba(0,.01,.02,.07,a0); g.add_color_stop_rgba(1,.01,.02,.07,a1); c.set_source(g); c.rectangle(0,y0,W,y1-y0); c.fill()
@@ -37,13 +73,21 @@ def video(k,st):
         ev.append((T0[i]+1.25,'boom' if i==len(L)-1 else 'ding',.7))
     def frame(c,t):
         i=max(j for j in range(len(L)) if t>=T0[j]); u=t-T0[i]; img,d,kopf,fmt,ziel,nk,z1,z2=L[i]
-        bild(c,B[img-1],u/d,(-1)**i); schatten(c)
-        pill(c,kopf,W/2,165,50,bg=GOLD,sc=back(u/.35))
+        c.set_source_rgb(.012,.02,.07); c.paint(); q=ease(u/.26)
+        if i and q<1:
+            old=L[i-1]; bild(c,B[old[0]-1],1,i-1,9,-W*q)
+            for g_,al in ((150,.22),(80,.35),(0,1)): bild(c,B[img-1],0,i,u,(W+g_)*(1-q),al)
+        else: bild(c,B[img-1],u/d,i,u)
+        schatten(c); strahl(c,t); staub(c,t); balken(c,i,len(L),u/d)
+        if ziel is None: kranz(c,1330,t,ease((u-.2)/.6))
+        pill(c,kopf,W/2,185,52,bg=GOLD,sc=back(u/.35))
         num=fmt if ziel is None else fmt.format(f'{ziel*ease((u-.2)/1.05):.{nk}f}')
-        text(c,num,W/2,1400,250 if ziel is None else 200,WHITE,maxw=W-90,outline=18)
-        zeile(c,z1,1525,74,WHITE,u,.9); zeile(c,z2,1620,62,GOLD,u,1.4)
+        pop=back(u/.35) if ziel is None else 1+.16*max(0,1-abs(u-1.34)/.14)
+        gross(c,num,1400,270 if ziel is None else 215,max(.01,pop),t)
+        zeile(c,z1,1525,74,WHITE,u,.55); zeile(c,z2,1620,62,GOLD,u,1.15)
         text(c,'GOAT VAULT',W/2,1790,32,(.85,.87,.92),False)
-        if u<.18: c.set_source_rgba(1,.93,.75,(1-u/.18)*.55*(i>0)); c.paint()
+        if i and u<.12: c.set_source_rgba(1,.93,.75,(1-u/.12)*.35); c.paint()
+    v2.BILDRATE=60
     fin(f'{OUT}/{k}.mp4',DUR,frame,ev,T0[-2]+1.25,'6',k,st and [T0[i]+2.2 for i in range(len(L))])
 if __name__=='__main__':
     s=('-s' in sys.argv) or None; os.makedirs(OUT,exist_ok=True)

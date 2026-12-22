@@ -190,6 +190,7 @@ def tonspur_stimme(ev,dur):
     for a,b,p in seg:
         z=y[int(a*SR):int(b*SR)].copy(); n=int(.03*SR); z[:n]*=np.linspace(0,1,n); z[-n:]*=np.linspace(1,0,n); j=int(p*SR); z=z[:N-j]; x[j:j+len(z)]=x[j:j+len(z)]*.45+z*.9
     return np.stack([x,x])
+BILDRATE=30
 def fin(out,dur,frame,ev,T,mk,k,stills):
     XF=.22
     def draw(c,t):
@@ -216,9 +217,9 @@ def fin(out,dur,frame,ev,T,mk,k,stills):
             for a_,b_,p in STIMME[1]: g2[max(0,int((p-.02)*SR)):int((p+b_-a_)*SR)]=0
             x=x+m*g*np.minimum(1,g2+(g<.02))*g2
     fo=int(.25*SR); x[:,-fo:]*=np.linspace(1,.2,fo); x=np.tanh(x*1.05); wav=out[:-4]+'.wav'; sf.write(wav,x.T,SR)
-    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgra','-s',f'{int(round(W*HD))}x{int(round(H*HD))}','-r','30','-i','-','-i',wav,'-c:v','libx264','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-preset','medium','-crf','20','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',out],stdin=subprocess.PIPE)
+    p=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgra','-s',f'{int(round(W*HD))}x{int(round(H*HD))}','-r',str(BILDRATE),'-i','-','-i',wav,'-c:v','libx264','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-preset','medium','-crf','20','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',out],stdin=subprocess.PIPE)
     S,c=surf()
-    for i in range(int(dur*30)): c.save(); draw(c,i/30); c.restore(); S.flush(); p.stdin.write(post(bytes(S.get_data()),i).tobytes())
+    for i in range(int(dur*BILDRATE)): c.save(); draw(c,i/BILDRATE); c.restore(); S.flush(); p.stdin.write(post(bytes(S.get_data()),i).tobytes())
     p.stdin.close(); assert p.wait()==0; os.remove(wav); print('fertig',k,flush=True)
 from lib import _lg
 if __name__=='__main__':
