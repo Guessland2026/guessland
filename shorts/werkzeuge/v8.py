@@ -81,7 +81,57 @@ rossi=[
  (4,3.8,'Grand Prix wins','{}',115,0,'race victories','89 of them in the top class'),
  (5,3.8,'Always up there','{}',199,0,'top-class podiums','more than anyone'),
  (2,4.4,'Our verdict','GOAT',None,0,'of motorcycle racing','Who is YOUR sport GOAT?'),
-])
+],
+phelps=[
+ (1,3.8,'Michael Phelps: pure gold','{}',23,0,'Olympic gold medals','no one has ever won more'),
+ (3,3.8,'His collection','{}',28,0,'Olympic medals','across four Games'),
+ (4,3.8,'Beijing 2008','{}',8,0,'golds at one Olympics','a record'),
+ (2,3.8,'All on his own','{}',13,0,'individual Olympic golds','no relay needed'),
+ (5,3.8,'World records','{}',39,0,'world records set','29 solo, 10 in relays'),
+ (2,4.4,'Is he the GOAT','GOAT?',None,0,'of swimming?','Comment below!'),
+],
+top5=[
+ (5,3.8,'Fastest humans ever: #5','{} s',9.74,2,'Justin Gatlin','Doha, 2015'),
+ (4,3.8,'#4','{} s',9.72,2,'Asafa Powell','Lausanne, 2008'),
+ (3,3.8,'#2 (tie)','{} s',9.69,2,'Yohan Blake','Lausanne, 2012'),
+ (2,3.8,'#2 (tie)','{} s',9.69,2,'Tyson Gay','Shanghai, 2009'),
+ (1,3.8,'#1','{} s',9.58,2,'Usain Bolt','still the world record'),
+ (1,4.4,'Is Bolt the GOAT','GOAT?',None,0,'of sprinting?','Comment below!'),
+],
+messi=[
+ (1,3.8,'Messi or Ronaldo?','VS',None,0,'the eternal debate','We have a clear answer'),
+ (5,3.8,"Ballon d'Or",'8 : 5',None,0,'Messi ahead','the all-time record'),
+ (3,3.8,'World Cup','1 : 0',None,0,'Messi won it in 2022','Ronaldo never has'),
+ (5,3.8,'World Cup Golden Ball','{}x',2,0,'best player of the tournament','2014 and 2022, a first'),
+ (2,3.8,'The year 2012','{}',91,0,'goals in one year','a world record'),
+ (3,3.8,'Trophy cabinet','{}',47,0,'team titles','for club and country'),
+ (1,4.4,'Our verdict','MESSI',None,0,'Is he the GOAT of football?','Comment below!'),
+],
+littler=[
+ (1,3.8,'Luke Littler: darts wonder','{}x',2,0,'world champion','2025 and 2026'),
+ (3,3.8,'Youngest ever','{}',17,0,'years old','youngest world champion'),
+ (2,3.8,'Big titles','{}',14,0,'major titles','third on the all-time list'),
+ (4,3.8,'Perfection','{}',6,0,'nine-darters','the perfect leg in darts'),
+ (5,3.8,'And today?','{}',19,0,'years old','just getting started'),
+ (3,4.4,'Is he the GOAT','GOAT?',None,0,'of darts?','Comment below!'),
+],
+curry=[
+ (2,3.8,'Stephen Curry: king of threes','{}+',4000,0,'three-pointers made','the most in NBA history'),
+ (1,3.8,'One single season','{}',402,0,'three-pointers','2015-16, a record'),
+ (3,3.8,'Unstoppable','{}',268,0,'games in a row','with at least one three'),
+ (5,3.8,'Champion','{}x',4,0,'NBA titles','2015, 2017, 2018, 2022'),
+ (4,3.8,'Most Valuable Player','{}x',2,0,'season MVP','2016: the only unanimous one'),
+ (2,4.4,'Is he the GOAT','GOAT?',None,0,'of shooting?','Comment below!'),
+],
+federer=[
+ (1, 3.8, 'Roger Federer: the maestro', '{}', 20, 0, 'Grand Slam titles', 'the first man to reach 20'),
+ (2, 3.8, 'King of Wimbledon', '{}', 8, 0, 'Wimbledon titles', "a men's record"),
+ (3, 3.8, 'No. 1 without a break', '{}', 237, 0, 'weeks in a row', 'more than four years'),
+ (4, 3.8, 'Title machine', '{}', 103, 0, 'career titles', 'only Connors won more'),
+ (5, 3.8, 'Season finals', '{}', 6, 0, 'ATP Finals titles', 'best against the best'),
+ (1, 4.4, 'Is he the GOAT', 'GOAT?', None, 0, 'of tennis?', 'Comment below!'),
+]
+)
 def video(k,st):
     L=S[k]; B=laden(k); T0=list(np.cumsum([0]+[s[1] for s in L])); DUR=T0[-1]; ev=[(0,'boom',.8)]; v2.SONG='/home/claude/prod/goat.mp3'
     for i,s in enumerate(L):
