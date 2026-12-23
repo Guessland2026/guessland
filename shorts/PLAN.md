@@ -94,3 +94,7 @@ Die Bau-Aufgabe nimmt je Woche die nächsten noch fehlenden Themen der Reihe nac
 - Ablauf: 1 bis 2 Wochen testen, Aufrufe vergleichen, Gutes öfter, Schwaches streichen.
 - Erste Testideen: Map Lies: drehende 3D-Erdkugel, ein Land wandert in wahrer Größe über ein anderes (zuerst). History Royale: 3D-Nachbau der Flugmaschine von da Vinci. GOAT Vault: Wettrennen Bolt gegen Tiere. Guessland: Ratespiel auf der 3D-Kugel.
 - Die wöchentliche Qualitäts-Aufgabe (Mittwoch) baut pro Woche höchstens eine neue Testidee.
+
+## History Royale wieder ins Laufen bringen (Adrian, 23.12.2026)
+- Vorrang bei Grafik und Formaten: History Royale. Arena und Parkour liefen dort am besten (390 bis 1.272 Aufrufe), Fakten-Quiz meist unter 15.
+- Arena/Parkour/Landkampf mit besserer Grafik bauen (Kugeln mit Glanz und Schatten, Tiefe, 60 Bilder, Ausscheide-Effekte, stärkerer Einstieg) und mindestens 1 pro Tag einplanen.
