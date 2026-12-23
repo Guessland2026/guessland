@@ -1,4 +1,4 @@
-"""History Royale: "How X REALLY lived" - Bilder mit Kamerafahrt, Uhr, grossem Text. Aufruf: leben.py <spec.json> [-s]"""
+"""History Royale: "How X REALLY lived" - Bilder mit Kamerafahrt, Uhr, grossem Text. Aufruf: leben.py <spec.json> [-s]. Je Szene moeglich: y/y2 = Kamera startet bei y und faehrt nach y2 (Anteil der Bildhoehe), x = Bildausschnitt links/rechts (-1 bis 1)."""
 import sys,json,random; import v2,v3; from v3 import *; from what import lines,src,sm,lerp
 def cover_img(p):
     im=cv2.imread(p); h,w=im.shape[:2]; k=max(W*1.10/w,H*.98/h); return cv2.resize(im,(int(w*k),int(h*k)),interpolation=cv2.INTER_LANCZOS4)
@@ -13,7 +13,7 @@ def run(sp,out,st=None):
     ev=[(0,'logo2',1.6),(0,'boom',.6)]+[(t,'whoosh',.7) for t in T[1:-1]]+[(t+.25,'boom',.4) for t in T[1:-1]]+[(t+.9,'tick',.8) for t in T[1:-2]]
     yy,xx=np.mgrid[0:H,0:W].astype('f4'); vig=np.clip(1.10-(((xx-W/2)/(W*.80))**2+((yy-H*.44)/(H*.62))**2),.18,1)[...,None]
     def pic(i,t):
-        u=(t-T[i])/S[i]['dauer']; I=im[i]; h,w=I.shape[:2]; d=1 if i%2 else -1; z=1.0+.10*(u if i%2==0 else 1-u)+.05*(1-ease((t-T[i])/.5)); cx=w/2+d*(w-W)*.32*(u-.5); cy=h*S[i].get('y',.40)+40*(.5-u); M=np.float32([[z,0,W/2-z*cx],[0,z,H*.47-z*cy]]); f=cv2.warpAffine(I,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT).astype('f4'); fl=1+.035*math.sin(t*9.1)+.025*math.sin(t*14.7+1); return f*vig*fl
+        u=(t-T[i])/S[i]['dauer']; I=im[i]; h,w=I.shape[:2]; d=1 if i%2 else -1; z=1.0+.10*(u if i%2==0 else 1-u)+.05*(1-ease((t-T[i])/.5)); y0=S[i].get('y',.40); y1=S[i].get('y2',y0); cx=w/2+d*(w-W)*.32*(u-.5)+S[i].get('x',0)*(w-W)*.34; cy=h*lerp(y0,y1,sm((u-.22)/.45))+40*(.5-u); M=np.float32([[z,0,W/2-z*cx],[0,z,H*.47-z*cy]]); f=cv2.warpAffine(I,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT).astype('f4'); fl=1+.035*math.sin(t*9.1)+.025*math.sin(t*14.7+1); return f*vig*fl
     def frame(c,t):
         i=max(j for j in range(len(S)) if t>=T[j]); q=t-T[i]; A=pic(i,t)
         if i and q<.35: e=sm(q/.35); A=pic(i-1,T[i]-.001)*(1-e)+A*e; A=A+90*math.sin(math.pi*e)*np.array([.35,.7,1.0],'f4')
@@ -28,5 +28,7 @@ def run(sp,out,st=None):
         if s.get('klein'): text(c,s['klein'],W/2,1300+94*len(s['text'])+4,36,(.86,.84,.80),False,ease((q-.6)/.4),maxw=W-140)
         if i==len(S)-1: b=BR['hr']; wa=tw(c,'History',46); wb=tw(c,'Royale',46); x=W/2-(wa+wb+14)/2; text(c,'History',x,1590,46,align=-1); text(c,'Royale',x+wa+14,1590,46,b['c'],align=-1)
     if sp.get('stimme'): v2.STIMME=(sp['stimme'],sp['stimme_teile'])
-    fin(out,D_,frame,ev,T[-2]+.25,sp.get('musik','4'),sp['id'],[T[i]+min(2.2,S[i]['dauer']*.7) for i in range(len(S))] if st else None)
+    lang=D_>45 and not sp.get('stimme') # lange Folgen ohne Stimme: Musik bis zum Schluss
+    if lang: v2.AKZENT2=T[-2]+.25
+    fin(out,D_,frame,ev,next(t for t in T if t>17)+.25 if lang else T[-2]+.25,sp.get('musik','4'),sp['id'],[T[i]+a for i in range(len(S)) for a in (.7,min(3.6,S[i]["dauer"]*.8))] if st else None)
 if __name__=='__main__': sp=json.load(open(sys.argv[1])); run(sp,f"/home/claude/prod/v3/{sp['id']}.mp4",'-s' in sys.argv)

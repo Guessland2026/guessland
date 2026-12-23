@@ -1,0 +1,18 @@
+{
+ "id": "h_einstein",
+ "titel": ["How Einstein", "REALLY lived"],
+ "musik": "4",
+ "szenen": [
+  {"bild":"img_ein/ein_1.jpg","dauer":3.8,"zeit":"Princeton, 1940s","text":[["The most famous genius alive",0],["lived like nobody else.",1]]},
+  {"bild":"img_ein/ein_2.jpg","y":0.78,"y2":0.42,"dauer":4.8,"zeit":"His feet","text":[["He refused to wear socks,",0],["ALL year round",1]],"klein":"The Swiss army even noted his sweaty feet"},
+  {"bild":"img_ein/ein_5.jpg","y":0.57,"y2":0.45,"dauer":5.0,"zeit":"His walks","text":[["So lost in thought, he fell",0],["into an open manhole!",1]],"klein":"Told by a photographer who was there, 1944"},
+  {"bild":"img_ein/ein_3.jpg","y":0.57,"y2":0.40,"dauer":4.9,"zeit":"Breakfast","text":[["At least 2 fried eggs.",0],["And he adored mushrooms",1]],"klein":"Told by his housekeeper, Herta Waldow"},
+  {"bild":"img_ein/ein_4.jpg","x":-1,"y":0.37,"dauer":4.9,"zeit":"On the road","text":[["He never learned to drive.",0],["“Too complicated,” said his wife",1]]},
+  {"bild":"img_ein/ein_7.jpg","y":0.37,"dauer":4.9,"zeit":"Doctor’s orders","text":[["Smoking was forbidden,",0],["so he chewed an EMPTY pipe",1]],"klein":"The chewed pipe is now in the Smithsonian"},
+  {"bild":"img_ein/ein_8.jpg","dauer":5.2,"zeit":"His hobby","text":[["He loved sailing,",0],["but he could NOT swim",1]],"klein":"And he refused to wear a life jacket"},
+  {"bild":"img_ein/ein_6.jpg","y":0.50,"y2":0.37,"dauer":5.0,"zeit":"His money","text":[["His bookmark? A big check.",0],["Then he lost the book",1]],"klein":"Told by photographer Alan Richards"},
+  {"bild":"img_ein/ein_9.jpg","dauer":5.0,"zeit":"His parrot","text":[["His parrot seemed depressed,",0],["so he told it JOKES",1]],"klein":"Reportedly, in his last years"},
+  {"bild":"img_ein/ein_10.jpg","y":0.36,"dauer":4.9,"zeit":"Every night","text":[["His sister was bedridden,",0],["so he read to her EVERY night",1]]},
+  {"bild":"img_ein/ein_1.jpg","dauer":4.0,"zeit":"Your turn","text":[["Could you live like this?",1],["Yes or no? Comment!",0]]}
+ ]
+}
