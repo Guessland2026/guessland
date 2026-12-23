@@ -27,6 +27,7 @@ Aufruf `python3 v4.py k1 f1 n4` (mit `-s` nur Standbilder), Ergebnis in `/home/c
 - Titel, Beschreibungen und Tags: die Einträge ab 29.12.2026 in youtube_queue.json als Vorlage nehmen.
 - Feste Plätze (Wien): Guessland 6, 12, 18 Uhr und Reel 16 Uhr, What if 20 Uhr. Map Lies 6 und 18 Uhr. History Royale 12 und 18 Uhr, Personen 15 Uhr.
 - Auffüllen: jeden Montag, immer mindestens 3 Wochen voraus.
+- 23.12.2026 (Qualität): neues Werkzeug arena.py, 8 History-Royale-Videos (25.12.–1.1., 18:00), 8 Quiz auf 17.–24.1. verschoben, Guessland-Duell b3 neu. Vergleich: Arena/Landkampf/Hindernislauf liefen mit 390 bis 1.272 Aufrufen, Fakten-Quiz meist unter 15.
 
 ## Instagram
 Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Reel mit Sprecherstimme.
@@ -65,6 +66,10 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 
 ## Qualitätsregeln (wöchentlich ergänzt, alle Bau-Aufgaben halten sich daran)
 - Jede Woche muss die Qualität sichtbar steigen, ohne dass Adrian es sagt (Auftrag 23.12.2026).
+- Arena, Hindernislauf und Landkampf für History Royale nur noch mit `werkzeuge/arena.py` (60 Bilder, Glanzkugeln mit Schatten, Splitter-Effekt, Kamera, Sieger-Szene). Neue Folgen: in `CFG` ergänzen, neuer Seed, neuer Titel; Ergebnis nach shorts/hr/v2/. Porträts: werkzeuge/bild/hr_*.png.
+- Kugelvideos starten sofort in Bewegung mit „PICK ONE NOW!“, kein Countdown vor dem Start.
+- Ton bei Kugelvideos: passende „GL Musik“ plus Effekte, Ziel etwa -14 LUFS.
+- Guessland-Duell (`gl.py b…`) nutzt jetzt dieselben Kugeln und 60 Bilder; Ergebnis in /home/claude/prod/arena.
 
 ## GOAT Vault: Themenplan bis Februar 2027 (2 pro Tag, 12:00 Legende/Rekord, 18:00 Duell/Quiz)
 Die Bau-Aufgabe nimmt je Woche die nächsten noch fehlenden Themen der Reihe nach. Alle Zahlen vorher prüfen.
