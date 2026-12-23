@@ -64,6 +64,23 @@ S=dict(bolt=[
  (1,3.8,'Three Olympics in a row','{}x',3,0,'won 100 m AND 200 m','2008 · 2012 · 2016'),
  (4,3.8,'Olympic gold medals','{}',8,0,'plus 11 World titles','and he is 1.95 m tall'),
  (3,4.4,'Our verdict','GOAT',None,0,'the fastest man ever','Who is YOUR sport GOAT?'),
+ ],
+jordan=[
+ (5,3.8,'Michael Jordan: Air Jordan','{}x',6,0,'NBA champion','and 6 times Finals MVP'),
+ (2,3.8,'Most Valuable Player','{}x',5,0,'season MVP','between 1988 and 1998'),
+ (3,3.8,'Scoring machine','{}x',10,0,'NBA scoring champion','an NBA record'),
+ (4,3.8,'Career average','{}',30.1,1,'points per game','still the NBA record'),
+ (1,3.8,'Above the rim','{}x',2,0,'Slam Dunk champion','taking off at the free-throw line'),
+ (3,3.8,'For his country','{}x',2,0,'Olympic gold','1984 and 1992'),
+ (2,4.4,'Our verdict','GOAT',None,0,'of basketball','Who is YOUR sport GOAT?'),
+],
+rossi=[
+ (1,3.8,'Valentino Rossi: The Doctor','#{}',46,0,'one number','one legend'),
+ (2,3.8,'World titles','{}x',9,0,'world champion','125 · 250 · 500 · MotoGP'),
+ (3,3.8,'The premier class','{}x',7,0,'king of the top class','2001 to 2005, 2008, 2009'),
+ (4,3.8,'Grand Prix wins','{}',115,0,'race victories','89 of them in the top class'),
+ (5,3.8,'Always up there','{}',199,0,'top-class podiums','more than anyone'),
+ (2,4.4,'Our verdict','GOAT',None,0,'of motorcycle racing','Who is YOUR sport GOAT?'),
 ])
 def video(k,st):
     L=S[k]; B=laden(k); T0=list(np.cumsum([0]+[s[1] for s in L])); DUR=T0[-1]; ev=[(0,'boom',.8)]; v2.SONG='/home/claude/prod/goat.mp3'
