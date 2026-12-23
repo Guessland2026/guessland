@@ -107,3 +107,9 @@ Die Bau-Aufgabe nimmt je Woche die nächsten noch fehlenden Themen der Reihe nac
 ## GOAT Vault: immer 3 Videos am Tag (23.12.2026)
 
 Adrian: ab 24.12. 3 Videos am Tag, Zeiten 14:00, 18:00, 22:00. Das gilt auch nach dem 6.1. (ersetzt die Zweier-Tage). plan.json ist bis 16.1. entsprechend ergaenzt; neue Wochen ebenfalls mit 3 pro Tag anhaengen.
+
+## GOAT Vault: Ende jedes Videos (Wunsch 23.12.2026)
+Jedes Video ueber eine Person endet mit der Frage, ob sie der GOAT ihrer Sportart ist, plus Aufruf in die Kommentare ("Is he the GOAT of <sport>? Tell us in the comments!", bei Frauen "she"). Gleiche Frage auch in der Beschreibung. Qualitaet vor dem Hochladen immer mit Standbildern pruefen.
+
+## YouTube Upload-Limit (23.12.2026)
+Guessland, Map Lies und History Royale hatten das taegliche Upload-Limit erreicht. Dann Dialog schliessen, nicht erneut versuchen, naechster Lauf holt es nach. Ohne Kanalbestaetigung nur wenige Uploads pro Tag, also nicht alles auf einmal hochladen.
