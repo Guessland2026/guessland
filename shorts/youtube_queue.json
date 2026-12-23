@@ -4282,6 +4282,48 @@
     "publish_at": "2026-12-23T22:00:00+01:00",
     "video_id": "MF1LU6Homzk",
     "status": "uploaded"
+   },
+   {
+    "video_url": "https://raw.githubusercontent.com/Guessland2026/guessland/69d0e0fc1ecc75bfb2f956173eb6496574779f49/shorts/sport/phelps_comic.mp4",
+    "title": "Michael Phelps: the most Olympic golds ever 🏊 #shorts",
+    "description": "Is he the GOAT of swimming? Tell us in the comments and subscribe for new legends every day.",
+    "tags": [
+     "michael phelps",
+     "swimming",
+     "goat",
+     "olympics"
+    ],
+    "publish_at": "2026-12-24T14:00:00+01:00",
+    "video_id": "ksVBQGoMyv0",
+    "status": "uploaded"
+   },
+   {
+    "video_url": "https://raw.githubusercontent.com/Guessland2026/guessland/69d0e0fc1ecc75bfb2f956173eb6496574779f49/shorts/sport/top5_comic.mp4",
+    "title": "Top 5 fastest humans ever 🏃 100 metres #shorts",
+    "description": "Is Bolt the GOAT of sprinting? Tell us in the comments and subscribe for new legends every day.",
+    "tags": [
+     "usain bolt",
+     "sprint",
+     "goat",
+     "100m"
+    ],
+    "publish_at": "2026-12-24T18:00:00+01:00",
+    "video_id": "G7YZSRPfD7A",
+    "status": "uploaded"
+   },
+   {
+    "video_url": "https://raw.githubusercontent.com/Guessland2026/guessland/69d0e0fc1ecc75bfb2f956173eb6496574779f49/shorts/sport/messi_comic.mp4",
+    "title": "Messi or Ronaldo? Our clear verdict ⚽ #shorts",
+    "description": "Is he the GOAT of football? Tell us in the comments and subscribe for new legends every day.",
+    "tags": [
+     "messi",
+     "ronaldo",
+     "goat",
+     "football"
+    ],
+    "publish_at": "2026-12-24T22:00:00+01:00",
+    "video_id": "lmyaPypfvQM",
+    "status": "uploaded"
    }
   ]
  }
