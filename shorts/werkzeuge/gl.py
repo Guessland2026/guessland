@@ -1,4 +1,4 @@
-import sys,random; from lib import *; import geo
+import sys,random; from lib import *; import geo,arena
 from shapely.geometry import Polygon,box
 CODE={'France':'fr','Germany':'de','Spain':'es','Italy':'it','Poland':'pl','Japan':'jp','Norway':'no','Brazil':'br','Argentina':'ar','Mexico':'mx','India':'in','Egypt':'eg','Kenya':'ke','Peru':'pe','Thailand':'th','South Korea':'kr','Turkey':'tr','Portugal':'pt','Ukraine':'ua','Romania':'ro','Iran':'ir','Nigeria':'ng','Colombia':'co','Saudi Arabia':'sa','Mongolia':'mn','Paraguay':'py','Laos':'la','Zambia':'zm','Kazakhstan':'kz','Hungary':'hu','Austria':'at','Bolivia':'bo','Vietnam':'vn','South Africa':'za','Sweden':'se','Greece':'gr','Uruguay':'uy','Nepal':'np','Chad':'td','Ecuador':'ec','Canada':'ca','USA':'us','England':'gb-eng','Morocco':'ma','Australia':'au','New Zealand':'nz','Netherlands':'nl','Belgium':'be','Croatia':'hr','Denmark':'dk'}
 Z=dict(z1=['Spain','Thailand','Paraguay'],z2=['Turkey','Peru','Laos'],z3=['Vietnam','Romania','Zambia'],z4=['Mexico','Kenya','Nepal'],z5=['Sweden','Iran','Uruguay'],z6=['South Korea','Colombia','Chad'],z7=['Egypt','Poland','Bolivia'],z8=['Argentina','Saudi Arabia','Hungary'],z9=['Germany','Nigeria','Mongolia'],zz=['Greece','Ecuador','Austria'])
@@ -79,16 +79,16 @@ def battle(k,stills=None):
                 if T[i]!=T[j]:
                     w=T[i] if (T[i]+1)%3==T[j] else T[j]; l=j if w==T[i] else i; T[l]=w; E.append((f*dt,l))
             sp=np.linalg.norm(Vv,axis=1,keepdims=True); tgt=430+min(1,f/900)*260; Vv=Vv/np.maximum(sp,1)*tgt
-            if f%2==1: F.append((P.copy(),T.copy()))
+            F.append((P.copy(),T.copy()))
             if len(set(T))==1: win=T[0]; F.append((P.copy(),T.copy())); break
         if win is None: continue
-        L=len(F)/30
+        L=len(F)/60
         if not 14<=L<=23: continue
         # Fuehrungswechsel = spannend
         cn=np.array([[np.sum(t==a) for a in range(3)] for _,t in F]); lead=cn.argmax(1); ch=np.sum(np.diff(lead)!=0); low=cn[:,win].min(); sc=ch*1.0+(6-min(low,6))*2
         if best is None or sc>best[0]: best=(sc,F,E,win,cn,s)
         if s>seed*100+45 and best: break
-    sc,F,E,win,cn,s=best; L=len(F)/30; dur=TI+L+3.6; print(k,'seed',s,'len',round(L,1),'winner',names[win],'min',cn[:,win].min(),'score',sc,flush=True)
+    sc,F,E,win,cn,s=best; L=len(F)/60; dur=TI+L+3.6; print(k,'seed',s,'len',round(L,1),'winner',names[win],'min',cn[:,win].min(),'score',sc,flush=True)
     ev=[(0,'whoosh',.8)]+[(.65*j,'tick',1) for j in range(3)]; last=-1
     for t,_ in E:
         if t-last>.07: ev.append((TI+t,'pop',.55)); last=t
@@ -97,7 +97,9 @@ def battle(k,stills=None):
     def balls(c,f):
         P,T=F[f]
         for i,(p,a) in enumerate(zip(P,T)):
-            h=[f/30-t for t,l in E if l==i and 0<=f/30-t<.3]; z=1+(.45*(1-h[-1]/.3) if h else 0); c.arc(p[0],p[1],r*z+4,0,7); c.set_source_rgba(*COL[a],.9); c.fill(); sprite(c,flag(CODE[names[a]],2*r),p[0],p[1],z)
+            h=[f/60-t for t,l in E if l==i and 0<=f/60-t<.3]; z=1+(.45*(1-h[-1]/.3) if h else 0); k_=CODE[names[a]]; arena.F[k_]=(names[a],COL[a]); v_=(p-F[max(0,f-1)][0][i])*60
+            if h: sprite(c,arena.soft(200,COL[a],1),p[0],p[1],1,1-h[-1]/.3)
+            arena.draw_ball(c,k_,p[0],p[1],r+3,v_[0],v_[1],z)
     def bar(c,f):
         x=60
         for a in range(3):
@@ -111,7 +113,7 @@ def battle(k,stills=None):
         for a in range(3):
             X=W/2+(a-1)*320; sprite(c,flag(CODE[names[a]],62),X-92,y); text(c,'beats',X,y+11,32,GOLD,False); sprite(c,flag(CODE[names[(a+1)%3]],62),X+92,y)
     def draw(c,t):
-        c.set_source_surface(bg,0,0); c.paint(); f=int(min(max(0,(t-TI)*30),len(F)-1)); fin=t>=TI+L
+        c.set_source_surface(bg,0,0); c.paint(); f=int(min(max(0,(t-TI)*60),len(F)-1)); fin=t>=TI+L
         if not fin: header(c,'gl','One touch and you switch!','Who takes over everyone?')
         else: header(c,'gl',f'{names[win]} takes it all!','Was that your pick?',GREEN)
         rr(c,X0-8,Y0-8,X1-X0+16,Y1-Y0+16,30); c.set_source_rgba(.03,.06,.14,.80); c.fill_preserve(); c.set_source_rgb(*GOLD); c.set_line_width(6); c.stroke(); balls(c,f); bar(c,f)
@@ -119,9 +121,9 @@ def battle(k,stills=None):
             rr(c,120,750,840,260,40); c.set_source_rgba(.03,.06,.14,.93); c.fill(); text(c,'Pick your country!',W/2,880,84,GOLD,maxw=760); text(c,str(3-int(t/.67)),W/2,975,74,WHITE,False)
         if not fin: rule(c,1585)
         else:
-            q=t-TI-L; sprite(c,flag(CODE[names[win]],420),W/2,860,max(.01,back(q/.5)))
+            q=t-TI-L; arena.F[CODE[names[win]]]=(names[win],COL[win]); arena.draw_ball(c,CODE[names[win]],W/2,860,220,z=max(.01,back(q/.5))); arena.confetti(c,q)
             if q>1.3: endcard(c,'gl',q-1.3,1530,'Subscribe for the next battle')
-    render(f'/home/claude/prod/out/gl_{k}.mp4',dur,draw,ev,500+idx*5,stills and [1,TI+L*.4,TI+L*.85,dur-.5])
+    arena.output(f'gl_{k}',dur,draw,ev,'GL Musik 7 Laenderduell A.mp3',stills and [1,TI+L*.4,TI+L*.85,dur-.5])
 if __name__=='__main__':
     s=('-s' in sys.argv) or None
     for k in [a for a in sys.argv[1:] if a!='-s'] or [*Z,*B]: (zoom if k[0]=='z' else battle)(k,s)
