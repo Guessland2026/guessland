@@ -130,6 +130,15 @@ federer=[
  (4, 3.8, 'Title machine', '{}', 103, 0, 'career titles', 'only Connors won more'),
  (5, 3.8, 'Season finals', '{}', 6, 0, 'ATP Finals titles', 'best against the best'),
  (1, 4.4, 'Is he the GOAT', 'GOAT?', None, 0, 'of tennis?', 'Comment below!'),
+],
+serena=[
+ (1,3.8,'Serena Williams: the queen','{}',23,0,'Grand Slam singles titles','the most in the Open Era'),
+ (2,3.8,'World No. 1','{}',319,0,'weeks at the top','186 of them in a row'),
+ (3,3.8,'Wimbledon','{}x',7,0,'Wimbledon champion','plus 7x Australian Open'),
+ (4,3.8,'With her sister Venus','14-0',None,0,'Grand Slam doubles finals','never lost one'),
+ (4,3.8,'Olympic gold medals','{}',4,0,'one in singles','three in doubles'),
+ (5,3.8,'Australian Open 2017','#23',None,0,'she won it','while pregnant'),
+ (1,4.4,'Our verdict: yes','GOAT?',None,0,'Is she the GOAT of tennis?','Tell us in the comments!'),
 ]
 )
 def video(k,st):
