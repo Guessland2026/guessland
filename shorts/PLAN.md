@@ -103,3 +103,7 @@ Die Bau-Aufgabe nimmt je Woche die nächsten noch fehlenden Themen der Reihe nac
 ## History Royale wieder ins Laufen bringen (Adrian, 23.12.2026)
 - Vorrang bei Grafik und Formaten: History Royale. Arena und Parkour liefen dort am besten (390 bis 1.272 Aufrufe), Fakten-Quiz meist unter 15.
 - Arena/Parkour/Landkampf mit besserer Grafik bauen (Kugeln mit Glanz und Schatten, Tiefe, 60 Bilder, Ausscheide-Effekte, stärkerer Einstieg) und mindestens 1 pro Tag einplanen.
+
+## GOAT Vault: immer 3 Videos am Tag (23.12.2026)
+
+Adrian: ab 24.12. 3 Videos am Tag, Zeiten 14:00, 18:00, 22:00. Das gilt auch nach dem 6.1. (ersetzt die Zweier-Tage). plan.json ist bis 16.1. entsprechend ergaenzt; neue Wochen ebenfalls mit 3 pro Tag anhaengen.
