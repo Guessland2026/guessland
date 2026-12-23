@@ -50,7 +50,7 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 |---|---|---|---|---|
 | Drei größte Länder weg (v5.py h) | Guessland | 24.12. | 31.12. | 1 Video, noch 2 bauen |
 | Ja/Nein-Weltkarte, z. B. Linksverkehr (v5.py l) | Map Lies | 24.12. | 31.12. | 1 Video, noch 2 bauen |
-| Du wachst hier auf, welches Jahr? (leben.py) | History Royale | folgt | 7 Tage nach Start | noch zu bauen |
+| Du wachst hier auf, welches Jahr? (jahr.py, Vorlage jahr1.json) | History Royale | 24.12. | 31.12. | 1 Video (1969, 79 n. Chr., 1888), noch 2 bauen |
 | Eine Flagge ist falsch (v6.py f) | Guessland | 25.12. | 1.1. | 1 Video, noch 2 bauen |
 
 ## Sportkanal „GOAT Vault" (seit 23.12.2026, früher „The Streets Will Never Forget")

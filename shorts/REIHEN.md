@@ -16,8 +16,11 @@ Vor jedem Lauf lesen, zusammen mit PLAN.md. Alles auf Englisch, 9:16. **Alle Rei
 **Wiedererkennung, nie ändern:** `leben.py`: Titel oben weiß/gold, derselbe Erkennungston, zuerst Porträt mit Blick in die Kamera, Uhr oder goldenes Schild, am Ende wieder das Porträt mit einer Frage.
 **Bauweise:** 10 bis 12 Szenen aus 9 bis 10 Bildern: Porträt, 8 bis 9 überraschende Alltagsdetails (Aufstehen, Essen, Kleidung, Arbeit, Marotte, Nacht), Frage. (Napoleon und da Vinci waren noch kürzer.) Beschreibung als JSON wie `werkzeuge/nap.json`.
 **Bilder:** 9 bis 10 Bilder 2:3 im Stil „cinematic, photorealistic oil painting, warm candle and window light, historically accurate“, gleiche Person in allen Bildern, Kopf in der Bildmitte, oben und unten ruhiger dunkler Bereich, keine Schrift, kein Blut. Jedes Bild ansehen: richtige Szene, Hände, Gesicht, keine falschen Gegenstände.
-**Erschienen/geplant:** Napoleon, Leonardo da Vinci.
-**Als Nächstes:** Albert Einstein · Alexander the Great · Cleopatra · Julius Caesar · Mozart · Genghis Khan · Marie Antoinette · Isaac Newton · Beethoven · Queen Victoria · Nikola Tesla · Van Gogh · Louis XIV · Marie Curie · Charles Darwin · Tutankhamun · Michelangelo · Marco Polo · Benjamin Franklin · Florence Nightingale.
+**Erschienen/geplant:** Napoleon, Leonardo da Vinci, Albert Einstein (25.12.).
+**Als Nächstes:** Alexander the Great · Cleopatra · Julius Caesar · Mozart · Genghis Khan · Marie Antoinette · Isaac Newton · Beethoven · Queen Victoria · Nikola Tesla · Van Gogh · Louis XIV · Marie Curie · Charles Darwin · Tutankhamun · Michelangelo · Marco Polo · Benjamin Franklin · Florence Nightingale.
+
+**Kamera und Musik (seit 23.12.2026, `ein.json` als Vorlage):** Wichtiges unten im Bild (Füße, Teller) mit `y`/`y2` zeigen: Kamera startet dort und fährt zum Gesicht. `x` verschiebt den Ausschnitt. Folgen ohne Stimme über 45 Sekunden: `leben.py` verbindet die Musik jetzt selbst; trotzdem auf Lücken prüfen (`silencedetect`).
+**ChatGPT:** Es kommen oft nur 4 von 5 Bildern, fehlende einzeln nachbestellen. Bett mit nackten Füßen kann der Filter ablehnen, dann den Raum ohne Person bestellen.
 
 ## 3. History Royale: „Could you survive 24 hours in …?“
 **Idee:** Der Zuschauer wacht in einer anderen Zeit auf und erlebt einen Tag Stunde für Stunde. Direkte Ansprache mit „you“.
