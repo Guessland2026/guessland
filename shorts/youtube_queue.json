@@ -4324,6 +4324,46 @@
     "publish_at": "2026-12-24T22:00:00+01:00",
     "video_id": "lmyaPypfvQM",
     "status": "uploaded"
+   },
+   {
+    "video_url": "https://raw.githubusercontent.com/Guessland2026/guessland/3b7c756962f238f5edd66a3948500b6e681886a3/shorts/sport/littler_comic.mp4",
+    "title": "Luke Littler: the darts wonder kid 🎯 #shorts",
+    "description": "Is he the GOAT of darts? Tell us in the comments and subscribe for new legends every day.",
+    "tags": [
+     "luke littler",
+     "darts",
+     "goat"
+    ],
+    "publish_at": "2026-12-25T14:00:00+01:00",
+    "video_id": "dIPDAW-yk9s",
+    "status": "uploaded"
+   },
+   {
+    "video_url": "https://raw.githubusercontent.com/Guessland2026/guessland/3b7c756962f238f5edd66a3948500b6e681886a3/shorts/sport/curry_comic.mp4",
+    "title": "Stephen Curry: the king of threes 🏀 #shorts",
+    "description": "Is he the GOAT of shooting? Tell us in the comments and subscribe for new legends every day.",
+    "tags": [
+     "stephen curry",
+     "basketball",
+     "goat",
+     "nba"
+    ],
+    "publish_at": "2026-12-25T18:00:00+01:00",
+    "video_id": "gdewGFOmJxQ",
+    "status": "uploaded"
+   },
+   {
+    "video_url": "https://raw.githubusercontent.com/Guessland2026/guessland/56da6074360f367be393ac4eff467a858098fd9d/shorts/sport/federer_comic.mp4",
+    "title": "Roger Federer: the maestro of tennis 🎾 #shorts",
+    "description": "Is he the GOAT of tennis? Tell us in the comments and subscribe for new legends every day.",
+    "tags": [
+     "roger federer",
+     "tennis",
+     "goat"
+    ],
+    "publish_at": "2026-12-25T22:00:00+01:00",
+    "video_id": "2W--6yb0uK4",
+    "status": "uploaded"
    }
   ]
  }
