@@ -139,6 +139,33 @@ serena=[
  (4,3.8,'Olympic gold medals','{}',4,0,'one in singles','three in doubles'),
  (5,3.8,'Australian Open 2017','#23',None,0,'she won it','while pregnant'),
  (1,4.4,'Our verdict: yes','GOAT?',None,0,'Is she the GOAT of tennis?','Tell us in the comments!'),
+],
+premier=[
+ (1,3.8,'Premier League goal kings','TOP 4',None,0,'the all-time scorers','Who can catch number one?'),
+ (4,3.8,'#4','{}',193,0,'Mohamed Salah','for Chelsea and Liverpool'),
+ (3,3.8,'#3','{}',208,0,'Wayne Rooney','and that overhead kick'),
+ (2,3.8,'#2','{}',213,0,'Harry Kane','in just 320 games'),
+ (1,3.8,'#1','{}',260,0,'Alan Shearer','the record to beat'),
+ (5,3.8,'The hunter','{}',127,0,'Erling Haaland','in only 148 games'),
+ (5,4.4,'Will Haaland break it?','YES',None,0,'our verdict','Do you agree? Comment!'),
+],
+guess1=[
+ (1,3.8,'Guess the legend #1','?',None,0,'Who am I?','Five clues. Think fast!'),
+ (4,3.8,'Clue 1','{}',9,0,'Olympic gold medals','plus one silver'),
+ (2,3.8,'Clue 2','{}',4,0,'golds at one Games','Los Angeles 1984'),
+ (3,3.8,'Clue 3','{}x',4,0,'long jump gold in a row','1984 · 1988 · 1992 · 1996'),
+ (3,3.8,'Clue 4','{}',65,0,'long jump wins in a row','an incredible streak'),
+ (2,3.8,'Last clue','{} s',9.86,2,'100 m world record','Tokyo, 1991'),
+ (5,4.4,'It is Carl Lewis!','GOAT?',None,0,'Is he the GOAT of athletics?','Comment below!'),
+],
+ali=[
+ (1,3.8,'Muhammad Ali: The Greatest','{}',56,0,'professional wins','37 of them by knockout'),
+ (2,3.8,'Rome 1960','GOLD',None,0,'Olympic champion','before he turned pro'),
+ (5,3.8,'1964: world champion','{}',22,0,'years old','he shocked Sonny Liston'),
+ (3,3.8,'1965: the famous photo','KO 1',None,0,'first round','in the Liston rematch'),
+ (4,3.8,'Rumble in the Jungle','1974',None,0,'he beat George Foreman','and took the title back'),
+ (5,3.8,'Three-time champion','{}',19,0,'title defences','first to win it 3 times'),
+ (1,4.4,'Our verdict: yes','GOAT?',None,0,'Is he the GOAT of boxing?','Comment below!'),
 ]
 )
 def video(k,st):
