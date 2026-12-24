@@ -15,3 +15,6 @@ Quellen:
 - https://www.wtatennis.com/news/4487583/legend-bio-serena-williams
 - https://olympics.com/en/news/tennis-serena-williams-career-statistics-facts
 - https://bleacherreport.com/articles/25452712-update-serena-williams-status-us-open-amid-injury-recovery-after-loss-wimbledon-return
+
+## Serena (26.12.)
+Erledigt am 24.12.: ZIP gesichert, Video gebaut und eingeplant.
