@@ -31,7 +31,7 @@ V=dict(
  rom=(['The Roman Empire','was completely gone','by the year 500'],False,
    [(-27,'27 BC','Augustus, first emperor','👑'),(476,'476','The West falls','🔥'),(1453,'1453','Constantinople falls','⚔️')],
    [(1,2,'977 more years',RED)],'The East lived on!','Until 39 years before Columbus'))
-BG=None
+BG=None; GLANZ=None
 def make(k,stills=None):
     global BG
     BG=BG or bg_img(R+'img/wikinger.jpg',.40,blur=3)
@@ -44,10 +44,11 @@ def make(k,stills=None):
         for i in range(len(cy)-2,-1,-1): cy[i]=min(cy[i],cy[i+1]-225)
     LX=170
     def draw(c,t):
-        c.set_source_surface(BG,0,0); c.paint()
+        BG(c,t) if callable(BG) else (c.set_source_surface(BG,0,0),c.paint())
         if t<TA:
             header(c,'hr','True or false?','Lock in your answer' if t<TC else ('It is TRUE' if ans else 'It is FALSE'),GOLD if t<TC else (GREEN if ans else RED))
             s=back(t/.45); c.save(); c.translate(W/2,760); c.scale(max(.01,s),max(.01,s)); hh=len(cl)*100+110; rr(c,-490,-hh/2,980,hh,40); c.set_source_rgba(.96,.91,.80,.97); c.fill_preserve(); c.set_source_rgb(*GOLD); c.set_line_width(6); c.stroke()
+            if GLANZ: GLANZ(c,-490,-hh/2,980,hh,40,t,-.3)
             for i,l in enumerate(cl): text(c,l,0,-hh/2+130+i*100,80,(.16,.09,.04),maxw=900)
             c.restore()
             for j,(lab,col,xx) in enumerate((('TRUE',GREEN,290),('FALSE',RED,790))):

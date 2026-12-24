@@ -229,6 +229,55 @@ def hbg(j,dark=.95):
 _D=[(random.Random(i).uniform(0,W),random.Random(i+99).uniform(0,H),random.Random(i+7).uniform(1.5,4.5),random.Random(i+3).uniform(14,46)) for i in range(70)]
 def dust(c,t):
     for i,(x,y,r,v) in enumerate(_D): c.new_path(); c.arc((x+18*math.sin(t*.7+i))%W,(y-v*t)%H,r,0,7); c.set_source_rgba(1,.82,.4,.25+.25*math.sin(t*2+i)); c.fill()
+# ---------- History Royale: lebendige Buehne (24.12.2026): Lichtstrahlen, Samtvorhaenge, Kerzenleuchter, Parkettboden
+def _vorhang(wd=190):
+    """Samt mit Falten, Goldkante, unten zur Raffung eingezogen"""
+    y=np.arange(H,dtype='f4')[:,None]; x=np.arange(wd,dtype='f4')[None,:]
+    raff=np.exp(-((y-1180)/300.)**2); edge=(wd-18)*(1-.55*raff-.10*np.clip((y-1180)/600,0,1))+9*np.sin(y/150.)
+    u=np.clip(x/np.maximum(edge,1),0,1); f=.5+.5*np.sin(u*3.6*2*math.pi+.9*np.sin(y/260.)); sh=(.26+.74*f**1.6)*(1.05-.45*np.clip(y/H,0,1))
+    rgb=np.stack([150*sh,16*sh+4,26*sh+6],2)+np.stack([70*f**6,18*f**6,14*f**6],2)*(1-.6*np.clip(y/H,0,1))[...,None]
+    gold=np.clip(1-np.abs(x-(edge-7))/8,0,1)[...,None]; rgb=rgb*(1-gold)+np.array([255,196,72],'f4')*gold*(.75+.25*np.sin(y/23.))[...,None]
+    a=np.clip(edge-x+1,0,1); out=np.dstack([np.clip(rgb,0,255),a*255]).astype('u1'); return pil2surf(Image.fromarray(out))
+_V=None
+def _leuchter(c,x,y,t,ph):
+    fl=1+.10*math.sin(t*11+ph)+.06*math.sin(t*23+ph*2)
+    c.save(); c.set_operator(C.OPERATOR_ADD); g=C.RadialGradient(x,y-150,10,x,y-150,330*fl); g.add_color_stop_rgba(0,1,.62,.18,.42); g.add_color_stop_rgba(.35,1,.45,.10,.14); g.add_color_stop_rgba(1,1,.3,0,0); c.set_source(g); c.arc(x,y-150,330*fl,0,7); c.fill(); c.restore()
+    gold=C.LinearGradient(x-60,0,x+60,0); gold.add_color_stop_rgb(0,.45,.28,.06); gold.add_color_stop_rgb(.45,1,.83,.38); gold.add_color_stop_rgb(1,.38,.22,.05)
+    c.set_source(gold); c.rectangle(x-9,y,18,230); c.fill(); c.set_line_width(12); c.set_line_cap(C.LINE_CAP_ROUND); c.move_to(x-62,y-4); c.curve_to(x-58,y+66,x+58,y+66,x+62,y-4); c.stroke()
+    for dx,dy in ((-62,-4),(0,-34),(62,-4)):
+        c.set_source(gold); c.save(); c.translate(x+dx,y+dy); c.scale(1,.35); c.new_path(); c.arc(0,0,24,0,7); c.restore(); c.fill()
+        c.set_source_rgb(.96,.90,.76); c.rectangle(x+dx-9,y+dy-66,18,66); c.fill()
+        h=(46+9*math.sin(t*13+ph+dx))*fl; sx=4*math.sin(t*7+ph+dx*.1); by=y+dy-68
+        for k,col in ((1,(1,.45,.06)),(.62,(1,.80,.22)),(.32,(1,.98,.82))):
+            c.new_path(); c.move_to(x+dx+sx,by-h*k); c.curve_to(x+dx+17*k,by-h*k*.35,x+dx+14*k,by+4,x+dx,by+4); c.curve_to(x+dx-14*k,by+4,x+dx-17*k,by-h*k*.35,x+dx+sx,by-h*k); c.set_source_rgb(*col); c.fill()
+def buehne(c,t,bg):
+    """alles hinter den Karten; bg = gemalter Hintergrund, faehrt langsam"""
+    global _V
+    if _V is None: _V=_vorhang()
+    z=1.04+.035*math.sin(t*.33-1.2); c.save(); c.translate(W/2,H*.45); c.scale(z,z); c.translate(-W/2+14*math.sin(t*.21),-H*.45); c.set_source_surface(bg,0,0); c.paint(); c.restore()
+    c.save(); c.set_operator(C.OPERATOR_ADD)
+    for i in range(7):
+        a=math.pi/2+(i-3)*.27+.07*math.sin(t*.5+i*1.7); wd=.055+.02*math.sin(t*.9+i*2.3); al=.15+.07*math.sin(t*1.3+i)
+        g=C.RadialGradient(W/2,-260,120,W/2,-260,1900); g.add_color_stop_rgba(0,1,.78,.36,al); g.add_color_stop_rgba(1,1,.70,.25,0); c.set_source(g); c.move_to(W/2,-260); c.arc(W/2,-260,2100,a-wd,a+wd); c.close_path(); c.fill()
+    c.restore()
+    hz=1560; g=C.LinearGradient(0,hz-60,0,H); g.add_color_stop_rgba(0,.10,.045,.02,0); g.add_color_stop_rgba(.2,.17,.08,.035,.95); g.add_color_stop_rgba(1,.34,.18,.07,1); c.set_source(g); c.rectangle(0,hz-60,W,H-hz+60); c.fill()
+    c.set_line_width(3); c.set_source_rgba(1,.76,.32,.30)
+    for i in range(-9,10): c.move_to(W/2+i*62,hz); c.line_to(W/2+i*250,H)
+    c.stroke()
+    for k in range(6): yy=hz+360*((k+1)/6.)**1.7; c.move_to(0,yy); c.line_to(W,yy)
+    c.stroke()
+    op=ease(t/.55); off=(1-op)*120
+    for side in (0,1):
+        c.save()
+        if side: c.translate(W,0); c.scale(-1,1)
+        c.translate(off,0); c.scale(1+(1-op)*.6,1); c.set_source_surface(_V,-6,0); c.paint(); c.restore()
+    _leuchter(c,118,1640,t,0); _leuchter(c,W-118,1640,t,2.6)
+def glanz(c,x,y,w,h,r,t,ph=0):
+    """Lichtstreif, der ueber eine Karte laeuft"""
+    u=((t+ph)%2.6)/.8
+    if u>=1: return
+    X=x-200+(w+400)*u; c.save(); rr(c,x,y,w,h,r); c.clip(); g=C.LinearGradient(X-110,0,X+110,0); g.add_color_stop_rgba(0,1,1,1,0); g.add_color_stop_rgba(.5,1,1,1,.55); g.add_color_stop_rgba(1,1,1,1,0); c.set_source(g)
+    c.move_to(X-110,y); c.line_to(X+60,y); c.line_to(X+110,y+h); c.line_to(X-60,y+h); c.close_path(); c.fill(); c.restore()
 OQ=dict(o4=[(('Basketball','1891','🏀',1891),('Volleyball','1895','🏐',1895)),(('Light bulb','Edison, 1879','💡',1879),('Telephone','1876','☎️',1876)),(('First cell phone call','1973','📱',1973),("Rubik's Cube",'1974','🧩',1974))],
  o5=[(('Titanic sinks','1912','🚢',1912),('First airplane','1903','✈️',1903)),(('Big Ben','1859','🕰️',1859),('Eiffel Tower','1889','🗼',1889)),(('Can opener','1855','🔧',1855),('Canned food','1810','🥫',1810))],
  o6=[(('YouTube','2005','▶️',2005),('iPhone','2007','📱',2007)),(('Wikipedia','2001','📚',2001),('Google','1998','🔎',1998)),(('Network email','1971','📧',1971),('Moon landing','1969','🌕',1969))],
@@ -243,12 +292,13 @@ def older(k,st):
     for i in range(3):
         t=i*(TQ+TA); ev+=[(t,'whoosh',.7)]+[(t+TQ-j,'tick',1) for j in (3,2,1)]+[(t+TQ,'ding',.9),(t+TQ,'boom',.5)]
     def frame(c,t):
-        i=min(2,int(t/(TQ+TA))); u=t-i*(TQ+TA); rev=u-TQ; a=Q[i]; w=0 if a[0][3]<a[1][3] else 1; c.set_source_surface(bg,0,0); c.paint(); dust(c,t); c.set_source(TOP); c.rectangle(0,0,W,560); c.fill(); end=i==2 and rev>1.3
+        i=min(2,int(t/(TQ+TA))); u=t-i*(TQ+TA); rev=u-TQ; a=Q[i]; w=0 if a[0][3]<a[1][3] else 1; buehne(c,t,bg); dust(c,t); c.set_source(TOP); c.rectangle(0,0,W,560); c.fill(); end=i==2 and rev>1.3
         head(c,'How many did you get?' if end else 'Which is OLDER?','0, 1, 2 or all 3? Comment!' if end else (f'ROUND {i+1} of 3' if i<2 else 'ROUND 3: THE TRAP') if rev<=0 else a[w][0]+'!',GOLD if rev<=0 or end else GREEN,end)
         for q in (0,1):
             y=655 if q==0 else 1175; p=back((u-q*.12)/.4); z=(1.03 if q==w else .93) if rev>0 else 1; c.save(); c.translate(W/2+(1-p)*(-900 if q==0 else 900),y); c.scale(z,z)
             for d,al in ((50,.10),(28,.16),(12,.22)): rr(c,-470-d/2,-205-d/2+18,940+d,410+d,60); c.set_source_rgba(0,0,0,al); c.fill()
             rr(c,-470,-205,940,410,48); g=C.LinearGradient(0,-205,0,205); cs=((.99,.95,.85),(.90,.80,.62)) if rev<=0 else (((.33,.86,.53),(.14,.58,.33)) if q==w else ((.47,.43,.40),(.30,.27,.26))); g.add_color_stop_rgb(0,*cs[0]); g.add_color_stop_rgb(1,*cs[1]); c.set_source(g); c.fill_preserve(); c.set_source_rgb(*GOLD); c.set_line_width(8); c.stroke(); rr(c,-452,-187,904,374,36); c.set_source_rgba(1,1,1,.35); c.set_line_width(2); c.stroke()
+            if rev<=0 or q==w: glanz(c,-470,-205,940,410,48,t,-q*.5)
             e=emoji(a[q][2],260); c.save(); c.translate(-292,8); c.scale(1,.25); c.restore(); sprite(c,e,-292,-2,1+.03*math.sin(t*5+q)); fg=(.16,.09,.04) if rev<=0 else WHITE; words=a[q][0]; text(c,words,150,24 if rev<=0 else -20,80,fg,maxw=560)
             if rev>0: text(c,a[q][1],150,72,62,GOLD if q!=w else WHITE,False,maxw=560)
             c.restore()
@@ -266,14 +316,14 @@ hr.V.update(
  caesar=(['Julius Caesar was','the first Roman','emperor'],False,[(-49,'49 BC','Caesar becomes dictator','⚔️'),(-44,'44 BC','Caesar is assassinated','🗡️'),(-27,'27 BC','Augustus, first emperor','👑')],[(1,2,'17 years later',RED)],'He was never emperor!','Augustus was the first'),
  pocah=(['Pocahontas and','Shakespeare lived','at the same time'],True,[(1564,'1564','Shakespeare is born','🎭'),(1596,'About 1596','Pocahontas is born','🪶'),(1616,'1616','Shakespeare dies','🕯️')],[(1,2,'About 20 years together',GREEN)],'They shared the same era!','She reached England weeks after he died'))
 def tf(k,st):
-    BR_=hr.BG; hr.BG=hbg(sum(map(ord,k)),.85); hr.render=rew('1'); o=hr.header; hr.make(k,st); hr.header=o
+    b=hbg(sum(map(ord,k)),.85); hr.BG=lambda c,t:(buehne(c,t,b),dust(c,t)); hr.GLANZ=glanz; hr.render=rew('1'); o=hr.header; hr.make(k,st); hr.header=o
 WQ=dict(w1=('Cleopatra','👑',['My family was Greek, not Egyptian','I spoke many languages','I was the last active ruler','of my dynasty in Egypt']),w2=('Julius Caesar','🏛️',['Pirates once kidnapped me','A month is named after me','I was killed on the Ides of March']),w3=('Isaac Newton','🍎',['I ran the Royal Mint','A plague sent me home from Cambridge','An apple made me famous']),w4=('Marie Curie','🧪',['I won Nobel Prizes in 2 sciences','My notebooks are still radioactive','I helped discover radium']),
  w5=('Christopher Columbus','⛵',['I crossed the Atlantic 4 times','I never set foot in today’s mainland USA','My first trip was in 1492']),w6=('Ludwig van Beethoven','🎹',['I reportedly counted 60 beans per coffee','I kept composing while going deaf','I wrote the Ninth Symphony']),w7=('Genghis Khan','🏹',['My birth name was Temüjin','Nobody has ever found my tomb','I founded the Mongol Empire']),w8=('Alexander the Great','⚔️',['Aristotle was my teacher','I reportedly named a city after my horse','I conquered Persia and died at 32']))
 WQ['w1']=('Cleopatra','👑',['My family was Greek, not Egyptian','I spoke many languages','I was Egypt’s last active pharaoh'])
 def who(k,st):
     nm,ic,cl=WQ[k]; bg=hbg(int(k[1:])+1,.9); S_=2.6; TQ=3*S_+3.2; dur=TQ+3.6; ev=[(0,'boom',.6)]+[(.15+i*S_,'whoosh',.8) for i in range(3)]+[(TQ-j,'tick',1) for j in (3,2,1)]+[(TQ,'ding',.9),(TQ,'boom',.7)]
     def frame(c,t):
-        rev=t-TQ; c.set_source_surface(bg,0,0); c.paint(); dust(c,t); c.set_source(TOP); c.rectangle(0,0,W,560); c.fill(); x,y=W/2,640; r=205*(1+.015*math.sin(t*4)); end=rev>1.5
+        rev=t-TQ; buehne(c,t,bg); dust(c,t); c.set_source(TOP); c.rectangle(0,0,W,560); c.fill(); x,y=W/2,640; r=205*(1+.015*math.sin(t*4)); end=rev>1.5
         head(c,'WHO AM I?' if rev<=0 else 'Did you get it?',f'Clue {min(3,1+int(max(0,t-.15)/S_))} of 3' if rev<=0 else 'At which clue? 1, 2 or 3? Comment!',GOLD,False)
         for d,al in ((70,.10),(40,.16),(18,.22)): c.new_path(); c.arc(x,y+16,r+d/2,0,7); c.set_source_rgba(0,0,0,al); c.fill()
         c.new_path(); c.arc(x,y,r,0,7); g=C.RadialGradient(x,y-60,20,x,y,r); g.add_color_stop_rgb(0,.30,.20,.10) if rev<=0 else g.add_color_stop_rgb(0,.98,.85,.5); g.add_color_stop_rgb(1,.07,.04,.03) if rev<=0 else g.add_color_stop_rgb(1,.72,.45,.12); c.set_source(g); c.fill_preserve(); c.set_source_rgb(*GOLD); c.set_line_width(14); c.stroke(); c.new_path(); c.arc(x,y,r+18,0,7); c.set_source_rgba(1,.85,.5,.45); c.set_line_width(4); c.stroke()
@@ -283,7 +333,7 @@ def who(k,st):
         for i,s in enumerate(cl):
             p=back((t-.15-i*S_)/.4)
             if t<.15+i*S_: continue
-            yy=1000+i*150 if rev<=0 else 1130+i*128; c.save(); c.translate(W/2+(1-p)*900,yy); zz=1 if rev<=0 else .86; c.scale(zz,zz); rr(c,-480,-62,960,124,34); c.set_source_rgba(0,0,0,.35); c.fill(); rr(c,-480,-68,960,124,34); g=C.LinearGradient(0,-68,0,56); g.add_color_stop_rgb(0,.99,.95,.85); g.add_color_stop_rgb(1,.90,.80,.62); c.set_source(g); c.fill_preserve(); c.set_source_rgb(*GOLD); c.set_line_width(5); c.stroke(); c.new_path(); c.arc(-412,-6,38,0,7); c.set_source_rgb(.16,.09,.04); c.fill(); text(c,str(i+1),-412,11,48,GOLD); text(c,s,45,10,46,(.16,.09,.04),False,maxw=810); c.restore()
+            yy=1000+i*150 if rev<=0 else 1130+i*128; c.save(); c.translate(W/2+(1-p)*900,yy); zz=1 if rev<=0 else .86; c.scale(zz,zz); rr(c,-480,-62,960,124,34); c.set_source_rgba(0,0,0,.35); c.fill(); rr(c,-480,-68,960,124,34); g=C.LinearGradient(0,-68,0,56); g.add_color_stop_rgb(0,.99,.95,.85); g.add_color_stop_rgb(1,.90,.80,.62); c.set_source(g); c.fill_preserve(); c.set_source_rgb(*GOLD); c.set_line_width(5); c.stroke(); glanz(c,-480,-68,960,124,34,t,-i*.4); c.new_path(); c.arc(-412,-6,38,0,7); c.set_source_rgb(.16,.09,.04); c.fill(); text(c,str(i+1),-412,11,48,GOLD); text(c,s,45,10,46,(.16,.09,.04),False,maxw=810); c.restore()
         if rev<=0 and t>3*S_: ring(c,W/2,1520,(TQ-t)/3.2,max(1,min(3,int(math.ceil(TQ-t-.0001)))),r=84)
         if rev>0: q=back(rev/.35); c.save(); c.translate(W/2,950); c.scale(max(.01,q),max(.01,q)); soft(c,nm,0,30,112,WHITE,maxw=980); c.restore()
         if end: mark(c,'hr',1545)

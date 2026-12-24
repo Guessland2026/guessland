@@ -36,6 +36,7 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 - 21.12.2026: Karten mit Auflösung halten 80 bis 107 Prozent, lange Rennen und Eroberungen 54 bis 63 Prozent. Folge: kürzere Kartenquizze, neue Reliefgrafik, neue Reihen „What if“, „How X really lived“, „24 hours in“.
 - 22.12.2026: 95 neue Videos (v4) für 29.12. bis 16.1. eingeplant, 6 neue Formate. Nach 4 Tagen Wiedergabe vergleichen: k, f, s, w sind Tests.
 - 22.12.2026 (Marktlauf): Bestes Video „7 countries fit inside Africa“ (5.836 Aufrufe, 106 Prozent). Schwächstes nach angesehenem Anteil, bei genug Aufrufen: „Napoleon vs Caesar vs Cleopatra: who wins the race?“ (1.285 Aufrufe, 53 Prozent). Eine Änderung: In „fit inside“ fällt das erste Land schon in der ersten Sekunde, statt nach 3 Sekunden Countdown.
+- 24.12.2026 (Grafik, v4.py): History-Royale-Quiz bekam eine lebendige Bühne (Vorhang geht auf, wandernde Lichtstrahlen, flackernde Kerzen, Parkett, Kartenglanz). Neu gerendert: o8 (5.1.), hr_ottoman (6.1.), w5 (7.1.).
 
 ## Jahreszeit (Wunsch vom 22.12.2026, gilt dauerhaft)
 - Die Kanäle sollen zur Jahreszeit passen. Zu jedem Anlass etwa eine Woche vorher passende Videos bauen und einplanen.
@@ -70,6 +71,8 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 - Kugelvideos starten sofort in Bewegung mit „PICK ONE NOW!“, kein Countdown vor dem Start.
 - Ton bei Kugelvideos: passende „GL Musik“ plus Effekte, Ziel etwa -14 LUFS.
 - Guessland-Duell (`gl.py b…`) nutzt jetzt dieselben Kugeln und 60 Bilder; Ergebnis in /home/claude/prod/arena.
+- History Royale Quiz (Which is older, Who am I, True or false; `werkzeuge/v4.py`): immer mit der neuen Bühne `buehne()` (Samtvorhänge, Lichtstrahlen, Kerzenleuchter, Parkett) und Glanzstreifen auf den Karten. Kein stehender Unschärfe-Hintergrund mehr. Vor History-Royale-Tausch die Titel bei YouTube prüfen (auch private): die Warteschlange hat dort kein status „uploaded“.
+- Gemalte Bilder (img_ein, img_leo, img_jahr usw.) immer mit ins Repo legen (shorts/werkzeuge/), sonst lassen sich diese Folgen später nicht verbessern.
 
 ## GOAT Vault: Themenplan bis Februar 2027 (2 pro Tag, 12:00 Legende/Rekord, 18:00 Duell/Quiz)
 Die Bau-Aufgabe nimmt je Woche die nächsten noch fehlenden Themen der Reihe nach. Alle Zahlen vorher prüfen.
