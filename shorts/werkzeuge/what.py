@@ -414,8 +414,229 @@ def ice(st=None):
         if i==9: lines(c,[('Would YOUR home be under water?',GOLD),('Yes or no? Comment!',WHITE)],1330,q+.2,76,90); v2.brand(c,1590)
     v2.AKZENT2=TT[9]+.8+.3 # Guthaben fuer Stimme fehlte: nur Musik und Text
     serie('/home/claude/prod/v3/w3.mp4',TT[-1],frame,ev,TT[7]+.1,'4','w3',st and [x if isinstance(x,(int,float)) else TT[x[0]]+x[1] for x in [2.6,5.2,(1,1.6),(1,4.6),(2,1.9),(2,5),(3,1.9),(3,4.8),(4,2.2),(4,4.9),(5,1.0),(5,4.6),(6,2.2),(6,5),(7,3),(8,1.0),(8,5.4),(9,2)]],[('all the ice on Earth',WHITE),('melted?',ICE)],-35,55)
+AFR=dict(zip(['Algeria','Angola','Benin','Botswana','Burkina Faso','Burundi','Cabo Verde','Cameroon','Central African Rep.','Chad','Comoros','Congo','Dem. Rep. Congo',"Côte d'Ivoire",'Djibouti','Egypt','Eq. Guinea','Eritrea','eSwatini','Ethiopia','Gabon','Gambia','Ghana','Guinea','Guinea-Bissau','Kenya','Lesotho','Liberia','Libya','Madagascar','Malawi','Mali','Mauritania','Mauritius','Morocco','Mozambique','Namibia','Niger','Nigeria','Rwanda','São Tomé and Principe','Senegal','Seychelles','Sierra Leone','Somalia','South Africa','S. Sudan','Sudan','Tanzania','Togo','Tunisia','Uganda','Zambia','Zimbabwe'],'dz ao bj bw bf bi cv cm cf td km cg cd ci dj eg gq er sz et ga gm gh gn gw ke ls lr ly mg mw ml mr mu ma mz na ne ng rw st sn sc sl so za ss sd tz tg tn ug zm zw'.split()))
+def person(c,x,y,k,col,a=1):
+    """kleines Menschen-Symbol, Hoehe etwa 100*k"""
+    c.save(); c.translate(x,y); c.scale(k,k)
+    for dx,cc,al in ((6,(0,0,.05),.45),(0,col,1)): c.new_path(); c.arc(dx,-46+dx,21,0,7); c.set_source_rgba(*cc,al*a); c.fill(); rr(c,-29+dx,-20+dx,58,74,24); c.fill()
+    c.restore()
+def africa(st=None):
+    from shapely.geometry import box
+    from shapely.ops import unary_union
+    from shapely.prepared import prep
+    D=[5.4,6.2,5.6,5.6,5.8,5.6,5.6,6.2,6.2,4.4]; TT=zeit(D); wd=world(); C0=(17,2.5); rnd=random.Random(12); PJ=lambda lo,la: geo.laea(np.array([[lo,la]],'f8'),*C0)[0]
+    kong=tuple(PJ(23.6,-2.6)+[0,60]); saha=tuple(PJ(14,23)+[0,-150]); MI_=(150,400)
+    cam=Cam(C0,MI_,[11800]); cam.R+=Cam(C0,kong,[4500,7600]).R+Cam(C0,saha,[6300,8600]).R
+    ST=[(10700,10300,MI_),(10300,9900,MI_),(10200,9900,MI_),(9900,9700,MI_),(9900,10200,MI_),(4300,3950,kong),(6100,5700,saha),(10600,10300,MI_),(10300,9900,MI_),(10300,9700,MI_)]
+    # Laender in km um C0, flaechentreu
+    LA={}
+    for m,co in AFR.items():
+        r=[geo.laea(q,*C0) for q in (wd[m]+(wd['Somaliland'] if m=='Somalia' else [])) if q[:,1].min()>-36]
+        if m=='Somalia': r=[np.array(p.exterior.coords) for p in geo.polys(unary_union([Polygon(z).buffer(6) for z in r]).buffer(-5))]
+        LA[m]=sorted(r,key=lambda z:-np.ptp(z[:,0])*np.ptp(z[:,1]))
+    assert len(LA)==54
+    FL_={m:sum(Polygon(z).buffer(0).area for z in r) for m,r in LA.items()}; REIHE=sorted(LA,key=lambda m:-FL_[m]); NS=sorted(LA,key=lambda m:LA[m][0][:,1].mean()); STA={m:.95+.036*NS.index(m) for m in LA}
+    U=unary_union([Polygon(z).buffer(6) for r in LA.values() for z in r]+[Polygon(geo.laea(q,*C0)).buffer(6) for q in wd['W. Sahara']]).buffer(-5); UP=[p for p in geo.polys(U) if p.area>600]; UZ=[np.array(p.exterior.coords) for p in UP]; FEST=max(UP,key=lambda p:p.area); pf=prep(FEST); pu_=prep(U); pi_=prep(U.buffer(-45)); AG=U.area
+    print('Afrika Mio km2',round(AG/1e6,2))
+    # Baender mit exaktem Flaechenanteil (USA, China, Indien an 30,4 Mio km2)
+    x0,y0,x1,y1=U.bounds; ys=np.linspace(y0,y1,400); cu=np.array([U.intersection(box(x0,y0,x1,y)).area for y in ys])/AG; sch=[float(np.interp(v,cu,ys)) for v in (9.5/30.4,19.1/30.4,22.4/30.4)]
+    BD=[]
+    for (a,b),co,n in zip(((y0,sch[0]),(sch[0],sch[1]),(sch[1],sch[2]),(sch[2],y1)),('us','cn','in',None),('USA','CHINA','INDIA',None)): BD.append(([np.array(p.exterior.coords) for p in geo.polys(U.intersection(box(x0-9,a,x1+9,b))) if p.area>600],co,n,a,b))
+    # Lichter: grosse Staedte und Streuung
+    ORT=[(31.2,30,22),(3.4,6.5,17),(15.3,-4.3,17),(28,-26.2,10),(13.2,-8.8,10),(39.2,-6.8,8),(32.5,15.6,6),(-4,5.3,6),(36.8,-1.3,6),(38.7,9,6),(3,36.7,3),(-7.6,33.6,4),(8.5,12,4),(7.5,9,4),(3.9,7.4,4),(-17.4,14.7,3.5),(-.2,5.6,3),(-1.6,6.7,3.5),(-8,12.6,3),(-1.5,12.4,3),(32.6,.3,4),(18.4,-33.9,5),(31,-29.9,3.5),(28.3,-15.4,3),(31,-17.8,2.5),(47.5,-18.9,4),(45.3,2,2.8),(10.2,36.8,2.5),(13.2,32.9,2),(20,32.1,1.5),(9.7,4,4),(11.5,3.9,4.5),(15,12.1,2),(29.9,31.2,5.5),(27.5,-11.7,3),(30,-2,2),(23.6,-6.1,3),(32.6,-26,2.5),(2.1,13.5,1.6),(-13.7,9.5,2.2),(-10.8,6.3,1.8),(17.1,-22.6,1),(25.9,-24.7,1),(-15.9,18.1,1.4),(2.4,6.4,2),(39.7,-4,1.5),(33.8,-13.9,1.4),(35,-15.8,1),(-5,34,1.5),(34.6,31.1,1),(32.9,24.1,1.2),(31.7,26.6,2),(30.8,29.3,2.5),(31.4,30.8,4)]
+    LI=[]
+    for lo,la,g in ORT:
+        p=PJ(lo,la); LI.append((*p,3.2+g*.42,rnd.uniform(0,1),1)); 
+        for _ in range(int(g*3)): 
+            q=(p[0]+rnd.gauss(0,150),p[1]+rnd.gauss(0,150))
+            if pf.contains(Point(q)): LI.append((*q,rnd.uniform(1.2,2.6),rnd.uniform(.1,1),.8))
+    DI=[(3,14,-4,14),(3,11,5,12),(28,34,-4,2),(35,41,5,12),(34,40,-3,0),(-16,-3,6,14),(31,31.6,24,31),(-8,9,33.5,36.5),(27,32,-30,-23),(30,36,-17,-11),(12,26,-12,2),(8,16,3,12),(45,49,-24,-15),(29,35,9,15)]
+    DI=[(3,14,4.5,13)]*5+DI[2:]+[(36.5,40,6,12)]*3+[(29,32,-4,1)]*2
+    for k in range(900):
+        a,b,d,e=rnd.choice(DI); q=PJ(rnd.uniform(a,b),rnd.uniform(d,e))
+        if pu_.contains(Point(q)): LI.append((*q,rnd.uniform(.8,2.2),rnd.uniform(.05,1),.7))
+    # Menschen-Raster
+    GI=[]; g=300
+    for j,Y in enumerate(np.arange(y0+90,y1,g*1.12)):
+        for X in np.arange(x0+60+(j%2)*g/2,x1,g):
+            if pi_.contains(Point(X,Y)): GI.append((X,Y,rnd.random()))
+    od=list(range(len(GI))); rnd.shuffle(od); JU=set(od[:len(GI)//2])
+    GR=[('Marhaba!',29,27,1),('Azul!',2,31,-1),('Nanga def?',-13.5,17,-1),('Sannu!',9,14.5,1),('Selam!',38.5,10.5,1),('Akwaaba!',-3,4.5,-1),('Mbote!',17,.5,-1),('Jambo!',35.5,-4,1),('Muraho!',28.5,3.5,1),('Mhoro!',30,-17,1),('Salama!',46.5,-19.5,1),('Dumela!',21.5,-22,-1),('Sawubona!',27,-29.5,-1)]
+    FB=[(1,.42,.35),(.35,.85,.5),(.35,.75,1),(1,.78,.25),(.85,.5,1),(1,.55,.75)]; PU=[]
+    while len(PU)<2000:
+        X,Y=rnd.uniform(x0,x1),rnd.uniform(y0,y1)
+        if pf.contains(Point(X,Y)): PU.append((X,Y,rnd.uniform(.2,3.2),rnd.choice(FB)))
+    KR=[(rnd.uniform(-math.pi,0) if k%3 else rnd.uniform(0,math.pi),rnd.uniform(230,900),rnd.uniform(16,40),rnd.uniform(0,3.2),rnd.uniform(-1,1),rnd.uniform(.35,1)) for k in range(80)]
+    # Solarfelder in der Sahara
+    PA=[]; gs=118
+    for X in np.arange(saha[0]-2900,saha[0]+2900,gs):
+        for Y in np.arange(saha[1]-1200,saha[1]+1500,gs):
+            if pf.contains(box(X-20,Y-20,X+gs,Y+gs)): PA.append((X,Y))
+    SAH=prep(Polygon([PJ(*z) for z in ((-12,18.5),(-15.5,21.5),(-12.5,27),(-7,29.3),(-1,31.8),(8,31.9),(13,30.5),(20,29.8),(25,30.3),(31,28.8),(32.8,25.5),(35,20.5),(31,17.6),(24,18),(17,17.3),(9,17.4),(1,16.6),(-6,17.8))])); PA=[p for p in PA if SAH.contains(Point(p[0]+gs/2,p[1]+gs/2))]; pc=PJ(13,25)
+    HS=[(-7.6,33.6),(3,36.7),(10.2,36.8),(13.2,32.9),(31.2,30),(-17.4,14.7),(-4,5.3),(-.2,5.6),(3.4,6.5),(7.5,9),(11.5,3.9),(15,12.1),(32.5,15.6),(38.7,9),(45.3,2),(36.8,-1.3),(32.6,.3),(30,-2),(39.2,-6.8),(15.3,-4.3),(13.2,-8.8),(28.3,-15.4),(31,-17.8),(32.6,-26),(47.5,-18.9),(28,-26.2),(18.4,-33.9),(17.1,-22.6),(25.9,-24.7),(-8,12.6),(-1.5,12.4),(2.1,13.5),(-15.9,18.1),(-13.7,9.5),(18.6,4.4),(9.4,.4),(33.8,-13.9)]; HP=[PJ(*h) for h in HS]
+    KA=[]; ein={HS.index((31.2,30))}
+    while len(ein)<len(HS): # kuerzeste Verbindungen zuerst: Baum ab Kairo, dann Querverbindungen
+        d,a,b=min((math.dist(HP[a],HP[b]),a,b) for a in ein for b in range(len(HS)) if b not in ein); KA.append((a,b)); ein.add(b)
+    nb=len(KA); KA+=[(a,b) for a in range(len(HS)) for b in range(a) if 900<math.dist(HP[a],HP[b])<2300 and (a,b) not in KA and (b,a) not in KA and rnd.random()<.30]
+    TOP5=[('South Africa','za',489,(28.5,-29.5)),('Egypt','eg',443,(32.6,25.6)),('Nigeria','ng',387,(12.2,8.3)),('Algeria','dz',332,(6.5,25.5)),('Morocco','ma',196,(-10.8,30))]
+    ev=[(1.0,'whoosh',.5),(3.3,'boom',.6)]+[(t,'whoosh',.7) for t in TT[1:-1]]+[(TT[1]+.7+.75*k,'pop',.6) for k in range(3)]+[(TT[2]+.4,'ding',.4),(TT[3]+2.4,'ding',.6)]+[(TT[4]+.3+.17*k,'pop',.35) for k in range(13)]+[(TT[5]+1.0,'boom',.5),(TT[6]+1.1,'ding',.6)]+[(TT[7]+.6+.45*k,'pop',.55) for k in range(5)]+[(TT[8]+.1,'ding',.9),(TT[9]+2.9,'ding',.45)]
+    def camera(t):
+        i=max(j for j in range(10) if t>=TT[j]); q=t-TT[i]; a,b,z=ST[i]; w=lerp(a,b,q/D[i])
+        if i: e=sm(q/.95); pa,pb,pc_=ST[i-1]; w=math.exp(lerp(math.log(pb),math.log(w),e)); z=(lerp(pc_[0],z[0],e),lerp(pc_[1],z[1],e))
+        return i,q,w,z
+    def at2(w,ctr):
+        for rw,rc,A,B in sorted(cam.R,key=lambda r:r[0]):
+            if abs(ctr[0]-rc[0])+w/2<=rw/2 and abs(ctr[1]-rc[1])+w*.98<=rw*.95: break
+        k=(rw/1500)*(W/w); M=np.float32([[k,0,W/2+(rc[0]-ctr[0])*W/w-k*750],[0,k,CY+(rc[1]-ctr[1])*W/w-k*1425]]); return [cv2.warpAffine(z,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE) for z in (A,B)]
+    def P_(Z,ctr,f): return [p for p in (pts(z,ctr,f,CY) for z in Z) if p is not None and len(p)>2]
+    def flagge(c,co,bb,al=0):
+        """Flagge fuellt den Rahmen; al: -1 oben links angelegt, 0 mittig"""
+        s=v2.fflag(co); w_,h_=s.get_width(),s.get_height(); a,b,d,e=bb; k=max((d-a)/w_,(e-b)/h_); c.save(); c.translate(a if al else (a+d)/2-w_*k/2,b if al else (b+e)/2-h_*k/2); c.scale(k,k); c.set_source_surface(s,0,0); c.get_source().set_extend(C.EXTEND_PAD); c.get_source().set_filter(C.FILTER_GOOD); c.paint(); c.restore()
+    def flagge_h(c,co,a,b,e):
+        """Flagge in Bandhoehe b..e ab x=a, Farben laufen seitlich weiter"""
+        s=v2.fflag(co); k=(e-b)/s.get_height(); c.save(); c.translate(a,b); c.scale(k,k); c.set_source_surface(s,0,0); c.get_source().set_extend(C.EXTEND_PAD); c.get_source().set_filter(C.FILTER_GOOD); c.paint(); c.restore()
+    def schild(c,s,x,y,size,a,col=WHITE):
+        if a<=0: return
+        w_=tw(c,s,size,False)+44; c.push_group(); c.translate(x,y+20*(1-a)); rr(c,-w_/2,-size*.78,w_,size*1.5,size*.45); c.set_source_rgba(.02,.05,.13,.86); c.fill_preserve(); c.set_source_rgb(*GOLD); c.set_line_width(4); c.stroke(); text(c,s,0,size*.33,size,col,False); c.pop_group_to_source(); c.paint_with_alpha(a)
+    def bbx(Q): m=max(Q,key=lambda z:np.ptp(z[:,0])*np.ptp(z[:,1])); return m[:,0].min(),m[:,1].min(),m[:,0].max(),m[:,1].max()
+    def gold(c,ctr,f,rel,lift,a=1,sweep=None):
+        Q=P_(UZ,ctr,f); c.push_group(); raised(c,Q,None,rel,lift,0,(1,.76,.27),0,sweep); c.pop_group_to_source(); c.paint_with_alpha(a)
+    def umriss(c,ctr,f,a,lw=4):
+        allp(c,P_(UZ,ctr,f)); c.set_line_join(C.LINE_JOIN_ROUND); c.set_source_rgba(1,.83,.4,.35*a); c.set_line_width(lw*3.2); c.stroke_preserve(); c.set_source_rgba(1,.9,.6,.95*a); c.set_line_width(lw); c.stroke()
+    def grenz(c,ctr,f,a):
+        for r in LA.values():
+            Q=P_(r,ctr,f)
+            if Q: allp(c,Q); c.set_line_join(C.LINE_JOIN_ROUND); c.set_source_rgba(1,1,1,a); c.set_line_width(2); c.stroke()
+    def frame(c,t):
+        t=min(t,TT[-1]-.001); i,q,w,ctr=camera(t); f=W/w; A,B=at2(w,ctr); A=A.astype('f4')*VIG; XY=lambda p:(W/2+(p[0]-ctr[0])*f,CY+(p[1]-ctr[1])*f)
+        nacht=sm(q/.7) if i==2 else 1-sm(q/.6) if i==3 else .55*sm(q/.7) if i==7 else .55*(1-sm(q/.6))+.62*sm(q/.6) if i==8 else 0
+        if nacht: L=A.mean(2,keepdims=True); A=A*(1-nacht)+(L*np.array([.62,.36,.24],'f4')+A*.10)*nacht
+        A=clouds(A,t,w,ctr,.34*(1-nacht)*(i in(0,1,9))); c.set_source_surface(surf(np.ascontiguousarray(np.clip(A,0,255).astype('u1'))),0,0); c.paint(); rel=relsurf(B,1.25,1.12) if i in(0,1,5,7,9) or (i in(2,6,8) and q<.8) else None
+        if i==0:
+            QU=P_(UZ,ctr,f); shadow(QU,14,22,22,.6*ease((t-1)/1.5),c)
+            for m in REIHE:
+                u=(t-STA[m])/.38
+                if u<=0: continue
+                Q=P_(LA[m],ctr,f)
+                klein=not Q or max(np.ptp(Q[0][:,0]),np.ptp(Q[0][:,1]))<13; k=max(.01,back(u))
+                if klein:
+                    x,y=XY(LA[m][0].mean(0)); c.save(); c.translate(x,y); c.scale(k,k); c.new_path(); c.arc(0,0,17,0,7); c.save(); c.clip(); flagge(c,AFR[m],(-24,-18,24,18)); c.restore(); c.new_path(); c.arc(0,0,17,0,7); c.set_source_rgb(1,1,1); c.set_line_width(3); c.stroke(); c.restore(); continue
+                bb=bbx(Q); mx,my=(bb[0]+bb[2])/2,(bb[1]+bb[3])/2; c.save(); c.translate(mx,my-26*(1-ease(u))); c.scale(k,k); c.translate(-mx,-my); allp(c,Q); c.set_line_join(C.LINE_JOIN_ROUND); c.save(); c.clip(); flagge(c,AFR[m],bb); c.restore(); allp(c,Q); c.set_source_rgba(1,1,1,.9); c.set_line_width(2.6); c.stroke()
+                if u<1.6: allp(c,Q); c.set_source_rgba(1,1,1,.7*max(0,1-u/1.6)); c.fill()
+                c.restore()
+            c.save(); allp(c,QU); c.clip(); mult(c,rel,.62*ease((t-1)/1.5)); c.restore()
+            u=(t-3.35)/.95
+            if u>0:
+                x,y=XY(PJ(20,4)); R=760*sm(u)+1; c.save(); c.new_path(); c.arc(x,y,R,0,7); c.clip(); gold(c,ctr,f,rel,.5,1,(t-4.1)/.9); c.restore()
+                if u<1: c.save(); allp(c,QU); c.clip(); c.new_path(); c.arc(x,y,R,0,7); c.set_source_rgba(1,1,.9,.95*(1-u*.6)); c.set_line_width(16); c.stroke(); c.restore()
+        if i==1:
+            gold(c,ctr,f,rel,.5)
+            for j,(Z,co,n,a,b) in enumerate(BD):
+                u=(q-.55-.75*j)/.5; Q=P_(Z,ctr,f)
+                if u<=0 or not Q: continue
+                xa,ya=XY((x0,a)); xb,yb=XY((x1,b)); e=ease(u); ya=max(ya,-50)
+                if co:
+                    c.save(); c.translate(0,-6); allp(c,Q); c.clip(); bx=(XY((x0,0))[0],ya,XY((x1,0))[0],yb) if co!='in' else (min(z[:,0].min() for z in Q[:1]),ya,max(z[:,0].max() for z in Q[:1]),yb); dx=(1-e)*(-1 if j%2 else 1)*900; c.rectangle(dx-60,0,W+120,H) if u<1 else None
+                    if u<1: c.clip()
+                    c.translate(dx if u<1 else 0,0); flagge_h(c,co,bx[0]+(118 if co=='us' else 118 if co=='cn' else (bx[2]-bx[0])/2-(yb-ya)*2/3),ya,yb); mult(c,rel,.6,x=-dx if u<1 else 0); c.restore(); c.save(); c.translate(0,-6); allp(c,Q); c.set_line_join(C.LINE_JOIN_ROUND); c.set_source_rgba(1,.97,.86,.95*e); c.set_line_width(5); c.stroke(); c.restore()
+                    lx,ly={'us':(21,24.5),'cn':(20,9.5),'in':(46.5,-4.2)}[co]; X,Y=XY(PJ(lx,ly)); schild(c,n,X,Y,50 if co!='in' else 42,ease((u-.6)/.6))
+                else: X,Y=XY(PJ(23.5,-21)); schild(c,'26% left',X,Y,50,e,GOLD)
+        if i==2:
+            if q<.6: gold(c,ctr,f,rel,.5,1-sm(q/.6))
+            umriss(c,ctr,f,sm((q-.3)/.6),3); c.save(); c.set_operator(C.OPERATOR_ADD)
+            for x,y,z,s,g_ in LI:
+                a=ease((q-.35-s*2.4)/.5)*g_
+                if a>0:
+                    X,Y=XY((x,y)); r=z*4.6*(.92+.08*math.sin(t*5+s*40)); G_=C.RadialGradient(X,Y,0,X,Y,r); G_.add_color_stop_rgba(0,1,.95,.72,a); G_.add_color_stop_rgba(.22,1,.76,.28,.62*a); G_.add_color_stop_rgba(1,1,.5,.05,0); c.set_source(G_); c.new_path(); c.arc(X,Y,r,0,7); c.fill()
+            c.restore()
+            for j in range(5):
+                u=back((q-1.6-.13*j)/.35)
+                if q>1.6+.13*j: g_=sm((q-2.9)/.4) if j==0 else 0; person(c,92+j*78,1050,.92*max(.01,u)*(1+.22*g_*(1 if q<9 else 0)),[lerp(a,b,g_) for a,b in zip((.80,.86,.95),GOLD)])
+        if i==3:
+            a0=sm(q/.5); umriss(c,ctr,f,1,3); allp(c,P_(UZ,ctr,f)); c.set_source_rgba(.02,.05,.13,.50*a0); c.fill()
+            for j,(x,y,s) in enumerate(GI):
+                X,Y=XY((x,y)); u=(q-.15-1.3*(y-y0)/(y1-y0))/.35
+                if u>0: g_=sm((q-2.2-s*.7)/.35) if j in JU else 0; person(c,X,Y,.25*max(.02,back(u))*(1+.5*math.sin(math.pi*g_)),[lerp(a,b,g_) for a,b in zip((.86,.90,.96),(.36,.95,.50))])
+        if i==4:
+            umriss(c,ctr,f,1,3)
+            for x,y,s,co in PU:
+                a=ease((q-s)/.3)
+                if a>0: X,Y=XY((x,y)); c.new_path(); c.arc(X,Y,3.6*a,0,7); c.set_source_rgba(*co,.9); c.fill()
+            for j,(s_,lo,la,sd) in enumerate(GR):
+                u=(q-.3-.17*j)/.4
+                if u<=0: continue
+                X,Y=XY(PJ(lo,la)); k=max(.01,back(u)); bw=tw(c,s_,40,False)+44; co=FB[j%6]; wob=3*math.sin(t*2.4+j); dx=max(20-(X-bw/2+sd*26),0)-max(X+bw/2+sd*26-(W-20),0); c.save(); c.translate(X,Y); c.scale(k,k); c.translate(0,wob)
+                for o,cc,al in ((7,(0,0,.05),.5),(0,co,1)): rr(c,-bw/2+sd*26+dx+o*.6,-92+o,bw,66,28); c.set_source_rgba(*cc,al); c.fill(); c.move_to(-13+o*.6,-32+o); c.line_to(15+o*.6,-32+o); c.line_to(0+o*.6,-2+o); c.close_path(); c.fill()
+                rr(c,-bw/2+sd*26+dx+6,-88,bw-12,26,13); c.set_source_rgba(1,1,1,.20); c.fill(); text(c,s_,sd*26+dx,-45,40,(.04,.06,.15),False); c.restore()
+        if i==5:
+            grenz(c,ctr,f,.45*sm((q-.3)/.6)); Q=P_(LA['Dem. Rep. Congo'],ctr,f); x,y=XY(kong); y-=34; u=(q-.55)/.45
+            if u>0: raised(c,Q,'cd',rel,.8*back(u),0,(.5,.5,.5),1,(q-1.0)/.9)
+            e=sm((q-.6)/2.4); R=378; a=ease((q-.7)/.4); c.new_path(); c.arc(x,y,R,0,7); c.set_source_rgba(.02,.05,.13,.72*a); c.set_line_width(40); c.stroke(); c.set_line_cap(C.LINE_CAP_ROUND)
+            if e>0: 
+                for lw,al in ((52,.22),(28,1)): c.new_path(); c.arc(x,y,R,-math.pi/2,-math.pi/2+2*math.pi*.73*e); c.set_source_rgba(.25,.55,1,al*a); c.set_line_width(lw); c.stroke()
+                b_=-math.pi/2+2*math.pi*.73*e; hx,hy=x+R*math.cos(b_),y+R*math.sin(b_); G_=C.RadialGradient(hx,hy,0,hx,hy,52); G_.add_color_stop_rgba(0,1,1,1,1); G_.add_color_stop_rgba(.4,.6,.8,1,.6); G_.add_color_stop_rgba(1,.3,.6,1,0); c.set_source(G_); c.new_path(); c.arc(hx,hy,52,0,7); c.fill()
+            for an,v,z,s,dr,hl in KR: # Kobalt-Kristalle
+                u=(q-1.0-s)/1.9
+                if not 0<u<1: continue
+                X=x+math.cos(an)*v*.8*u; Y=y+math.sin(an)*v*.62*u+330*u*u-90*u; al=min(1,u*8)*min(1,(1-u)*4); c.save(); c.translate(X,Y); c.rotate(dr*3*u+an); c.scale(z/20,z/20)
+                for P,cc in (([(0,-26),(-14,-8),(-10,20),(0,28)],(.10,.24,.80)),([(0,-26),(14,-8),(10,20),(0,28)],(.28,.52,1)),([(0,-26),(-14,-8),(0,-2),(14,-8)],(.70,.86,1))): c.new_path(); [c.line_to(*p) for p in P]; c.close_path(); c.set_source_rgba(*[min(1,k*(.8+.4*hl)) for k in cc],al); c.fill()
+                c.restore()
+        if i==6:
+            sx,sy=lerp(250,800,sm(q/D[6])),500; px,py=XY(pc); c.save(); c.set_operator(C.OPERATOR_ADD); a=ease(q/.7)
+            for k in range(16):
+                b_=k*math.pi/8+t*.10; c.new_path(); c.move_to(sx,sy); c.line_to(sx+1500*math.cos(b_-.055),sy+1500*math.sin(b_-.055)); c.line_to(sx+1500*math.cos(b_+.055),sy+1500*math.sin(b_+.055)); c.close_path(); G_=C.RadialGradient(sx,sy,60,sx,sy,900); G_.add_color_stop_rgba(0,1,.80,.35,.34*a); G_.add_color_stop_rgba(1,1,.6,.1,0); c.set_source(G_); c.fill()
+            c.restore(); g_=gs*f
+            for X0,Y0 in PA:
+                d=math.dist((X0,Y0),pc)/1000; u=(q-.6-d*.75)/.4
+                if u<=0: continue
+                X,Y=XY((X0,Y0)); k=max(.01,back(u)); z=g_*.80; gl_=math.exp(-((X-sx+(Y-900)*.35)/85)**2); c.save(); c.translate(X+g_/2,Y+g_/2); c.scale(k,k); c.rectangle(-z/2+3,-z/2+4,z,z); c.set_source_rgba(0,0,.05,.5); c.fill(); G_=C.LinearGradient(-z/2,-z/2,z/2,z/2); G_.add_color_stop_rgb(0,.16+.8*gl_,.36+.6*gl_,.80+.1*gl_); G_.add_color_stop_rgb(1,.05+.8*gl_,.13+.65*gl_,.42+.3*gl_); c.set_source(G_); c.rectangle(-z/2,-z/2,z,z); c.fill_preserve(); c.set_source_rgba(.85,.92,1,.9); c.set_line_width(1.6); c.stroke(); c.move_to(0,-z/2); c.line_to(0,z/2); c.move_to(-z/2,0); c.line_to(z/2,0); c.set_source_rgba(.75,.87,1,.55); c.set_line_width(1.1); c.stroke(); c.restore()
+            for r,al in ((190,.30),(120,.55)): G_=C.RadialGradient(sx,sy,20,sx,sy,r); G_.add_color_stop_rgba(0,1,.9,.5,al*a); G_.add_color_stop_rgba(1,1,.6,.1,0); c.set_source(G_); c.new_path(); c.arc(sx,sy,r,0,7); c.fill()
+            G_=C.RadialGradient(sx-14,sy-16,4,sx,sy,66*back(q/.5)+1); G_.add_color_stop_rgb(0,1,1,.86); G_.add_color_stop_rgb(.7,1,.86,.36); G_.add_color_stop_rgb(1,1,.70,.16); c.set_source(G_); c.new_path(); c.arc(sx,sy,66*max(.01,back(q/.5)),0,7); c.fill()
+        if i==7:
+            umriss(c,ctr,f,.7*sm(q/.5),2.5); grenz(c,ctr,f,.28*sm(q/.5))
+            for j,(m,co,_,_) in enumerate(TOP5):
+                u=(q-.5-.45*j)/.4; Q=P_(LA[m][:1],ctr,f)
+                if u>0: raised(c,Q,co,rel,.6*back(u),0,(.5,.5,.5),1,(u-.8)/2)
+            for m in ('Lesotho',):
+                if q>.9: allp(c,P_(LA[m],ctr,f)); c.set_source_rgb(.13,.14,.2); c.fill()
+            for j,(m,co,g_,o) in enumerate(TOP5): # Muenzstapel, Hoehe nach Wirtschaftsleistung
+                u=(q-.8-.45*j)/1.1
+                if u<=0: continue
+                X,Y=XY(PJ(*o)); n=int(round(g_/24*sm(u)))
+                for k in range(n):
+                    yy=Y+24-k*7.6; c.save(); c.translate(X,yy); c.scale(.76,.33)
+                    c.new_path(); c.arc(0,14,31,0,7); c.set_source_rgb(.55,.34,.06); c.fill(); c.new_path(); c.arc(0,0,31,0,7); c.set_source_rgb(1,.80,.30); c.fill_preserve(); c.set_source_rgb(.72,.47,.10); c.set_line_width(3); c.stroke(); c.new_path(); c.arc(0,0,20,0,7); c.set_source_rgb(1,.90,.52); c.fill(); c.restore()
+        if i==8:
+            if q<.6: grenz(c,ctr,f,.28*(1-q/.6))
+            umriss(c,ctr,f,1,3.5); allp(c,P_(UZ,ctr,f)); c.set_source_rgba(1,.76,.27,.10+.22*sm((q-3.3)/1)); c.fill()
+            for k,(a,b) in enumerate(KA):
+                s=.35+(2.2*k/nb if k<nb else 2.4+1.2*(k-nb)/max(1,len(KA)-nb)); u=sm((q-s)/.45)
+                if u<=0: continue
+                xa,ya=XY(HP[a]); xb,yb=XY(HP[b]); d=math.hypot(xb-xa,yb-ya); mx,my=(xa+xb)/2+(ya-yb)*.16,(ya+yb)/2+(xb-xa)*.16-d*.08; bz=lambda v:((1-v)**2*xa+2*v*(1-v)*mx+v*v*xb,(1-v)**2*ya+2*v*(1-v)*my+v*v*yb); n=max(2,int(14*u)); hell=k<nb
+                for lw,cc in ((9,(.3,1,.55,.16)),(3.2 if hell else 2,(.55,1,.70,.95 if hell else .55))): c.new_path(); [c.line_to(*bz(u*h_/n)) for h_ in range(n+1)]; c.set_source_rgba(*cc); c.set_line_width(lw); c.stroke()
+                if u>=1: v=(t*.55+k*.37)%1; X,Y=bz(v); c.new_path(); c.arc(X,Y,6,0,7); c.set_source_rgb(*GOLD); c.fill_preserve(); c.set_source_rgba(.05,.05,.1,.6); c.set_line_width(2); c.stroke()
+            for k,p in enumerate(HP):
+                X,Y=XY(p); a=ease((q-.2-k*.05)/.3)
+                if a>0: c.new_path(); c.arc(X,Y,9*a,0,7); c.set_source_rgb(1,1,1); c.fill_preserve(); c.set_source_rgb(.10,.62,.32); c.set_line_width(4); c.stroke()
+        if i==9:
+            pu=.5+.5*math.sin(q*3.2-1.5); gold(c,ctr,f,rel,.45+.35*pu,ease(q/.5),((q-.6)%1.9)/1.1); x,y=XY(PJ(19,2)); sparks(c,x,y,(q-.35)/1.5,5,70)
+        topbar(c); bottom(c); T1,T2,tq=(('But here is',WHITE),('the problem!',(1,.5,.4)),q+.05) if i==7 else (('But it has',WHITE),('already started!',GREEN),q+.05) if i==8 else (('What if Africa',WHITE),('were ONE country?',GOLD),t+.5 if i<7 else 9); lines(c,[T1,T2],238,tq,84,96)
+        if i==0: lines(c,[(f'{sum(t>=s for s in STA.values())} countries',WHITE),('become ONE giant nation',GOLD)] if t>3.3 else [(f'{sum(t>=s for s in STA.values())} countries',WHITE)],1330,t-.95 if t<3.3 else min(9,t-3.0) if t>3.75 else (t-3.3)+.12+0 if 0 else 9 if t>3.9 else max(.36,t-3.3),88,92); src(c,'54 African members of the United Nations')
+        if i==1: lines(c,[(f'{30.4*ease((q-.1)/2.6):.0f} million km²',GOLD),('USA + China + India fit inside',WHITE)],1320,q-.1,84,90); src(c,'Flags show the share of area · Scientific American')
+        if i==2: lines(c,[(f'{1.58*ease((q-.3)/2.8):.2f} billion people',GOLD),('almost 1 in 5 humans on Earth',WHITE)],1320,q-.2,84,90); src(c,'Lights: illustration · Worldometer (UN data), Pew Research')
+        if i==3: lines(c,[('Half of all people would be',WHITE),('younger than 20',GREEN)],1320,q-.2,80,90); src(c,'Median age 19.5 years · Worldometer (UN data)')
+        if i==4: lines(c,[(f'{int(2000*ease((q-.2)/3)):,}+ languages',GOLD),('a third of all on Earth',WHITE)],1320,q-.2,88,90); src(c,'Which hello do you know? · Christian Science Monitor')
+        if i==5: lines(c,[(f"{int(round(73*sm((q-.6)/2.4)))}% of the world’s cobalt",(.55,.78,1)),('comes from DR Congo',WHITE)],1320,q-.3,84,90); src(c,'Mine production, 2025 · US Geological Survey')
+        if i==6: lines(c,[(f"{int(round(60*sm((q-.5)/2.4)))}% of the world’s",GOLD),('best solar spots are here',WHITE)],1320,q-.2,84,90); src(c,'Panels: illustration · International Energy Agency')
+        if i==7: lines(c,[('Just 5 of 54 countries earn',WHITE),('about HALF of the money',GOLD)],1320,q-.2,80,90); src(c,'Share of total GDP, 2026 · Worldometer (IMF data)')
+        if i==8: lines(c,[('Its free trade area has more',WHITE),('countries than any other',GREEN)],1320,q-.2,80,90); src(c,'Lines: illustration · AfCFTA, African Union')
+        if i==9: lines(c,[('Could it work?',GOLD),('Yes or no? Comment!',WHITE)],1330,q+.2,88,92); v2.brand(c,1590)
+    v2.AKZENT2=TT[9]+.8+.7 # Guthaben fuer Stimme fehlte: nur Musik und Text
+    S=[(0,1.9),(0,3.7),(0,5.0),(1,1.6),(1,4.5),(2,1.2),(2,4.8),(3,1.2),(3,4.6),(4,1.4),(4,4.8),(5,1.8),(5,4.4),(6,1.4),(6,4.6),(7,1.6),(7,5),(8,1.6),(8,5.4),(9,1.4),(5,.45),(6,.4),(7,.4)]
+    serie('/home/claude/prod/v3/w4.mp4',TT[-1],frame,ev,TT[7]+.1,'4','w4',st and [TT[a]+b for a,b in S],[('Africa were',WHITE),('ONE country?',WHITE)],18,4)
 if __name__=='__main__':
     st='-s' in sys.argv
     if 'w1' in sys.argv: pollute2(st)
     if 'w2' in sys.argv: city2(st)
     if 'w3' in sys.argv: ice(st)
+    if 'w4' in sys.argv: africa(st)
