@@ -53,6 +53,28 @@ def burst(c,x,y,col,q,seed,n=46,power=1.0):
         if sz<1: continue
         c.save(); c.translate(px,py); c.rotate(an+q*g.uniform(-14,14)); c.move_to(-sz,-sz*.6); c.line_to(sz,-sz*.2); c.line_to(-sz*.2,sz); c.close_path()
         c.set_source_rgba(*(mix(col,WHITE,g.uniform(0,.7))),min(1,2*(1-u))); c.fill(); c.restore()
+def sparks(c,S,t):
+    """Funken und Blitz an jeder harten Beruehrung; S = (Zeit,x,y,Staerke)"""
+    for k,(to,x,y,v) in enumerate(S):
+        q=(t-to)/.26
+        if not 0<=q<1: continue
+        p=min(1,v/1000); g=np.random.default_rng(k+101)
+        sprite(c,soft(190,(1,.93,.65),1),x,y,.45+p*.75+q*.3,(1-q)**2)
+        c.set_line_cap(C.LINE_CAP_ROUND)
+        for i in range(int(6+8*p)):
+            an=g.uniform(0,6.283); d=(30+g.uniform(60,190)*p)*ease(q); ln=(16+34*p)*(1-q)
+            ux,uy=math.cos(an),math.sin(an); c.move_to(x+ux*d,y+uy*d+90*q*q); c.line_to(x+ux*(d+ln),y+uy*(d+ln)+90*q*q)
+            c.set_source_rgba(1,g.uniform(.72,1),g.uniform(.25,.8),1-q*q); c.set_line_width(7*(1-q)+1.5); c.stroke()
+def versus(c,a,b,q):
+    """FINAL DUEL: zwei Kugeln fliegen von links und rechts ein"""
+    if q<0: return
+    p=back(q/.35); y=1608; o=(1-p)*700
+    rr(c,40,y-112,W-80,232,56); c.set_source_rgba(.02,.03,.09,.9*min(1,q*4)); c.fill_preserve(); c.set_source_rgba(1,.3,.2,min(1,q*4)*(.65+.35*math.sin(q*11))); c.set_line_width(6); c.stroke()
+    for k,x in ((a,205-o),(b,W-205+o)):
+        sprite(c,soft(300,F[k][1],.9),x,y-10); draw_ball(c,k,x,y-18,74,shadow=False); text(c,F[k][0],x,y+100,34,WHITE,False,maxw=300,outline=8)
+    z=max(.01,back((q-.2)/.3))
+    if q>.2:
+        c.save(); c.translate(W/2,y+4); c.scale(z,z); text(c,'FINAL DUEL',0,-38,50,GOLD,outline=10); text(c,'VS',0,62,96,(1,.36,.26),outline=14); c.restore()
 def confetti(c,q,seed=5,n=150):
     if q<0: return
     g=np.random.default_rng(seed); cols=[GOLD,(.93,.36,.27),(.30,.75,.95),(.35,.85,.50),WHITE,(.75,.5,1)]
@@ -136,7 +158,7 @@ CX,CY,AR=540,975,478
 def sim_arena(names,seed):
     g=np.random.default_rng(seed); n=len(names); r=66 if n>8 else 74
     P=np.array([[CX+math.cos(i/n*6.283)*300,CY+math.sin(i/n*6.283)*300] for i in range(n)]); an=g.uniform(0,6.283,n); V=np.stack([np.cos(an),np.sin(an)],1)*520
-    alive=[True]*n; gap0=g.uniform(0,6.283); frames=[]; outs=[]; hits=[]; f=0; win=None; dt=1/FPS
+    alive=[True]*n; gap0=g.uniform(0,6.283); frames=[]; outs=[]; hits=[]; walls=[]; f=0; win=None; dt=1/FPS
     while f<FPS*30:
         t=f*dt; gap=(gap0+t*(1.35+t*.02))%6.283; half=0 if t<1.2 else min(.95,.20+.026*(t-1.2))
         idx=[i for i in range(n) if alive[i]]
@@ -144,7 +166,7 @@ def sim_arena(names,seed):
             P[idx]+=V[idx]*dt/2
             sub=P[idx]; sv=V[idx]; h=collide(sub,sv,r); P[idx]=sub; V[idx]=sv
             for v,i,j in h:
-                if v>260: hits.append(t)
+                if v>260: m_=(sub[i]+sub[j])/2; hits.append((t,m_[0],m_[1],v))
             for i in idx:
                 if not alive[i]: continue
                 d=P[i]-(CX,CY); L=math.hypot(*d)
@@ -155,17 +177,18 @@ def sim_arena(names,seed):
                     else:
                         u=d/L; vn=float(np.dot(V[i],u))
                         if vn>0:
+                            if vn>240: walls.append((t,math.atan2(u[1],u[0]),i,vn))
                             V[i]-=2*vn*u; j=g.uniform(-.28,.28); c_,s_=math.cos(j),math.sin(j); V[i]=np.array([c_*V[i][0]-s_*V[i][1],s_*V[i][0]+c_*V[i][1]])
                         P[i]=(CX,CY)+u*(AR-r)
         for i in idx:
             sp=math.hypot(*V[i]); tgt=540+min(1,t/18)*300; V[i]*=(1+(tgt/max(sp,1)-1)*.08)
         frames.append((P.copy(),V.copy(),list(alive),gap,half)); f+=1
         if sum(alive)==1: win=alive.index(True); break
-    return r,frames,outs,hits,win
+    return r,frames,outs,hits,win,walls
 def pick_arena(names,seed):
     best=None
     for s in range(seed*1000,seed*1000+160):
-        res=sim_arena(names,s); r,fr,outs,hits,win=res
+        res=sim_arena(names,s); r,fr,outs,hits,win,walls=res
         if win is None: continue
         L=len(fr)/FPS
         if not 15<=L<=21: continue
@@ -173,7 +196,7 @@ def pick_arena(names,seed):
         if best is None or sc>best[0]: best=(sc,res,s)
     return best[1],best[2]
 def arena(k,cfg,stills=False):
-    names=cfg['names']; (r,fr,outs,hits,win),seed=pick_arena(names,cfg['seed']); L=len(fr)/FPS; dur=L+3.4; print(k,'seed',seed,'len',round(L,2),'winner',names[win],flush=True)
+    names=cfg['names']; (r,fr,outs,hits,win,walls),seed=pick_arena(names,cfg['seed']); L=len(fr)/FPS; dur=L+3.4; print(k,'seed',seed,'len',round(L,2),'winner',names[win],flush=True)
     bg=backdrop(cfg['bg']); snow=cfg.get('snow',False)
     floor=C.ImageSurface(C.FORMAT_ARGB32,W,H); c0=C.Context(floor)
     sprite(c0,soft(1400,(0,0,0),.95),CX,CY+90,1)
@@ -182,23 +205,36 @@ def arena(k,cfg,stills=False):
     for q in (140,270,400): c0.new_path(); c0.arc(CX,CY,q,0,7); c0.set_source_rgba(1,.85,.45,.09); c0.set_line_width(3); c0.stroke()
     for i in range(12): a=i*math.pi/6; c0.move_to(CX+math.cos(a)*140,CY+math.sin(a)*140); c0.line_to(CX+math.cos(a)*400,CY+math.sin(a)*400); c0.set_source_rgba(1,.85,.45,.05); c0.set_line_width(3); c0.stroke()
     ev=[(0,'boom',.8),(0,'whoosh',.8),(1.2,'whoosh',.6)]; last=-1
-    for t in hits:
+    for t,*_ in hits:
         if t-last>.09: ev.append((t,'clack',.7)); last=t
     for n_,(t,i,p) in enumerate(outs): ev+=[(t,'shatter',1),(t,'boom',.55+.05*n_)]
     ev+=[(L,'fanfare',1),(L,'ding',.6)]
+    duel=outs[-2][0] if len(outs)>1 else L
+    if L-duel>.6: ev+=[(duel+.15,'whoosh',1),(duel+.35,'boom',.9)]+[(duel+.6+i*.55,'tick',1.3) for i in range(int((L-duel-.6)/.55))]
     def draw(c,t):
         f=min(len(fr)-1,int(t*FPS)); P,V,alive,gap,half=fr[f]; left=sum(alive)
         sh=sum(max(0,1-(t-to)/.3) for to,_,_ in outs if 0<=t-to<.3)
         if t>=L: sh=0
         c.set_source_surface(bg,0,0); c.paint(); ambient(c,t,snow)
         dx,dy=16*sh*math.sin(t*95),16*sh*math.cos(t*83); c.save(); c.translate(dx,dy)
+        dq=ease((t-duel)/.6) if duel<=t<L else 0
+        if dq: # Licht aus, Kamera naeher ran
+            c.set_source_rgba(.01,0,.05,.55*dq); c.paint(); z=1+.05*dq; c.translate(CX,CY); c.scale(z,z); c.translate(-CX,-CY)
         c.set_source_surface(floor,0,0); c.paint()
+        if dq: sprite(c,soft(1100,(1,.25,.15),.45),CX,CY,1,dq*(.6+.4*math.sin(t*9)))
         a0,a1=gap+half,gap-half+6.283
         final=left<=3; col=mix(GOLD,(1,.28,.18),.5+.5*math.sin(t*9)) if final else GOLD
         for w_,cl,off in ((34,(.30,.20,.06),14),(34,mix(col,(0,0,0),.35),6),(26,col,0),(6,mix(col,WHITE,.65),-6)):
             c.new_path(); c.arc(CX,CY+off,AR+22,a0,a1); c.set_source_rgb(*cl); c.set_line_width(w_); c.set_line_cap(C.LINE_CAP_ROUND); c.stroke()
         if half>0:
             for a in (a0,a1): sprite(c,soft(120,(1,.35,.2),1),CX+math.cos(a)*(AR+22),CY+math.sin(a)*(AR+22),1)
+        for to,a_,i,v in walls: # die Bande leuchtet, wo eine Kugel aufschlaegt
+            q=(t-to)/.35
+            if 0<=q<1:
+                cl=F[names[i]][1]; sp_=.10+.22*q; c.set_line_cap(C.LINE_CAP_ROUND)
+                for w_,col_,al in ((52,cl,.45),(22,mix(cl,WHITE,.55),.95)):
+                    c.new_path(); c.arc(CX,CY,AR+22,a_-sp_,a_+sp_); c.set_source_rgba(*col_,al*(1-q)); c.set_line_width(w_*(1-q*.6)); c.stroke()
+                sprite(c,soft(210,mix(cl,WHITE,.3),1),CX+math.cos(a_)*(AR+10),CY+math.sin(a_)*(AR+10),.6+q,(1-q)**2)
         order=sorted([i for i in range(len(names)) if alive[i]],key=lambda i:P[i][1])
         for i in order:
             col_=F[names[i]][1]
@@ -206,6 +242,7 @@ def arena(k,cfg,stills=False):
                 if f>=q: p=fr[f-q][0][i]; c.new_path(); c.arc(p[0],p[1],r*(1-q*.045),0,7); c.set_source_rgba(*col_,.10); c.fill()
         for i in order: draw_ball(c,names[i],P[i][0],P[i][1],r,*V[i])
         for i in order: label(c,F[names[i]][0],P[i][0],P[i][1]+r+24)
+        sparks(c,hits,t)
         for n_,(to,i,p) in enumerate(outs):
             q=t-to
             if 0<=q<1.1:
@@ -218,10 +255,12 @@ def arena(k,cfg,stills=False):
         topbar(c,cfg['title'],sub,t,(1,.45,.35) if left<=3 else GOLD)
         if t<1.6:
             p=back(t/.25); a=max(0,min(1,(1.6-t)/.25)); c.save(); c.translate(W/2,CY); c.scale(p or .01,p or .01); rr(c,-390,-66,780,132,66); c.set_source_rgba(*GOLD,a); c.fill(); text(c,'PICK ONE NOW!',0,22,62,(.05,.06,.14),False,a); c.restore()
-        if recent:
+        if duel+.15<=t<L:
+            a_,b_=[i for i in range(len(names)) if i not in [j for to,j,_ in outs[:len(names)-2]]][:2]; versus(c,names[a_],names[b_],t-duel-.15)
+        if recent and not (duel+.15<=t<L):
             to,i=recent[-1]; p=back((t-to)/.25); c.save(); c.translate(W/2,1575); c.scale(max(.01,p),max(.01,p)); text(c,F[names[i]][0]+' is OUT!',0,0,66,(1,.42,.34),maxw=900,outline=12); c.restore()
         # Graeber: ausgeschiedene Kugeln grau
-        done=[i for to,i,_ in outs if to<=t]
+        done=[] if duel+.15<=t<L else [i for to,i,_ in outs if to<=t]
         x0=W/2-(len(done)-1)*45
         for q,i in enumerate(done):
             x=x0+q*90; draw_ball(c,names[i],x,1662,39,shadow=False,a=.45); c.move_to(x-20,1642); c.line_to(x+20,1682); c.move_to(x+20,1642); c.line_to(x-20,1682); c.set_source_rgb(1,.3,.25); c.set_line_width(8); c.stroke()
