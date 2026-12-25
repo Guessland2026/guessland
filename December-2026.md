@@ -22,3 +22,8 @@ Vienna time. Editorial reservations only. Check the current channel inventory, C
 
 ## Editorial test
 Compare a zoomed detail with a full-flag opening, a moving meridian with a static choice, and an early leader with a late comeback. Compare retention and shares per thousand views at matched ages (24 hours and seven days). No performance claim until comparable data exists.
+
+### Map Lies · confirmed production 2026-12-25
+These replace tentative Map Lies ideas only. Claude handles publication.
+- Dec 25, 21:00 Vienna · Botswana / Austria · seven-area threshold · ready
+- Dec 26, 21:00 Vienna · Dublin / Hamburg · latitude magnifier · ready

@@ -1,0 +1,25 @@
+{
+  "MapLies": {
+    "title": "Is Botswana seven times as big as Austria? 🌍 #shorts",
+    "description": "Would you bet on seven full Austrian surface areas or fewer?\n\nNew map lie every day. Subscribe so you never trust a map again. Map data: Natural Earth\n#MapLies #CountrySize #Geography",
+    "tags": [
+      "MapLies",
+      "CountrySize",
+      "Geography"
+    ],
+    "references": [
+      "https://www.naturalearthdata.com/",
+      "https://api.worldbank.org/v2/country/AUT/indicator/AG.SRF.TOTL.K2?format=json&date=2022",
+      "https://api.worldbank.org/v2/country/BWA/indicator/AG.SRF.TOTL.K2?format=json&date=2022"
+    ],
+    "status": "ready",
+    "credits": 0,
+    "timeVienna": "21:00",
+    "dateVienna": "2026-12-25",
+    "productionDateVienna": "2026-12-25",
+    "audio": "Original local instrumental beat, countdown and reveal tones. No speech.",
+    "test": "Explicit numeric threshold in opening question",
+    "review": "2027-01-01",
+    "facts": "World Bank surface area 2022. 581730 / 83879 = 6.93535. Outlines independently scaled."
+  }
+}

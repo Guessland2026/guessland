@@ -1,0 +1,35 @@
+# Map Lies · January 2027
+
+21:00 Europe/Vienna. Tentative only, check the queue before assigning each day.
+
+- Jan 01 · open · area threshold · review Dec 25
+- Jan 02 · open · north or south · review Dec 26
+- Jan 03 · open · coastline mystery
+- Jan 04 · open · longitude sweep
+- Jan 05 · open · border zoom
+- Jan 06 · open · area threshold
+- Jan 07 · open · north or south
+- Jan 08 · open · coastline mystery
+- Jan 09 · open · longitude sweep
+- Jan 10 · open · border zoom
+- Jan 11 · open · area threshold
+- Jan 12 · open · north or south
+- Jan 13 · open · coastline mystery
+- Jan 14 · open · longitude sweep
+- Jan 15 · open · border zoom
+- Jan 16 · open · area threshold
+- Jan 17 · open · north or south
+- Jan 18 · open · coastline mystery
+- Jan 19 · open · longitude sweep
+- Jan 20 · open · border zoom
+- Jan 21 · open · area threshold
+- Jan 22 · open · north or south
+- Jan 23 · open · coastline mystery
+- Jan 24 · open · longitude sweep
+- Jan 25 · open · border zoom
+- Jan 26 · open · area threshold
+- Jan 27 · open · north or south
+- Jan 28 · open · coastline mystery
+- Jan 29 · open · longitude sweep
+- Jan 30 · open · border zoom
+- Jan 31 · open · area threshold

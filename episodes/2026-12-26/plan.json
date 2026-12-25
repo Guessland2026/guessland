@@ -1,0 +1,24 @@
+{
+  "MapLies": {
+    "title": "Dublin or Hamburg — which is farther north? 🧭 #shorts",
+    "description": "Which city did you pick before the line reached the first dot?\n\nNew map lie every day. Subscribe so you never trust a map again. Map data: Natural Earth\n#MapLies #LatitudeQuiz #Geography",
+    "tags": [
+      "MapLies",
+      "LatitudeQuiz",
+      "Geography"
+    ],
+    "references": [
+      "https://www.naturalearthdata.com/",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places_simple.geojson"
+    ],
+    "status": "ready",
+    "credits": 0,
+    "timeVienna": "21:00",
+    "dateVienna": "2026-12-26",
+    "productionDateVienna": "2026-12-25",
+    "audio": "Original local instrumental beat, countdown and reveal tones. No speech.",
+    "test": "Magnified latitude comparison after the sweep",
+    "review": "2027-01-02",
+    "facts": "Natural Earth city points Dublin 53.346731 N, Hamburg 53.551971 N. North up, linear latitude."
+  }
+}
