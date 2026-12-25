@@ -45,7 +45,7 @@ Ohne Sprecher-Reels fallen bei Guessland auf: „What if 8.3 billion people live
 | Kanal | Format | Videos | Median Aufrufe | Zum Median | Angesehen | Urteil |
 |---|---|---|---|---|---|---|
 | Map Lies | fit inside | 5 | 1.411 | 1,76 (ohne Afrika 1,14) | 101 % (3 Videos) | **mehr davon** (alle fünf über dem Schnitt, der Vorsprung ist ohne Afrika aber klein) |
-| Map Lies | True size, Größenvergleich (s) | 11 | 1.293 | 0,92 (ohne Ausreißer 1,01) | 84 % (10) | weiter testen |
+| Map Lies | True size, Größenvergleich (s) | 11 | 1.293 | 0,91 (ohne Ausreißer 1,01) | 83 % (10) | weiter testen |
 | Map Lies | Farther north/west | 1 | 1.269 | 0,91 | 65 % | noch offen |
 | Map Lies | Grenzfrage (Frankreich/Brasilien) | 1 | 1.105 | 0,85 | 51 % | noch offen |
 | Guessland | Arena und Turnier | 8 | 1.324 | 1,12 | 79 % (7) | weiter testen |
