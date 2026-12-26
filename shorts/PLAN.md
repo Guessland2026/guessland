@@ -122,3 +122,12 @@ Jedes Video ueber eine Person endet mit der Frage, ob sie der GOAT ihrer Sportar
 
 ## YouTube Upload-Limit (23.12.2026)
 Guessland, Map Lies und History Royale hatten das taegliche Upload-Limit erreicht. Dann Dialog schliessen, nicht erneut versuchen, naechster Lauf holt es nach. Ohne Kanalbestaetigung nur wenige Uploads pro Tag, also nicht alles auf einmal hochladen.
+
+## Titel, Beschreibung und Tags (Auftrag des Kanalinhabers vom 26.12.2026: „Videos beliebter machen“)
+Gilt für alle neuen Einträge in youtube_queue.json, zuerst Guessland. Vorlage: die Guessland-Einträge ab 02.01.2027 (am 26.12.2026 nach diesen Regeln umgeschrieben).
+- **Titel = Behauptung oder Wette, keine bloße Frage.** Muster der besten Videos: „Your world map is lying to you“ (2.586), „Change ONE color, get a new country“ (1.778), „One of these flags is wrong“ (1.664). Also: „X is NOT the capital“, „90% fail …“, „The map is lying …“, „Only ONE of these …“.
+- **Die Lösung nie im Titel verraten:** keine Flaggen-Emojis des gesuchten Landes, keine Hinweise wie „boot“ (Italien) oder „Spain's neighbour“, wenn es nur ein Land sein kann.
+- Das Wichtigste in die ersten 40 Zeichen, danach ein Emoji, am Ende „#shorts“. Höchstens 100 Zeichen. Wörter in GROSSBUCHSTABEN sparsam: eines pro Titel.
+- **Beschreibung:** Zeile 1 = Hook in einem Satz (worum es geht und was schwer ist). Zeile 3 = Kommentar-Aufruf mit klarer, kurzer Antwort, die vor der Auflösung geschrieben wird („👇 Comment your guess BEFORE the reveal!“, „Comment your score: 0, 1, 2 or 3?“). Danach unverändert App-Hinweis, Links, Bildquellen, Hashtags.
+- **Tags:** die themenbezogenen Tags behalten, dazu „geography quiz“, „country quiz“, „guess the country“, „quiz shorts“, „trivia“, „guessland“ (zusammen unter 500 Zeichen).
+- **Im Video selbst:** In der letzten Sekunde vor der Auflösung kurz einblenden „Comment your answer!“, und am Ende ein Standbild mit der Lösung, damit die Leute zurückspulen. Ziel: mehr Kommentare und mehr Wiederholungen, die beiden Signale, die bisher fehlen (fast alle Videos: 0 Kommentare, keine Likes).
