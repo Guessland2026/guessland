@@ -38,6 +38,7 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 - 22.12.2026 (Marktlauf): Bestes Video „7 countries fit inside Africa“ (5.836 Aufrufe, 106 Prozent). Schwächstes nach angesehenem Anteil, bei genug Aufrufen: „Napoleon vs Caesar vs Cleopatra: who wins the race?“ (1.285 Aufrufe, 53 Prozent). Eine Änderung: In „fit inside“ fällt das erste Land schon in der ersten Sekunde, statt nach 3 Sekunden Countdown.
 - 24.12.2026 (Grafik, v4.py): History-Royale-Quiz bekam eine lebendige Bühne (Vorhang geht auf, wandernde Lichtstrahlen, flackernde Kerzen, Parkett, Kartenglanz). Neu gerendert: o8 (5.1.), hr_ottoman (6.1.), w5 (7.1.).
 - 25.12.2026 (Grafik, arena.py): Funken bei Zusammenstößen, leuchtende Bande beim Aufprall, „FINAL DUEL“-Szene für die letzten 2. Neu gerendert: a2 (28.12.), a3 (31.12.).
+- 26.12.2026 (Grafik, v4.py „Who am I?“): Statt Schattenkopf und Emoji jetzt gemaltes Porträt im Goldrahmen, das mit jedem Hinweis klarer wird, dazu Strahlen, Funken und Namensband. Neu gerendert: w6 (10.1.), w7 (13.1.).
 
 ## Jahreszeit (Wunsch vom 22.12.2026, gilt dauerhaft)
 - Die Kanäle sollen zur Jahreszeit passen. Zu jedem Anlass etwa eine Woche vorher passende Videos bauen und einplanen.
@@ -74,6 +75,7 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 - Guessland-Duell (`gl.py b…`) nutzt jetzt dieselben Kugeln und 60 Bilder; Ergebnis in /home/claude/prod/arena.
 - History Royale Quiz (Which is older, Who am I, True or false; `werkzeuge/v4.py`): immer mit der neuen Bühne `buehne()` (Samtvorhänge, Lichtstrahlen, Kerzenleuchter, Parkett) und Glanzstreifen auf den Karten. Kein stehender Unschärfe-Hintergrund mehr. Vor History-Royale-Tausch die Titel bei YouTube prüfen (auch private): die Warteschlange hat dort kein status „uploaded“.
 - Arena-Videos (`arena.py`, seit 25.12.): Funken bei harten Zusammenstößen, die Bande leuchtet beim Aufprall, und bei den letzten 2 kommt „FINAL DUEL“ (Licht aus, Kamera näher, VS-Tafel). Diese Effekte in neuen Kugelformaten auch einbauen. Achtung: Die Hindernisläufe (p1, p2) lassen sich derzeit nicht neu rendern (`pick_race` findet in der Cloud keinen Lauf von 14 bis 24 s), erst reparieren, bevor neue gebaut werden.
+- „Who am I?“ (History Royale, `werkzeuge/v4.py`, seit 26.12.): in der Mitte das Porträt der Person im Goldrahmen, erst grobes Mosaik, mit jedem Hinweis klarer, Auflösung mit Strahlen und rotem Namensband. Neue Personen nur mit Porträt: `werkzeuge/bild/hr_<name>.png` (quadratisch, gemeinfrei oder selbst gemalt) und Eintrag in `BILD`. Ohne Porträt bleibt nur das alte Schattenbild.
 - Gemalte Bilder (img_ein, img_leo, img_jahr usw.) immer mit ins Repo legen (shorts/werkzeuge/), sonst lassen sich diese Folgen später nicht verbessern.
 
 ## GOAT Vault: Themenplan bis Februar 2027 (2 pro Tag, 12:00 Legende/Rekord, 18:00 Duell/Quiz)

@@ -317,25 +317,84 @@ hr.V.update(
  pocah=(['Pocahontas and','Shakespeare lived','at the same time'],True,[(1564,'1564','Shakespeare is born','🎭'),(1596,'About 1596','Pocahontas is born','🪶'),(1616,'1616','Shakespeare dies','🕯️')],[(1,2,'About 20 years together',GREEN)],'They shared the same era!','She reached England weeks after he died'))
 def tf(k,st):
     b=hbg(sum(map(ord,k)),.85); hr.BG=lambda c,t:(buehne(c,t,b),dust(c,t)); hr.GLANZ=glanz; hr.render=rew('1'); o=hr.header; hr.make(k,st); hr.header=o
+# ---------- History Royale "Who am I" (26.12.2026): gemaltes Portraet im Goldrahmen, wird mit jedem Hinweis klarer
+BILD={'Ludwig van Beethoven':'beethoven','Genghis Khan':'genghis','Cleopatra':'cleopatra','Julius Caesar':'caesar','Christopher Columbus':'columbus'}
+_PB={}
+def _portraet(n):
+    """3 Rate-Stufen (grosse Mosaiksteine, dunkel, warm) und das volle Bild"""
+    if n not in _PB:
+        a=cv2.imread(f'/home/claude/prod/bild/hr_{n}.png'); h,w=a.shape[:2]; m=int(w*.035); a=cv2.resize(a[m:h-m,m:w-m],(480,480),interpolation=cv2.INTER_LANCZOS4)
+        st=[]
+        for tiles,hell in ((6,.46),(10,.62),(16,.80)):
+            k=cv2.resize(cv2.resize(a,(tiles,tiles),interpolation=cv2.INTER_AREA),(480,480),interpolation=cv2.INTER_NEAREST).astype('f4')
+            g=k@np.array([.11,.59,.30],'f4'); k=(g[...,None]*np.array([.42,.74,1.12],'f4')*.55+k*.45)*hell
+            fx=np.minimum((np.arange(480)*tiles/480.)%1,1); kante=np.where(fx<tiles/480*2.5,.55,1.0).astype('f4'); k=k*kante[None,:,None]*kante[:,None,None]
+            st.append(surf(np.ascontiguousarray(np.clip(k,0,255).astype('u1'))))
+        st.append(surf(np.ascontiguousarray(a))); _PB[n]=st
+    return _PB[n]
+def _strahlen(c,x,y,r,t,al):
+    c.save(); c.translate(x,y); c.rotate(t*.22); c.set_operator(C.OPERATOR_ADD)
+    for i in range(18):
+        a=i*math.pi/9; g=C.RadialGradient(0,0,r*.8,0,0,r*2.2); g.add_color_stop_rgba(0,1,.80,.35,al); g.add_color_stop_rgba(1,1,.65,.2,0); c.set_source(g); c.move_to(0,0); c.arc(0,0,r*2.2,a-.07,a+.07); c.close_path(); c.fill()
+    c.restore()
+def _rahmen(c,x,y,r,t):
+    g=C.LinearGradient(x-r,y-r,x+r,y+r)
+    for o,col in ((0,(.55,.34,.07)),(.22,(1,.90,.52)),(.45,(.78,.52,.12)),(.68,(1,.95,.68)),(1,(.45,.27,.05))): g.add_color_stop_rgb(o,*col)
+    c.new_path(); c.arc(x,y,r+17,0,2*math.pi); c.set_source(g); c.set_line_width(34); c.stroke()
+    for rr_,al in ((r,.8),(r+34,.8)): c.new_path(); c.arc(x,y,rr_,0,2*math.pi); c.set_source_rgba(.22,.12,.02,al); c.set_line_width(5); c.stroke()
+    for i in range(40):
+        a=i*math.pi/20; X=x+math.cos(a)*(r+17); Y=y+math.sin(a)*(r+17); c.new_path(); c.arc(X,Y,7,0,7); c.set_source_rgb(.50,.31,.06); c.fill(); c.new_path(); c.arc(X-2,Y-2,4,0,7); c.set_source_rgb(1,.95,.70); c.fill()
+    a=t*1.9; c.new_path(); c.arc(x,y,r+17,a,a+.55); c.set_source_rgba(1,1,1,.55); c.set_line_width(16); c.set_line_cap(C.LINE_CAP_ROUND); c.stroke()
+def medaillon(c,t,rev,S_,nm,x,y,r):
+    st=_portraet(BILD[nm]); u=max(0,t-.15); i=min(2,int(u/S_)); q=u-i*S_
+    _strahlen(c,x,y,r,t,.10 if rev<=0 else .10+.30*ease(rev/.3))
+    for d,al in ((80,.10),(52,.16),(30,.24)): c.new_path(); c.arc(x,y+20,r+34+d/2,0,7); c.set_source_rgba(0,0,0,al); c.fill()
+    punch=1 if rev<=0 else 1+.09*math.sin(math.pi*min(1,rev/.35))
+    c.save(); c.translate(x,y); c.scale(punch,punch); c.translate(-x,-y)
+    def bild(s,al=1,z=1.0):
+        c.save(); c.new_path(); c.arc(x,y,r,0,7); c.clip(); k=2*r/480*z; c.translate(x,y); c.scale(k,k); c.set_source_surface(s,-240,-240); c.paint_with_alpha(al); c.restore()
+    if rev<=0:
+        bild(st[i])
+        if i and q<.45:  # alte Stufe zerfaellt von oben nach unten
+            c.save(); c.rectangle(x-r,y-r+2*r*ease(q/.45),2*r,2*r); c.clip(); bild(st[i-1]); c.restore()
+            yy=y-r+2*r*ease(q/.45); c.save(); c.new_path(); c.arc(x,y,r,0,7); c.clip(); g=C.LinearGradient(0,yy-40,0,yy+12); g.add_color_stop_rgba(0,1,.8,.3,0); g.add_color_stop_rgba(.8,1,.92,.6,.9); g.add_color_stop_rgba(1,1,.8,.3,0); c.set_source(g); c.rectangle(x-r,yy-40,2*r,52); c.fill(); c.restore()
+        soft(c,'?',x,y+62,(230,180,130)[i]*(1+.07*math.sin(t*6)),GOLD)
+    else:
+        bild(st[3],z=1.02+.05*min(1,rev/3.6))
+        if rev<.4: c.new_path(); c.arc(x,y,r,0,7); c.set_source_rgba(1,.96,.85,1-rev/.4); c.fill()
+    glanz(c,x-r,y-r,2*r,2*r,r,t,.9)
+    _rahmen(c,x,y,r,t)
+    c.restore()
+    if 0<rev<.7: c.new_path(); c.arc(x,y,r+34+420*ease(rev/.7),0,7); c.set_source_rgba(1,.88,.5,1-rev/.7); c.set_line_width(16*(1-rev/.7)+2); c.stroke()
 WQ=dict(w1=('Cleopatra','👑',['My family was Greek, not Egyptian','I spoke many languages','I was the last active ruler','of my dynasty in Egypt']),w2=('Julius Caesar','🏛️',['Pirates once kidnapped me','A month is named after me','I was killed on the Ides of March']),w3=('Isaac Newton','🍎',['I ran the Royal Mint','A plague sent me home from Cambridge','An apple made me famous']),w4=('Marie Curie','🧪',['I won Nobel Prizes in 2 sciences','My notebooks are still radioactive','I helped discover radium']),
  w5=('Christopher Columbus','⛵',['I crossed the Atlantic 4 times','I never set foot in today’s mainland USA','My first trip was in 1492']),w6=('Ludwig van Beethoven','🎹',['I reportedly counted 60 beans per coffee','I kept composing while going deaf','I wrote the Ninth Symphony']),w7=('Genghis Khan','🏹',['My birth name was Temüjin','Nobody has ever found my tomb','I founded the Mongol Empire']),w8=('Alexander the Great','⚔️',['Aristotle was my teacher','I reportedly named a city after my horse','I conquered Persia and died at 32']))
 WQ['w1']=('Cleopatra','👑',['My family was Greek, not Egyptian','I spoke many languages','I was Egypt’s last active pharaoh'])
+def band(c,nm,t):
+    """rotes Samtband mit Goldkante fuer den Namen"""
+    w=min(900,tw(c,nm,88)+110); h=124
+    for side in (-1,1):
+        X=side*(w/2-20); c.move_to(X,-h/2+26); c.line_to(X+side*78,-h/2+26); c.line_to(X+side*48,26); c.line_to(X+side*78,h/2+26); c.line_to(X,h/2+26); c.close_path(); c.set_source_rgb(.38,.04,.07); c.fill()
+    rr(c,-w/2,-h/2+10,w,h,22); c.set_source_rgba(0,0,0,.4); c.fill()
+    rr(c,-w/2,-h/2,w,h,22); g=C.LinearGradient(0,-h/2,0,h/2); g.add_color_stop_rgb(0,.80,.13,.16); g.add_color_stop_rgb(1,.48,.05,.08); c.set_source(g); c.fill_preserve(); c.set_source_rgb(*GOLD); c.set_line_width(6); c.stroke(); glanz(c,-w/2,-h/2,w,h,22,t,.5)
+    soft(c,nm,0,31,88,WHITE,maxw=w-70)
 def who(k,st):
     nm,ic,cl=WQ[k]; bg=hbg(int(k[1:])+1,.9); S_=2.6; TQ=3*S_+3.2; dur=TQ+3.6; ev=[(0,'boom',.6)]+[(.15+i*S_,'whoosh',.8) for i in range(3)]+[(TQ-j,'tick',1) for j in (3,2,1)]+[(TQ,'ding',.9),(TQ,'boom',.7)]
     def frame(c,t):
         rev=t-TQ; buehne(c,t,bg); dust(c,t); c.set_source(TOP); c.rectangle(0,0,W,560); c.fill(); x,y=W/2,640; r=205*(1+.015*math.sin(t*4)); end=rev>1.5
         head(c,'WHO AM I?' if rev<=0 else 'Did you get it?',f'Clue {min(3,1+int(max(0,t-.15)/S_))} of 3' if rev<=0 else 'At which clue? 1, 2 or 3? Comment!',GOLD,False)
-        for d,al in ((70,.10),(40,.16),(18,.22)): c.new_path(); c.arc(x,y+16,r+d/2,0,7); c.set_source_rgba(0,0,0,al); c.fill()
-        c.new_path(); c.arc(x,y,r,0,7); g=C.RadialGradient(x,y-60,20,x,y,r); g.add_color_stop_rgb(0,.30,.20,.10) if rev<=0 else g.add_color_stop_rgb(0,.98,.85,.5); g.add_color_stop_rgb(1,.07,.04,.03) if rev<=0 else g.add_color_stop_rgb(1,.72,.45,.12); c.set_source(g); c.fill_preserve(); c.set_source_rgb(*GOLD); c.set_line_width(14); c.stroke(); c.new_path(); c.arc(x,y,r+18,0,7); c.set_source_rgba(1,.85,.5,.45); c.set_line_width(4); c.stroke()
-        if rev<=0:
-            c.save(); c.new_path(); c.arc(x,y,r-7,0,7); c.clip(); c.set_source_rgb(.015,.01,.01); c.new_path(); c.arc(x,y-25,72,0,7); c.fill(); c.save(); c.translate(x,y+190); c.scale(1,.95); c.new_path(); c.arc(0,0,140,0,7); c.fill(); c.restore(); c.restore(); soft(c,'?',x,y+45,150*(1+.08*math.sin(t*6)),GOLD)
-        else: sprite(c,emoji(ic,250),x,y,back(rev/.4)); sparks(c,x,y,rev,3,70)
+        if nm in BILD: medaillon(c,t,rev,S_,nm,x,665,226); sparks(c,x,665,rev,3,90)
+        else:
+            for d,al in ((70,.10),(40,.16),(18,.22)): c.new_path(); c.arc(x,y+16,r+d/2,0,7); c.set_source_rgba(0,0,0,al); c.fill()
+            c.new_path(); c.arc(x,y,r,0,7); g=C.RadialGradient(x,y-60,20,x,y,r); g.add_color_stop_rgb(0,.30,.20,.10) if rev<=0 else g.add_color_stop_rgb(0,.98,.85,.5); g.add_color_stop_rgb(1,.07,.04,.03) if rev<=0 else g.add_color_stop_rgb(1,.72,.45,.12); c.set_source(g); c.fill_preserve(); c.set_source_rgb(*GOLD); c.set_line_width(14); c.stroke(); c.new_path(); c.arc(x,y,r+18,0,7); c.set_source_rgba(1,.85,.5,.45); c.set_line_width(4); c.stroke()
+            if rev<=0:
+                c.save(); c.new_path(); c.arc(x,y,r-7,0,7); c.clip(); c.set_source_rgb(.015,.01,.01); c.new_path(); c.arc(x,y-25,72,0,7); c.fill(); c.save(); c.translate(x,y+190); c.scale(1,.95); c.new_path(); c.arc(0,0,140,0,7); c.fill(); c.restore(); c.restore(); soft(c,'?',x,y+45,150*(1+.08*math.sin(t*6)),GOLD)
+            else: sprite(c,emoji(ic,250),x,y,back(rev/.4)); sparks(c,x,y,rev,3,70)
         for i,s in enumerate(cl):
             p=back((t-.15-i*S_)/.4)
             if t<.15+i*S_: continue
-            yy=1000+i*150 if rev<=0 else 1130+i*128; c.save(); c.translate(W/2+(1-p)*900,yy); zz=1 if rev<=0 else .86; c.scale(zz,zz); rr(c,-480,-62,960,124,34); c.set_source_rgba(0,0,0,.35); c.fill(); rr(c,-480,-68,960,124,34); g=C.LinearGradient(0,-68,0,56); g.add_color_stop_rgb(0,.99,.95,.85); g.add_color_stop_rgb(1,.90,.80,.62); c.set_source(g); c.fill_preserve(); c.set_source_rgb(*GOLD); c.set_line_width(5); c.stroke(); glanz(c,-480,-68,960,124,34,t,-i*.4); c.new_path(); c.arc(-412,-6,38,0,7); c.set_source_rgb(.16,.09,.04); c.fill(); text(c,str(i+1),-412,11,48,GOLD); text(c,s,45,10,46,(.16,.09,.04),False,maxw=810); c.restore()
+            yy=1010+i*150 if rev<=0 else 1140+i*126; c.save(); c.translate(W/2+(1-p)*900,yy); zz=1 if rev<=0 else .86; c.scale(zz,zz); rr(c,-480,-62,960,124,34); c.set_source_rgba(0,0,0,.35); c.fill(); rr(c,-480,-68,960,124,34); g=C.LinearGradient(0,-68,0,56); g.add_color_stop_rgb(0,.99,.95,.85); g.add_color_stop_rgb(1,.90,.80,.62); c.set_source(g); c.fill_preserve(); c.set_source_rgb(*GOLD); c.set_line_width(5); c.stroke(); glanz(c,-480,-68,960,124,34,t,-i*.4); c.new_path(); c.arc(-412,-6,38,0,7); c.set_source_rgb(.16,.09,.04); c.fill(); text(c,str(i+1),-412,11,48,GOLD); text(c,s,45,10,46,(.16,.09,.04),False,maxw=810); c.restore()
         if rev<=0 and t>3*S_: ring(c,W/2,1520,(TQ-t)/3.2,max(1,min(3,int(math.ceil(TQ-t-.0001)))),r=84)
-        if rev>0: q=back(rev/.35); c.save(); c.translate(W/2,950); c.scale(max(.01,q),max(.01,q)); soft(c,nm,0,30,112,WHITE,maxw=980); c.restore()
+        if rev>0: q=back(rev/.35); c.save(); c.translate(W/2,995); c.scale(max(.01,q),max(.01,q)); band(c,nm,t); c.restore()
         if end: mark(c,'hr',1545)
     go(k,dur,frame,ev,TQ,'6',st,[1,S_+1,3*S_+1.2,TQ+.8,dur-.5])
 # ---------- neue Laendersaetze fuer v3
