@@ -71,3 +71,22 @@ Gemessene Wiedergabe: „fit inside Africa“ 107 %, „Your world map is lying�
 - Abwechslung: nie zwei gleiche Formate direkt hintereinander.
 - **Englische Sprecher-Reels:** Länge und Tempo bleiben wie im Original (meist 20 bis 34 Sekunden), nicht kürzen oder beschleunigen, nie Musik.
 - **Idee vom Kanalinhaber:** immer wieder echte Bilder und Ansichten aus der Guessland-App zeigen (Quizfotos, Weltkarte, Spielmodi), mit Bildnachweis.
+
+## Einfach gegen aufwendig
+Wöchentliche Prüfung für Guessland (Vermutung von Adrian: aufwendige Videos laufen schwächer). Beim Neuschreiben dieser Datei behalten.
+
+**Stand 26.12.2026, 9:00 Uhr Wien** (öffentliche Videos ab 48 Stunden)
+
+| Gruppe | Videos | Median Aufrufe | Angesehen (Median) | Abos | Urteil |
+|---|---|---|---|---|---|
+| A einfach | 32 | 1.127 (gleich alt wie D, 13 Videos: 1.005) | 70 % | 21 | Vergleichswert |
+| B Relief-Karten-Quiz (gl3, v4) | 0 | – | – | – | offen, erstes Video am 27.12. um 18:00 |
+| C „What if“ | 1 | 180 nach 2,5 Tagen (A mit 2 bis 3,5 Tagen: 1.035) | 40 % (erst 44 Aufrufe) | 0 | offen, ein Einzelfall |
+| D Sprecher-Reels | 5 | 42 | 51 % | 0 | klar schwächer als A, bleibt fest |
+
+- **Urteil frühestens:** B ab 31.12. mittags (6 Videos), C ab 30.12. abends (3 Videos). Also beim nächsten Lauf ab 2.1. möglich.
+- **D:** Kaum ausgespielt (14 bis 125 Aufrufe). Die Uhrzeit erklärt es wohl nicht: Einfache Videos um 14:00 und 15:00 kamen auf 1.008 bis 1.744. Der Anteil beruht auf sehr wenigen Aufrufen. Ob Aufwand oder Format der Grund ist, lässt sich daraus nicht ablesen.
+- **Innerhalb von A:** Kartenlüge/Größe 1.954 (91 %, 2 Videos), Arena und Turnier 1.325 (76 %, 8), falsche Flagge 1.252 (97 %, 2), Hindernislauf 1.151 (66 %, 4), Landkampf 1.089 (56 %, 3), Emoji 954 (72 %, 6), Ball 770 (61 %, 2). Die Altersspanne ist groß (2 bis 10 Tage), daher nur Hinweise.
+- **Titel und Einstieg:** Eine klare Aufgabe oder überraschende Behauptung (falsche Flagge, „Your world map is lying“, „Which country is bigger“) hält 89 bis 102 %, lange Rennen und Landkämpfe 49 bis 60 %.
+- **Unter 48 Stunden, nicht gewertet:** „Change ONE color“ 1.744, falsche Flagge 1.203, „3 biggest countries are gone“ 1.148. Schwach: Weihnachtsfragen 16 bis 172, Umriss 123, Ball 69 und 143. Bei diesen spielen auch die Feiertage mit hinein.
+- **Geändert:** nichts, weil B und C noch nicht genug Videos haben.
