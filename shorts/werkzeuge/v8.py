@@ -184,6 +184,42 @@ ali=[
  (4,3.8,'Rumble in the Jungle','1974',None,0,'he beat George Foreman','and took the title back'),
  (5,3.8,'Three-time champion','{}',19,0,'title defences','first to win it 3 times'),
  (1,4.4,'Our verdict: yes','GOAT?',None,0,'Is he the GOAT of boxing?','Comment below!'),
+],
+schu=[
+ (1,3.8,'Michael Schumacher','{}x',7,0,'Formula 1 world champion','1994 · 1995 · 2000 to 2004'),
+ (4,3.8,'The Ferrari years','{}',5,0,'titles in a row','2000 to 2004'),
+ (3,3.8,'Race wins','{}',91,0,'Grand Prix victories','and that famous jump'),
+ (5,3.8,'Fast in any weather','{}',68,0,'pole positions','plus 155 podiums'),
+ (2,3.8,'The year 2004','{}',13,0,'wins in one season','out of 18 races'),
+ (4,3.8,'The year 2002','17/17',None,0,'races on the podium','every single one'),
+ (1,4.4,'Our verdict: yes','GOAT?',None,0,'Is he the GOAT of Formula 1?','Tell us in the comments!'),
+],
+bannister=[
+ (1,3.8,'Roger Bannister: the mile','4:00',None,0,'the magic barrier','the record was 4:01.3'),
+ (2,3.8,'Oxford, 6 May 1954','3:59.4',None,0,'first mile ever','under four minutes'),
+ (4,3.8,'And on the side?','{}',25,0,'years old','and a medical student'),
+ (3,3.8,'The record only lasted','{}',46,0,'days','John Landy ran 3:57.9'),
+ (1,3.8,'The Miracle Mile, 1954','3:58.8',None,0,'he beat John Landy','in Vancouver'),
+ (3,3.8,'The mile record today','3:42.66',None,0,'Josh Kerr','London, July 2026'),
+ (2,4.4,'Our verdict: a legend','GOAT?',None,0,'Is he the GOAT of the mile?','Tell us in the comments!'),
+],
+schuham=[
+ (3,3.8,'Schumacher or Hamilton?','VS',None,0,'the great F1 debate','We have an answer'),
+ (1,3.8,'World titles','7 : 7',None,0,'Schumacher : Hamilton','dead level'),
+ (5,3.8,'Titles in a row','5 : 4',None,0,'Schumacher : Hamilton','point for Schumacher'),
+ (2,3.8,'Race wins','91 : 106',None,0,'Schumacher : Hamilton','point for Hamilton'),
+ (3,3.8,'Pole positions','68 : 104',None,0,'Schumacher : Hamilton','point for Hamilton'),
+ (4,3.8,'Podiums','155 : 208',None,0,'Schumacher : Hamilton','point for Hamilton'),
+ (2,4.4,'Our verdict','HAMILTON',None,0,'Is he the GOAT of Formula 1?','Tell us in the comments!'),
+],
+pele=[
+ (1,3.8,'Pelé: the king of football','{}',3,0,'World Cups won','the only player ever'),
+ (3,3.8,'Sweden 1958','{}',17,0,'years old','youngest world champion ever'),
+ (4,3.8,'1958 semi-final','{}',3,0,'goals against France','youngest World Cup hat-trick'),
+ (2,3.8,'For Brazil','{}',77,0,'goals','in 92 internationals'),
+ (4,3.8,'The whole career','{}',1279,0,'goals','the Guinness figure'),
+ (5,3.8,'Mexico 1970','#3',None,0,'his third World Cup','1958 · 1962 · 1970'),
+ (2,4.4,'Our verdict: a true king','GOAT?',None,0,'Is he the GOAT of football?','Tell us in the comments!'),
 ]
 )
 def video(k,st):
