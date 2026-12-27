@@ -21,7 +21,7 @@
  },
  {
   "datum": "2026-12-29",
-  "zeit": "15:00",
+  "zeit": "12:00",
   "figur": "kanye",
   "kuenstler": "Kanye West",
   "song": "Through the Wire",
@@ -31,7 +31,7 @@
  },
  {
   "datum": "2026-12-29",
-  "zeit": "20:00",
+  "zeit": "15:00",
   "figur": "drake",
   "kuenstler": "Drake",
   "song": "Started From the Bottom",
@@ -40,8 +40,8 @@
   "status": "gebaut"
  },
  {
-  "datum": "2026-12-30",
-  "zeit": "15:00",
+  "datum": "2026-12-29",
+  "zeit": "20:00",
   "figur": "kanye",
   "kuenstler": "Kanye West",
   "song": "Runaway",
@@ -51,7 +51,7 @@
  },
  {
   "datum": "2026-12-30",
-  "zeit": "20:00",
+  "zeit": "12:00",
   "figur": "drake",
   "kuenstler": "Drake",
   "song": "God's Plan",
@@ -60,7 +60,7 @@
   "status": "offen"
  },
  {
-  "datum": "2026-12-31",
+  "datum": "2026-12-30",
   "zeit": "15:00",
   "figur": "bruno",
   "kuenstler": "Bruno Mars",
@@ -70,7 +70,7 @@
   "status": "offen"
  },
  {
-  "datum": "2026-12-31",
+  "datum": "2026-12-30",
   "zeit": "20:00",
   "figur": "kanye",
   "kuenstler": "Kanye West",
@@ -80,8 +80,8 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-01",
-  "zeit": "15:00",
+  "datum": "2026-12-31",
+  "zeit": "12:00",
   "figur": "kanye",
   "kuenstler": "Kanye West",
   "song": "Homecoming",
@@ -90,8 +90,8 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-01",
-  "zeit": "20:00",
+  "datum": "2026-12-31",
+  "zeit": "15:00",
   "figur": "bruno",
   "kuenstler": "Bruno Mars",
   "song": "Locked Out of Heaven",
@@ -100,8 +100,8 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-02",
-  "zeit": "15:00",
+  "datum": "2026-12-31",
+  "zeit": "20:00",
   "figur": "eminem",
   "kuenstler": "Eminem",
   "song": "Lose Yourself",
@@ -110,8 +110,8 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-02",
-  "zeit": "20:00",
+  "datum": "2027-01-01",
+  "zeit": "12:00",
   "figur": "badbunny",
   "kuenstler": "Bad Bunny",
   "song": "DtMF",
@@ -120,7 +120,7 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-03",
+  "datum": "2027-01-01",
   "zeit": "15:00",
   "figur": "kanye",
   "kuenstler": "Kanye West",
@@ -130,7 +130,7 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-03",
+  "datum": "2027-01-01",
   "zeit": "20:00",
   "figur": "drake",
   "kuenstler": "Drake",
@@ -140,8 +140,8 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-04",
-  "zeit": "15:00",
+  "datum": "2027-01-02",
+  "zeit": "12:00",
   "figur": "drake",
   "kuenstler": "Drake",
   "song": "Hotline Bling",
@@ -150,8 +150,8 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-04",
-  "zeit": "20:00",
+  "datum": "2027-01-02",
+  "zeit": "15:00",
   "figur": "bruno",
   "kuenstler": "Bruno Mars",
   "song": "Grenade",
@@ -160,8 +160,8 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-05",
-  "zeit": "15:00",
+  "datum": "2027-01-02",
+  "zeit": "20:00",
   "figur": "kanye",
   "kuenstler": "Kanye West",
   "song": "All Falls Down",
@@ -170,8 +170,8 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-05",
-  "zeit": "20:00",
+  "datum": "2027-01-03",
+  "zeit": "12:00",
   "figur": "drake",
   "kuenstler": "Drake",
   "song": "Nice for What",
@@ -180,7 +180,7 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-06",
+  "datum": "2027-01-03",
   "zeit": "15:00",
   "figur": "bruno",
   "kuenstler": "Bruno Mars",
@@ -190,7 +190,7 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-06",
+  "datum": "2027-01-03",
   "zeit": "20:00",
   "figur": "kanye",
   "kuenstler": "Kanye West",
@@ -200,8 +200,8 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-07",
-  "zeit": "15:00",
+  "datum": "2027-01-04",
+  "zeit": "12:00",
   "figur": "badbunny",
   "kuenstler": "Bad Bunny",
   "song": "MIA",
@@ -210,8 +210,8 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-07",
-  "zeit": "20:00",
+  "datum": "2027-01-04",
+  "zeit": "15:00",
   "figur": "tupac",
   "kuenstler": "2Pac",
   "song": "Dear Mama",
@@ -220,8 +220,8 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-08",
-  "zeit": "15:00",
+  "datum": "2027-01-04",
+  "zeit": "20:00",
   "figur": "kanye",
   "kuenstler": "Kanye West",
   "song": "Flashing Lights",
@@ -230,8 +230,8 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-08",
-  "zeit": "20:00",
+  "datum": "2027-01-05",
+  "zeit": "12:00",
   "figur": "drake",
   "kuenstler": "Drake",
   "song": "Take Care",
@@ -240,7 +240,7 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-09",
+  "datum": "2027-01-05",
   "zeit": "15:00",
   "figur": "eminem",
   "kuenstler": "Eminem",
@@ -250,7 +250,7 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-09",
+  "datum": "2027-01-05",
   "zeit": "20:00",
   "figur": "badbunny",
   "kuenstler": "Bad Bunny",
@@ -260,8 +260,8 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-10",
-  "zeit": "15:00",
+  "datum": "2027-01-06",
+  "zeit": "12:00",
   "figur": "kanye",
   "kuenstler": "Kanye West",
   "song": "Touch the Sky",
@@ -270,8 +270,8 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-10",
-  "zeit": "20:00",
+  "datum": "2027-01-06",
+  "zeit": "15:00",
   "figur": "drake",
   "kuenstler": "Drake",
   "song": "Controlla",
@@ -280,8 +280,8 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-11",
-  "zeit": "15:00",
+  "datum": "2027-01-06",
+  "zeit": "20:00",
   "figur": "tupac",
   "kuenstler": "2Pac",
   "song": "Changes",
@@ -290,8 +290,8 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-11",
-  "zeit": "20:00",
+  "datum": "2027-01-07",
+  "zeit": "12:00",
   "figur": "bruno",
   "kuenstler": "Bruno Mars",
   "song": "Uptown Funk",
@@ -300,7 +300,7 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-12",
+  "datum": "2027-01-07",
   "zeit": "15:00",
   "figur": "kanye",
   "kuenstler": "Kanye West",
@@ -310,7 +310,7 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-12",
+  "datum": "2027-01-07",
   "zeit": "20:00",
   "figur": "drake",
   "kuenstler": "Drake",
@@ -320,8 +320,8 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-13",
-  "zeit": "15:00",
+  "datum": "2027-01-08",
+  "zeit": "12:00",
   "figur": "eminem",
   "kuenstler": "Eminem",
   "song": "Mockingbird",
@@ -330,8 +330,8 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-13",
-  "zeit": "20:00",
+  "datum": "2027-01-08",
+  "zeit": "15:00",
   "figur": "bruno",
   "kuenstler": "Bruno Mars",
   "song": "Just the Way You Are",
@@ -340,8 +340,8 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-14",
-  "zeit": "15:00",
+  "datum": "2027-01-08",
+  "zeit": "20:00",
   "figur": "kanye",
   "kuenstler": "Kanye West",
   "song": "Can't Tell Me Nothing",
@@ -350,8 +350,8 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-14",
-  "zeit": "20:00",
+  "datum": "2027-01-09",
+  "zeit": "12:00",
   "figur": "drake",
   "kuenstler": "Drake",
   "song": "In My Feelings",
@@ -360,7 +360,7 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-15",
+  "datum": "2027-01-09",
   "zeit": "15:00",
   "figur": "badbunny",
   "kuenstler": "Bad Bunny",
@@ -370,7 +370,7 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-15",
+  "datum": "2027-01-09",
   "zeit": "20:00",
   "figur": "kanye",
   "kuenstler": "Kanye West",
@@ -380,8 +380,8 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-16",
-  "zeit": "15:00",
+  "datum": "2027-01-10",
+  "zeit": "12:00",
   "figur": "eminem",
   "kuenstler": "Eminem",
   "song": "The Real Slim Shady",
@@ -390,8 +390,8 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-16",
-  "zeit": "20:00",
+  "datum": "2027-01-10",
+  "zeit": "15:00",
   "figur": "drake",
   "kuenstler": "Drake",
   "song": "Nonstop",
@@ -400,8 +400,8 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-17",
-  "zeit": "15:00",
+  "datum": "2027-01-10",
+  "zeit": "20:00",
   "figur": "kanye",
   "kuenstler": "Kanye West",
   "song": "POWER",
@@ -410,8 +410,8 @@
   "status": "offen"
  },
  {
-  "datum": "2027-01-17",
-  "zeit": "20:00",
+  "datum": "2027-01-11",
+  "zeit": "12:00",
   "figur": "tupac",
   "kuenstler": "2Pac",
   "song": "Keep Ya Head Up",

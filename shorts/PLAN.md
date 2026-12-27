@@ -147,12 +147,12 @@ Adrian hat fünf Creator-Reels zum Thema Reichweite geschickt und will sie umges
 - **Teilbar** (gwendolyneem): Jede Woche mindestens ein Guessland-Video, das man einem Freund schickt („Send this to someone who …“).
 
 ## Block Hits (früher Sparky, seit 27.12.2026)
-Adrian hat den Sparky-Kanal zum Song-Kanal gemacht: bekannte Songs, nachgespielt von 3D-Figuren. Keine Sparky-Folgen mehr hochladen. Ziel: jeden Tag 2 Videos (15:00 und 20:00 Wien). **Hochladen macht Adrian selbst am Handy**, weil er dort den Originalsong drüberlegt. Darum nichts in die Warteschlange `blockhits` eintragen. Werkzeug und Regeln: `werkzeuge/song3d/README.md`.
+Adrian hat den Sparky-Kanal zum Song-Kanal gemacht: bekannte Songs, nachgespielt von 3D-Figuren. Keine Sparky-Folgen mehr hochladen. Ziel: jeden Tag 3 Videos (12:00, 15:00 und 20:00 Wien). **Hochladen macht Adrian selbst am Handy**, weil er dort den Originalsong drüberlegt. Darum nichts in die Warteschlange `blockhits` eintragen. Werkzeug und Regeln: `werkzeuge/song3d/README.md`.
 - **Erst verstehen, worum es im Song geht**, dann eine kleine Geschichte daraus bauen (Anfang, Wendung, Schluss). Die Stimmung muss passen: Liebeslied mit Partnerin, Trennung traurig, Party laut. Man soll das Video auch ohne Ton gern ansehen.
-- **Nah am Inhalt:** Einen Ausschnitt von 22 bis 28 Sekunden festlegen (meist Songanfang oder Refrain) und dessen Motive in derselben Reihenfolge als Szenen zeigen, alle 2 bis 3 Sekunden ein neues. Adrian immer sagen, ab welcher Sekunde des Songs und wie lange.
+- **Nah am Inhalt:** Einen Ausschnitt von etwa 30 Sekunden (28 bis 30) festlegen (meist Songanfang oder Refrain) und dessen Motive in derselben Reihenfolge als Szenen zeigen, alle 2 bis 3 Sekunden ein neues. Adrian immer sagen, ab welcher Sekunde des Songs und wie lange.
 - Kein Songtext im Bild, kein Originalsong in der Datei: nur leise Effekte, Titel ehrlich („If … was a 3D cartoon“), Hinweis „Unofficial fan animation“.
 - Vorrang: Kanye West und Drake (zusammen mindestens die Hälfte). Dazu Bad Bunny, Bruno Mars, Travis Scott, Future, Kendrick Lamar, Eminem, 50 Cent, Tupac.
 - Schon gebaut: Headlines (online), Stronger, Started From the Bottom.
-- **Tagesplan bis 17.1.2027:** `blockhits/plan.json` (Datum, Uhrzeit, Song, Outfit, Thema). Er ist maßgeblich. Künstler dieser drei Wochen: Kanye West, Drake, Bad Bunny, Bruno Mars, 2Pac, Eminem.
+- **Tagesplan:** `blockhits/plan.json` (Datum, Uhrzeit, Song, Outfit, Thema). Er ist maßgeblich. Künstler dieser drei Wochen: Kanye West, Drake, Bad Bunny, Bruno Mars, 2Pac, Eminem.
 - **Outfits** passen zur Ära des Songs (`OUTFITS` in cast.js), damit man den Künstler sofort erkennt, z. B. „Through the Wire“ im orange-blau gestreiften Pullover. Gesicht bleibt immer gleich, innerhalb eines Videos ein Outfit. Keine Logos, Wappen oder Maskottchen.
 - **Vorbild-Stil** (zwei Reels von Adrian): alle 2 bis 3 Sekunden eine neue, wortwörtlich nachgespielte Szene am passenden Ort, Nebenfiguren spielen mit, kräftiges Licht, viele Details im Raum.
