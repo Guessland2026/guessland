@@ -5,13 +5,13 @@
  "szenen": [
   {"bild": "img_rom/rom_1.jpg", "dauer": 4.2, "uhr": 6, "zeit": "6 AM", "text": [["You wake up in 100 AD.", 0], ["Every street can KILL you", 1]]},
   {"bild": "img_rom/rom_2.jpg", "dauer": 4.9, "uhr": 6.5, "zeit": "6:30 AM", "text": [["Your home: ONE room", 1], ["for the whole family", 0]], "klein": "Top floor, little or no running water"},
-  {"bild": "img_rom/rom_3.jpg", "y": 0.72, "y2": 0.4, "dauer": 5.0, "uhr": 7, "zeit": "7 AM", "text": [["Your job: washing clothes", 0], ["in human URINE", 1]], "klein": "It bleached the cloth. An emperor even taxed it"},
-  {"bild": "img_rom/rom_4.jpg", "dauer": 4.8, "uhr": 13, "zeit": "1 PM", "text": [["Need the toilet?", 0], ["You sit next to STRANGERS", 1]], "klein": "Public latrines had many seats, side by side"},
+  {"bild": "img_rom/rom_3.jpg", "y": 0.72, "y2": 0.31, "dauer": 5.0, "uhr": 7, "zeit": "7 AM", "text": [["Your job: washing clothes", 0], ["in human URINE", 1]], "klein": "It bleached the cloth. An emperor even taxed it"},
+  {"bild": "img_rom/rom_4.jpg", "dauer": 4.8, "uhr": 13, "zeit": "1 PM", "text": [["Need the toilet?", 0], ["You sit next to STRANGERS", 1]], "klein": "Public latrines had many seats, side by side", "y": 0.76, "y2": 0.46, "x": -0.6},
   {"bild": "img_rom/rom_5.jpg", "dauer": 4.9, "uhr": 14, "zeit": "2 PM", "text": [["The Colosseum: 50,000 people.", 0], ["SAILORS run the sunshade", 1]], "klein": "It opened in 80 AD"},
-  {"bild": "img_rom/rom_6.jpg", "dauer": 5.1, "uhr": 15, "zeit": "3 PM", "text": [["Epilepsy? Some doctors wrote:", 0], ["drink GLADIATOR blood", 1]], "klein": "Reported by several ancient medical authors"},
-  {"bild": "img_rom/rom_7.jpg", "dauer": 4.9, "uhr": 16, "zeit": "4 PM", "text": [["Bath time! But a layer of", 0], ["DIRT floats on the water", 1]], "klein": "Some baths rarely changed it"},
-  {"bild": "img_rom/rom_8.jpg", "dauer": 5.0, "uhr": 17, "zeit": "5 PM", "text": [["Dinner with fermented", 0], ["FISH sauce. Worms? Maybe", 1]], "klein": "It may have helped spread fish tapeworm"},
-  {"bild": "img_rom/rom_9.jpg", "dauer": 5.2, "uhr": 21, "zeit": "9 PM", "text": [["Toilet pots fly from windows.", 0], ["“Make your WILL first!”", 1]], "klein": "Told by the Roman poet Juvenal"},
+  {"bild": "img_rom/rom_6.jpg", "dauer": 5.1, "uhr": 15, "zeit": "3 PM", "text": [["Epilepsy? Some doctors wrote:", 0], ["drink GLADIATOR blood", 1]], "klein": "Reported by several ancient medical authors", "x": 0.25},
+  {"bild": "img_rom/rom_7.jpg", "dauer": 4.9, "uhr": 16, "zeit": "4 PM", "text": [["Bath time! But a layer of", 0], ["DIRT floats on the water", 1]], "klein": "Some baths rarely changed it", "y": 0.72, "y2": 0.42},
+  {"bild": "img_rom/rom_8.jpg", "dauer": 5.0, "uhr": 17, "zeit": "5 PM", "text": [["Dinner with fermented", 0], ["FISH sauce. Worms? Maybe", 1]], "klein": "It may have helped spread fish tapeworm", "y": 0.78, "y2": 0.42},
+  {"bild": "img_rom/rom_9.jpg", "dauer": 5.2, "uhr": 21, "zeit": "9 PM", "text": [["Toilet pots fly from windows.", 0], ["“Make your WILL first!”", 1]], "klein": "Told by the Roman poet Juvenal", "y": 0.31, "y2": 0.5},
   {"bild": "img_rom/rom_10.jpg", "dauer": 5.0, "uhr": 24, "zeit": "12 AM", "text": [["No sleep: carts roll all night.", 0], ["And you fear FIRE", 1]], "klein": "Carts were only allowed in after dark"},
   {"bild": "img_rom/rom_1.jpg", "dauer": 4.6, "uhr": 30, "zeit": "6 AM", "text": [["Would you survive?", 1], ["Yes or no? Comment!", 0]]}
  ]
