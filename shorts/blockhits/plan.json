@@ -17,7 +17,8 @@
   "song": "California Love",
   "outfit": "weste",
   "thema": "Party und Stolz auf Kalifornien, Cabrio, Strand, Tanzen",
-  "status": "in Arbeit"
+  "status": "in Arbeit",
+  "songzeit": "2:20-2:49"
  },
  {
   "datum": "2026-12-29",
@@ -27,7 +28,8 @@
   "song": "Through the Wire",
   "outfit": "dropout",
   "thema": "Comeback nach dem Autounfall: Krankenhaus, Kiefer verdrahtet, macht trotzdem Musik; würdevoll, kein Blut",
-  "status": "in Arbeit"
+  "status": "in Arbeit",
+  "songzeit": "0:34-1:03"
  },
  {
   "datum": "2026-12-29",
@@ -47,7 +49,8 @@
   "song": "Runaway",
   "outfit": "runaway",
   "thema": "Liebesgeschichte: er macht Fehler und sagt ihr, sie soll lieber gehen",
-  "status": "in Arbeit"
+  "status": "in Arbeit",
+  "songzeit": "1:14,5-1:44"
  },
  {
   "datum": "2026-12-30",
@@ -57,7 +60,8 @@
   "song": "God's Plan",
   "outfit": "weiss",
   "thema": "Er verschenkt Glück an andere",
-  "status": "in Arbeit"
+  "status": "in Arbeit",
+  "songzeit": "0:12-0:40"
  },
  {
   "datum": "2026-12-30",
@@ -67,7 +71,8 @@
   "song": "24K Magic",
   "outfit": "retro",
   "thema": "Silvesterparty, alles glänzt golden",
-  "status": "in Arbeit"
+  "status": "in Arbeit",
+  "songzeit": "0:41-1:10"
  },
  {
   "datum": "2026-12-30",
@@ -77,7 +82,8 @@
   "song": "Good Life",
   "outfit": "stronger",
   "thema": "Das gute Leben genießen, Reise und Feier",
-  "status": "in Arbeit"
+  "status": "in Arbeit",
+  "songzeit": "0:47-1:17"
  },
  {
   "datum": "2026-12-31",
@@ -87,7 +93,8 @@
   "song": "Homecoming",
   "outfit": "dropout",
   "thema": "Heimkehr in die Heimatstadt, erzählt wie eine alte Jugendliebe",
-  "status": "in Arbeit"
+  "status": "in Arbeit",
+  "songzeit": "0:24,5-0:52"
  },
  {
   "datum": "2026-12-31",
@@ -97,7 +104,8 @@
   "song": "Locked Out of Heaven",
   "outfit": "rot",
   "thema": "Ihre Liebe fühlt sich an wie der Himmel, und er steht vor dem Tor (Skript heaven.js vorhanden, Partnerin ergänzen)",
-  "status": "in Arbeit"
+  "status": "in Arbeit",
+  "songzeit": "0:30-1:00"
  },
  {
   "datum": "2026-12-31",
@@ -107,7 +115,8 @@
   "song": "Lose Yourself",
   "outfit": "hoodie",
   "thema": "Eine einzige Chance: Lampenfieber, Bühne, Durchbruch",
-  "status": "in Arbeit"
+  "status": "in Arbeit",
+  "songzeit": "0:54-1:24"
  },
  {
   "datum": "2027-01-01",
@@ -117,7 +126,8 @@
   "song": "DtMF",
   "outfit": "stroh",
   "thema": "Hätte er mehr Fotos gemacht: Sehnsucht nach Menschen und Zeiten (Skript fotos.js vorhanden, Freunde ergänzen)",
-  "status": "in Arbeit"
+  "status": "in Arbeit",
+  "songzeit": "0:18-0:48"
  },
  {
   "datum": "2027-01-01",
@@ -127,7 +137,8 @@
   "song": "White Dress",
   "outfit": "whitedress",
   "thema": "Er träumt von der Hochzeit mit ihr",
-  "status": "in Arbeit"
+  "status": "in Arbeit",
+  "songzeit": "0:19,5-0:49"
  },
  {
   "datum": "2027-01-01",
@@ -137,7 +148,8 @@
   "song": "Passionfruit",
   "outfit": "weiss",
   "thema": "Fernbeziehung, die auseinanderdriftet",
-  "status": "in Arbeit"
+  "status": "in Arbeit",
+  "songzeit": "1:32,5-2:02"
  },
  {
   "datum": "2027-01-02",
@@ -147,7 +159,8 @@
   "song": "Hotline Bling",
   "outfit": "hotline",
   "thema": "Sie rief früher immer spät an, jetzt lebt sie ihr Leben ohne ihn",
-  "status": "in Arbeit"
+  "status": "in Arbeit",
+  "songzeit": "0:12,5-0:41"
  },
  {
   "datum": "2027-01-02",
@@ -157,7 +170,8 @@
   "song": "Grenade",
   "outfit": "rot",
   "thema": "Er würde alles für sie tun, sie nichts für ihn (Comic-Gefahren, harmlos)",
-  "status": "in Arbeit"
+  "status": "in Arbeit",
+  "songzeit": "0:04,5-0:34"
  },
  {
   "datum": "2027-01-02",
@@ -167,7 +181,8 @@
   "song": "All Falls Down",
   "outfit": "dropout",
   "thema": "Shopping und Statussymbole aus Unsicherheit",
-  "status": "in Arbeit"
+  "status": "in Arbeit",
+  "songzeit": "0:21-0:51"
  },
  {
   "datum": "2027-01-03",
@@ -177,7 +192,8 @@
   "song": "Nice for What",
   "outfit": "daunen",
   "thema": "Eine selbstbewusste Frau genießt ihr Leben",
-  "status": "in Arbeit"
+  "status": "in Arbeit",
+  "songzeit": "0:34,5-1:04"
  },
  {
   "datum": "2027-01-03",
@@ -187,7 +203,8 @@
   "song": "When I Was Your Man",
   "outfit": "retro",
   "thema": "Er hätte ihr Blumen bringen und mit ihr tanzen sollen, nun tanzt sie mit einem anderen",
-  "status": "in Arbeit"
+  "status": "in Arbeit",
+  "songzeit": "0:46-1:16"
  },
  {
   "datum": "2027-01-03",
@@ -197,7 +214,8 @@
   "song": "Heartless",
   "outfit": "heartbreak",
   "thema": "Kalte Trennung, allein in der Winternacht",
-  "status": "in Arbeit"
+  "status": "in Arbeit",
+  "songzeit": "0:00-0:30"
  },
  {
   "datum": "2027-01-04",
