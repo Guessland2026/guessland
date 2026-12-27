@@ -12,12 +12,12 @@
  {
   "datum": "2026-12-28",
   "zeit": "20:00",
-  "figur": "drake",
-  "kuenstler": "Drake",
-  "song": "Started From the Bottom",
-  "outfit": "schwarz",
-  "thema": "Vom Keller aufs Dach",
-  "status": "gebaut"
+  "figur": "tupac",
+  "kuenstler": "2Pac",
+  "song": "California Love",
+  "outfit": "weste",
+  "thema": "Party und Stolz auf Kalifornien, Cabrio, Strand, Tanzen",
+  "status": "offen"
  },
  {
   "datum": "2026-12-29",
@@ -34,10 +34,10 @@
   "zeit": "20:00",
   "figur": "drake",
   "kuenstler": "Drake",
-  "song": "Hotline Bling",
-  "outfit": "hotline",
-  "thema": "Sie rief früher immer spät an, jetzt lebt sie ihr Leben ohne ihn",
-  "status": "offen"
+  "song": "Started From the Bottom",
+  "outfit": "schwarz",
+  "thema": "Vom Keller aufs Dach",
+  "status": "gebaut"
  },
  {
   "datum": "2026-12-30",
@@ -142,11 +142,11 @@
  {
   "datum": "2027-01-04",
   "zeit": "15:00",
-  "figur": "tupac",
-  "kuenstler": "2Pac",
-  "song": "California Love",
-  "outfit": "weste",
-  "thema": "Party und Stolz auf Kalifornien, Cabrio, Strand, Tanzen",
+  "figur": "drake",
+  "kuenstler": "Drake",
+  "song": "Hotline Bling",
+  "outfit": "hotline",
+  "thema": "Sie rief früher immer spät an, jetzt lebt sie ihr Leben ohne ihn",
   "status": "offen"
  },
  {
