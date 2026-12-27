@@ -42,7 +42,7 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 - 26.12.2026 (Einfach gegen aufwendig): Noch kein Urteil über den neuen Look: Relief-Quiz 0 öffentliche Videos (das erste kommt am 27.12.), „What if“ 1 Video ab 48 Stunden (180 Aufrufe). Klar schwach sind nur die Sprecher-Reels (Median 42 gegen 1.005 bei gleich alten einfachen Videos), sie bleiben fest. Nichts geändert. Teilergebnis Sprecher-Reels gemeldet, Hauptergebnis (Relief-Quiz und „What if“) noch NICHT gemeldet. Details: FORMATE.md.
 - 26.12.2026 (Marktlauf): Bestes neues Video „Change ONE color, get a new country“ (1.767 Aufrufe nach gut 2 Tagen). Schwächstes am selben Tag, ohne Sprecher-Reels: „Can the ball break out of this country?“ (154 Aufrufe). Eine Änderung: In neuen Quizfolgen ist die Lösung immer eine einzige sichtbare Veränderung im Bild (Farbe, Drehung, Platz auf der Karte), die schon in der ersten Sekunde angekündigt wird, statt nur zuzuschauen.
 
-- 27.12.2026 (Grafik, hr.py „True or false?“): Stempel-Moment bei der Auflösung und Behauptung schon im ersten Bild. Neu gerendert nach shorts/hr/v3/ (28, 29, 30 = 5.–7.1.). Warteschlange noch NICHT umgestellt: Upload-Status war nicht prüfbar (YouTube-Kontingent bei Windsor leer).
+- 27.12.2026 (Grafik, hr.py „True or false?“): Stempel-Moment bei der Auflösung und Behauptung schon im ersten Bild. Neu gerendert nach shorts/hr/v3/ (28, 29, 30 = 5.–7.1.). Nachgeprüft: 5.–7.1. (auch Harvard 8.1.) liegen schon privat bei YouTube, darum Warteschlange unverändert. Der Stempel gilt für neue Folgen.
 
 ## Jahreszeit (Wunsch vom 22.12.2026, gilt dauerhaft)
 - Die Kanäle sollen zur Jahreszeit passen. Zu jedem Anlass etwa eine Woche vorher passende Videos bauen und einplanen.
