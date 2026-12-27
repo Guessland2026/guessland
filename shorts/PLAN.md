@@ -42,6 +42,8 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 - 26.12.2026 (Einfach gegen aufwendig): Noch kein Urteil über den neuen Look: Relief-Quiz 0 öffentliche Videos (das erste kommt am 27.12.), „What if“ 1 Video ab 48 Stunden (180 Aufrufe). Klar schwach sind nur die Sprecher-Reels (Median 42 gegen 1.005 bei gleich alten einfachen Videos), sie bleiben fest. Nichts geändert. Teilergebnis Sprecher-Reels gemeldet, Hauptergebnis (Relief-Quiz und „What if“) noch NICHT gemeldet. Details: FORMATE.md.
 - 26.12.2026 (Marktlauf): Bestes neues Video „Change ONE color, get a new country“ (1.767 Aufrufe nach gut 2 Tagen). Schwächstes am selben Tag, ohne Sprecher-Reels: „Can the ball break out of this country?“ (154 Aufrufe). Eine Änderung: In neuen Quizfolgen ist die Lösung immer eine einzige sichtbare Veränderung im Bild (Farbe, Drehung, Platz auf der Karte), die schon in der ersten Sekunde angekündigt wird, statt nur zuzuschauen.
 
+- 27.12.2026 (Grafik, hr.py „True or false?“): Stempel-Moment bei der Auflösung und Behauptung schon im ersten Bild. Neu gerendert nach shorts/hr/v3/ (28, 29, 30 = 5.–7.1.). Warteschlange noch NICHT umgestellt: Upload-Status war nicht prüfbar (YouTube-Kontingent bei Windsor leer).
+
 ## Jahreszeit (Wunsch vom 22.12.2026, gilt dauerhaft)
 - Die Kanäle sollen zur Jahreszeit passen. Zu jedem Anlass etwa eine Woche vorher passende Videos bauen und einplanen.
 - Nächste Anlässe: Weihnachten bis 25.12., Silvester und Neujahr 30.12. bis 1.1., Winter im Jänner, Valentinstag, Fasching, Ostern, Sommer.
@@ -79,6 +81,8 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 - Arena-Videos (`arena.py`, seit 25.12.): Funken bei harten Zusammenstößen, die Bande leuchtet beim Aufprall, und bei den letzten 2 kommt „FINAL DUEL“ (Licht aus, Kamera näher, VS-Tafel). Diese Effekte in neuen Kugelformaten auch einbauen. Achtung: Die Hindernisläufe (p1, p2) lassen sich derzeit nicht neu rendern (`pick_race` findet in der Cloud keinen Lauf von 14 bis 24 s), erst reparieren, bevor neue gebaut werden.
 - „Who am I?“ (History Royale, `werkzeuge/v4.py`, seit 26.12.): in der Mitte das Porträt der Person im Goldrahmen, erst grobes Mosaik, mit jedem Hinweis klarer, Auflösung mit Strahlen und rotem Namensband. Neue Personen nur mit Porträt: `werkzeuge/bild/hr_<name>.png` (quadratisch, gemeinfrei oder selbst gemalt) und Eintrag in `BILD`. Ohne Porträt bleibt nur das alte Schattenbild.
 - Gemalte Bilder (img_ein, img_leo, img_jahr usw.) immer mit ins Repo legen (shorts/werkzeuge/), sonst lassen sich diese Folgen später nicht verbessern.
+
+- „True or false?“ (History Royale, `werkzeuge/hr.py`, seit 27.12.): immer über `python3 v4.py t_<name>` rendern (Bühne). Die Behauptung steht schon im ersten Bild, bei der Auflösung knallt der Stempel „TRUE!“/„FALSE!“ mit Druckwelle, Funken und Wackeln auf die Bühne. Neue Quizformate mit Ja/Nein-Auflösung nutzen denselben Stempel (`hr.stempel`, `hr.ruettel`).
 
 ## GOAT Vault: Themenplan bis Februar 2027 (2 pro Tag, 12:00 Legende/Rekord, 18:00 Duell/Quiz)
 Die Bau-Aufgabe nimmt je Woche die nächsten noch fehlenden Themen der Reihe nach. Alle Zahlen vorher prüfen.

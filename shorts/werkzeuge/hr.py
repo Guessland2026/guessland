@@ -1,4 +1,4 @@
-import sys; from lib import *
+import sys; import numpy as np; from lib import *
 # Behauptung, Antwort, Ereignisse (Jahr, Anzeige, Text, Icon), Klammern (i,j,Text,Farbe), Fazit, Unterzeile
 V=dict(
  cleo=(['Cleopatra lived closer','to the pyramids','than to the iPhone'],False,
@@ -32,11 +32,44 @@ V=dict(
    [(-27,'27 BC','Augustus, first emperor','👑'),(476,'476','The West falls','🔥'),(1453,'1453','Constantinople falls','⚔️')],
    [(1,2,'977 more years',RED)],'The East lived on!','Until 39 years before Columbus'))
 BG=None; GLANZ=None
+_ST={}
+def _stempel(wort,col):
+    """Gummistempel mit abgenutzter Farbe (27.12.2026)"""
+    if wort not in _ST:
+        sf=C.ImageSurface(C.FORMAT_ARGB32,760,340); c=C.Context(sf); c.translate(380,170)
+        rr(c,-340,-130,680,260,46); c.set_source_rgba(1,.96,.86,.97); c.fill()
+        rr(c,-340,-130,680,260,46); c.set_source_rgb(*col); c.set_line_width(22); c.stroke()
+        rr(c,-308,-98,616,196,26); c.set_line_width(7); c.stroke()
+        text(c,wort,0,58,168,col,False,maxw=570)
+        g=np.random.default_rng(7); c.set_operator(C.OPERATOR_DEST_OUT)
+        for _ in range(650): c.new_path(); c.arc(g.uniform(-350,350),g.uniform(-140,140),g.uniform(1,4.5),0,7); c.set_source_rgba(0,0,0,g.uniform(.3,.9)); c.fill()
+        _ST[wort]=sf
+    return _ST[wort]
+def stempel(c,ans,u,y=1372):
+    """knallt nach u=0 auf die Buehne: Anflug, Druckwelle, Funken"""
+    col=(.10,.55,.28) if ans else (.80,.16,.11); hell=GREEN if ans else RED; hit=.16
+    if u<0: return
+    p=min(1,u/hit); sc=1+2.2*(1-p)**2
+    if u>=hit:
+        q=(u-hit)/.55
+        if q<1:
+            c.save(); c.translate(W/2,y); c.scale(1,.55); c.new_path(); c.arc(0,0,200+560*ease(q),0,7); c.set_source_rgba(*hell,(1-q)*.8); c.set_line_width(34*(1-q)+4); c.stroke(); c.restore()
+            g=np.random.default_rng(11)
+            for i in range(46):
+                a=g.uniform(0,6.283); d=300+g.uniform(150,520)*ease(q); r=g.uniform(5,13)*(1-q)
+                c.new_path(); c.arc(W/2+math.cos(a)*d,y+math.sin(a)*d*.55+260*q*q,r,0,7); c.set_source_rgba(*(GOLD if i%2 else hell),1-q*.6); c.fill()
+    c.save(); c.translate(W/2,y); c.rotate(-.13); c.scale(sc,sc)
+    rr(c,-322,-106,680,260,46); c.set_source_rgba(0,0,0,.35*p); c.fill()
+    c.set_source_surface(_stempel('TRUE!' if ans else 'FALSE!',col),-380,-170); c.paint_with_alpha(min(1,p*1.6)); c.restore()
+def ruettel(t):
+    u=t-.16
+    if not 0<=u<.3: return 0,0
+    a=22*(1-u/.3); return a*math.sin(u*95),a*math.cos(u*77)
 def make(k,stills=None):
     global BG
     BG=BG or bg_img(R+'img/wikinger.jpg',.40,blur=3)
     cl,ans,E,BRK,fin,sub=V[k]; seed=sum(map(ord,k)); TQ=2.6; TC=TQ+3.6; TA=TC+1.5; st=2.0; TB=TA+len(E)*st; TF=TB+len(BRK)*1.8+.3; dur=TF+4.6
-    ev=[(0,'boom',.6)]+[(TQ+i*1.2,'tick',1.2) for i in range(3)]+[(TQ+i*1.2+.6,'tick',.6) for i in range(3)]+[(TC,'ding' if ans else 'wrong',1),(TC,'boom',.6)]+[(TA+i*st,'pop',.9) for i in range(len(E))]+[(TB+i*1.8,'whoosh',.7) for i in range(len(BRK))]+[(TF,'ding',.9)]
+    ev=[(0,'boom',.6)]+[(TQ+i*1.2,'tick',1.2) for i in range(3)]+[(TQ+i*1.2+.6,'tick',.6) for i in range(3)]+[(TC,'ding' if ans else 'wrong',1),(TC+.16,'boom',1.1)]+[(TA+i*st,'pop',.9) for i in range(len(E))]+[(TB+i*1.8,'whoosh',.7) for i in range(len(BRK))]+[(TF,'ding',.9)]
     Y0,Y1=655,1345; a,b=E[0][0],E[-1][0]; ys=[Y0+(e[0]-a)/(b-a)*(Y1-Y0) for e in E]; cy=list(ys)
     for i in range(1,len(cy)): cy[i]=max(cy[i],cy[i-1]+225)
     if cy[-1]>Y1-0:
@@ -47,7 +80,8 @@ def make(k,stills=None):
         BG(c,t) if callable(BG) else (c.set_source_surface(BG,0,0),c.paint())
         if t<TA:
             header(c,'hr','True or false?','Lock in your answer' if t<TC else ('It is TRUE' if ans else 'It is FALSE'),GOLD if t<TC else (GREEN if ans else RED))
-            s=back(t/.45); c.save(); c.translate(W/2,760); c.scale(max(.01,s),max(.01,s)); hh=len(cl)*100+110; rr(c,-490,-hh/2,980,hh,40); c.set_source_rgba(.96,.91,.80,.97); c.fill_preserve(); c.set_source_rgb(*GOLD); c.set_line_width(6); c.stroke()
+            c.save(); c.translate(*ruettel(t-TC))
+            s=.86+.14*back(t/.45); c.save(); c.translate(W/2,760); c.scale(max(.01,s),max(.01,s)); hh=len(cl)*100+110; rr(c,-490,-hh/2,980,hh,40); c.set_source_rgba(.96,.91,.80,.97); c.fill_preserve(); c.set_source_rgb(*GOLD); c.set_line_width(6); c.stroke()
             if GLANZ: GLANZ(c,-490,-hh/2,980,hh,40,t,-.3)
             for i,l in enumerate(cl): text(c,l,0,-hh/2+130+i*100,80,(.16,.09,.04),maxw=900)
             c.restore()
@@ -58,6 +92,7 @@ def make(k,stills=None):
             if TQ<=t<TC: n=3-int((t-TQ)/1.2); f=((t-TQ)%1.2)/1.2; text(c,str(n),W/2,1440,210*(1.2-.2*ease(f*3)),GOLD,outline=12)
             elif t<TQ:
                 for i,(e) in enumerate(E): sprite(c,emoji(e[3],130),W/2+(i-1)*210,1390,max(.01,back((t-.9-i*.15)/.4)))
+            stempel(c,ans,t-TC); c.restore()
             return
         header(c,'hr','FALSE' if not ans else 'TRUE','Here is the timeline' if t<TF else 'Did you get it right?',GOLD)
         g=ease((t-TA)/(len(E)*st)*1.15); c.set_line_cap(C.LINE_CAP_ROUND); c.move_to(LX,Y0); c.line_to(LX,Y0+(Y1-Y0)*max(g,.001)); c.set_source_rgba(1,1,1,.85); c.set_line_width(12); c.stroke()
