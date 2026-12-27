@@ -1,9 +1,8 @@
-import {T,ren,scene,light,figur,box,cyl,sph,mesh,mat,glow,punkte,cl,ez,lerp,back,rng,text,run,flash,W,H} from './lib3.js';
+import {T,ren,zeig,scene,light,figur,box,cyl,sph,mesh,mat,glow,punkte,cl,ez,lerp,back,rng,text,run,schild as tafel,flash,W,H} from './lib3.js';
+import {rolle} from './cast.js';
 const BAR=60/144*4,B=BAR/4,S=3*BAR,DUR=4*S,cam=new T.PerspectiveCamera(42,W/H,.1,120);
 const s=scene(0x8fb4f2,[16,60]);light(s,{sky:0xffffff,ground:0xffc9a8,hemi:1.5,sun:0xffe3b0,si:2.8,sp:[-5,10,7]});
-const f=figur({top:0xb3204a,pants:0xf0e6d2,skin:0xb07a52,shoe:0x3a1f18,haar:0x1a100c,brille:'balken'});s.add(f.g);
-const hm=mat(0xf3e2bd);f.head.add(cyl(.5,.5,.035,hm,[0,.44,-.02],[-.08,0,0],22),cyl(.27,.31,.26,hm,[0,.57,-.03],[-.08,0,0],18),cyl(.315,.318,.07,0x3a1f18,[0,.485,-.025],[-.08,0,0],18));
-{const r=rng(6);for(let i=0;i<18;i++){const a=r()*6.28;f.head.add(sph(.075,mat(0x1a100c),[Math.cos(a)*.27,.36+r()*.05,Math.sin(a)*.24-.04]))}}
+const f=rolle('bruno');s.add(f.g);
 // Wolken
 const r0=rng(12),wk=[];const wolke=(x,y,z,k)=>{const g=new T.Group();for(let i=0;i<6;i++)g.add(sph((.55+r0()*.55)*k,mat(0xffffff,{roughness:1}),[(i-2.5)*.62*k,r0()*.35*k,(r0()-.5)*.7*k],2));g.position.set(x,y,z);s.add(g);wk.push(g);return g};
 for(let z=0;z<7;z++)for(let x=-4;x<5;x++)wolke(x*2.1+(z%2),-1.02-r0()*.12,4.5-z*2.2,1.25);for(let i=0;i<9;i++)wolke((r0()-.5)*26,3+r0()*9,-13-r0()*10,1.2+r0());
@@ -30,8 +29,8 @@ function draw(t){const i=Math.min(3,Math.floor(t/S)),u=t-i*S,p=u/S,pu=puls(t);le
  if(i==3){const les=BAR*1;f.g.position.z=-1.15;f.arme(0,.1,-.1);if(u<les){f.head.rotation.x=-.25;f.head.rotation.z=Math.sin(u*2)*.1;f.g.position.x=0;f.L.a.rotation.set(-2.6,0,-.1);f.L.f.rotation.x=-1.6}else{auf=ez((u-les)/(BAR*.9));f.arme(-1.4+auf*.6,.5*auf,-.3-auf*.6);f.g.position.z=-1.15+auf*2.1;const j=u-BAR*2;if(j>0){f.g.rotation.y=Math.PI+j*0;f.arme(-2.8,.4,-.2);f.b.position.y=1+Math.abs(Math.sin(t/B*Math.PI))*.2}}}
  fl[0].rotation.y=auf*-1.25;fl[1].rotation.y=auf*1.25;fl.forEach((g,j)=>g.position.z=-ruck);schloss.position.z=.25-ruck;schloss.rotation.z=ruck*3;schloss.visible=auf<.02;schild.visible=i==3&&auf<.3;schild.scale.setScalar(i==3?back(u/.3)*1.25:1);licht.intensity=auf*420;schein.material.opacity=auf*.95;
  const c=[[1.7*(1-p)-.5,1.9,5.6-p*.7],[lerp(-2.9,-1.3,ez((u-S*.6)*2)),2.0,5.4],[2.6-p*.8,1.8,7.2],[.2,2.1,lerp(4.4,8.2,ez((u-BAR)/(BAR*1.6)))]][i];cam.position.set(c[0]+Math.sin(t*71)*sh,c[1]+Math.cos(t*83)*sh,c[2]);cam.lookAt(0,[1.9,1.8,1.8,2.4][i],-1.2);cam.fov=42-pu*.9;cam.updateProjectionMatrix();s.background.setHex(0x8fb4f2);
- ren.render(s,cam);if(i>0)flash(cl(.5-u*5)*.7);
- text(['TRY 1','TRY 2','TRY 3','TRY 4'][i],300,150,{sc:.75+.25*back(u/.22),c:auf>.1?'#ffd23f':'#fff'});
+ zeig(s,cam);if(i>0)flash(cl(.5-u*5)*.7);
+ tafel('BRUNO MARS','LOCKED OUT OF HEAVEN',t);text(['TRY 1','TRY 2','TRY 3','TRY 4'][i],300,150,{sc:.75+.25*back(u/.22),c:auf>.1?'#ffd23f':'#fff'});
  text(i==3?(u<BAR?'Wait. What does it say?':'...he was pushing.'):u>S*.68?'Locked.':['He knocks.','He brings a key.','He brings a tree.'][i],1400,76);
 }
 run(DUR,draw);

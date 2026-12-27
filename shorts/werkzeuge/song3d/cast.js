@@ -1,11 +1,13 @@
-// Feste Besetzung (Wunsch von Adrian, 27.12.2026): Aussehen NIE zwischen Szenen oder Videos aendern. Duette: beide Figuren aus dieser Liste.
-import {figur,cyl,sph,mesh,mat,rng,T} from './lib3.js';
+// Feste Besetzung: Aussehen NIE zwischen Szenen oder Videos aendern. Duette: beide Figuren aus dieser Liste.
+import {figur,cyl,sph,mesh,mat,rng,T,cap,box} from './lib3.js';
 const L={
- kanye:{top:0xe2572b,pants:0x1b1d2a,skin:0x7a4a30,haar:0x120d0b,bart:.98,brille:'gitter'},
- drake:{top:0x1d1f28,pants:0x15161f,skin:0xb9825a,ac:0xffcf4a,haar:0x15100e,bart:1.04,brille:'augen'},
- badbunny:{top:0xf3ead6,pants:0x8a6b46,skin:0xc48f68,haar:0x1d120d,bart:.96,brille:'balken',ac:0xe8b93a},
- bruno:{top:0xb3204a,pants:0xf0e6d2,skin:0xb07a52,shoe:0x3a1f18,haar:0x1a100c,brille:'balken'}};
-export function rolle(n){const f=figur(L[n]);
- if(n=='badbunny'){const st=mat(0xe3bd6a,{roughness:1});f.head.add(cyl(.62,.66,.04,st,[0,.45,-.02],[-.06,0,0],24),mesh(new T.ConeGeometry(.33,.36,18),st,[0,.62,-.03],[-.06,0,0]),cyl(.335,.34,.06,0x7a3b22,[0,.49,-.025],[-.06,0,0],18))}
- if(n=='bruno'){const hm=mat(0xf3e2bd);f.head.add(cyl(.5,.5,.035,hm,[0,.44,-.02],[-.08,0,0],22),cyl(.27,.31,.26,hm,[0,.57,-.03],[-.08,0,0],18),cyl(.315,.318,.07,0x3a1f18,[0,.485,-.025],[-.08,0,0],18));const r=rng(6);for(let i=0;i<18;i++){const a=r()*6.28;f.head.add(sph(.075,mat(0x1a100c),[Math.cos(a)*.27,.36+r()*.05,Math.sin(a)*.24-.04]))}}
+ drake:{top:0x15161b,leder:1,pants:0x14151b,skin:0xb87f58,haar:0x0f0b09,bart:1,bartdick:.014,braue:1.12,lid:-.30,innen:0x0b0b0e,zip:1,kette:2,anh:1,uhr:1,stecker:1,breit:.262},
+ kanye:{top:0xe2572b,leder:1,pants:0x1b1d2a,skin:0x7b4a30,haar:0x0d0907,bart:1,bartdick:.007,bartdichte:.8,luecke:.7,brille:1,innen:0xf4f1ea,zip:1,kette:2,anh:1,breit:.276,dick:.014,fade:.7,lippe:0x8a4a44,ansatz:[[0,.60],[.50,.59],[.64,.53],[.80,.40],[.98,.27],[1.12,.06],[1.45,0]]},
+ badbunny:{top:0xf3ead6,pants:0x8a6b46,skin:0xc48f68,haar:0x1d120d,bart:1,bartdick:.012,brille:1,innen:0xd8453a,kette:1,ac:0xe8b93a,stecker:1},
+ bruno:{top:0xb3204a,pants:0xf0e6d2,skin:0xb07a52,shoe:0x3a1f18,haar:0x1a100c,brille:1,innen:0x1a1014,kette:1,ac:0xe8c55a,dick:.05,fade:1}};
+export function rolle(n){const f=figur(L[n]),h=f.head;
+ if(n=='kanye'){const m=new T.MeshPhysicalMaterial({color:0xe4e7ee,roughness:.25,clearcoat:1});for(const q of[-1,1]){const g=new T.Group();g.position.set(q*.108,.348,.296);g.rotation.y=q*.2;g.scale.setScalar(.9);h.add(g);const s=new T.Shape();s.absellipse?0:0;const pts=[[-.1,.052],[.1,.062],[.092,-.05],[-.082,-.058]].map(([x,y])=>new T.Vector3(x*q,y,0));const cu=new T.CatmullRomCurve3(pts,true,'catmullrom',.35);g.add(mesh(new T.TubeGeometry(cu,60,.0105,10,true),m));for(let i=-3;i<4;i++)g.add(cap(.0052,.165-Math.abs(i)*.004,m,[.004*q,i*.0155+.002,.002],[0,0,Math.PI/2+.04*q]));h.add(cap(.0085,.26,m,[q*.262,.365,.145],[Math.PI/2,0,q*.08]))}h.add(cap(.009,.03,m,[0,.372,.312],[0,0,Math.PI/2]))}
+ if(n=='badbunny'||n=='bruno'){const m=new T.MeshPhysicalMaterial({color:0x08080c,roughness:.08,clearcoat:1,metalness:.3});for(const q of[-1,1]){const l=mesh(new T.SphereGeometry(.088,30,20),m,[q*.112,.345,.262],[0,q*.22,0]);l.scale.set(1.05,.78,.4);h.add(l,cap(.0085,.26,m,[q*.262,.362,.14],[Math.PI/2,0,q*.08]))}h.add(cap(.009,.04,m,[0,.362,.308],[0,0,Math.PI/2]))}
+ if(n=='badbunny'){const st=mat(0xe3bd6a,{roughness:1});h.add(cyl(.55,.60,.03,st,[0,.50,-.02],[-.08,0,0],40),mesh(new T.ConeGeometry(.31,.34,40),st,[0,.66,-.03],[-.08,0,0]),cyl(.318,.322,.055,0x7a3b22,[0,.525,-.025],[-.08,0,0],40))}
+ if(n=='bruno'){const hm=mat(0xf3e2bd);h.add(cyl(.46,.46,.025,hm,[0,.505,-.02],[-.1,0,0],40),cyl(.265,.305,.24,hm,[0,.62,-.035],[-.1,0,0],36),cyl(.309,.312,.06,0x3a1f18,[0,.54,-.028],[-.1,0,0],36));const r=rng(6);for(let i=0;i<34;i++){const a=.75+r()*4.8;h.add(sph(.045+r()*.015,mat(0x1a100c),[Math.sin(a)*.268,.40+r()*.07,Math.cos(a)*.28]))}}
  return f}

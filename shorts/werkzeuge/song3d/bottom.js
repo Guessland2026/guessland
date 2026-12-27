@@ -1,4 +1,4 @@
-import {T,ren,scene,light,figur,box,cyl,sph,mesh,mat,glow,welle,punkte,cl,ez,lerp,back,rng,text,run,flash,W,H} from './lib3.js';
+import {T,ren,zeig,scene,light,figur,box,cyl,sph,mesh,mat,glow,welle,punkte,cl,ez,lerp,back,rng,text,run,schild,flash,W,H} from './lib3.js';
 import {rolle} from './cast.js';
 const BAR=60/86*4,B=BAR/4,DUR=8*BAR,HF=4.4,cam=new T.PerspectiveCamera(44,W/H,.1,160);
 const s=scene(0x0b0d22,[22,75]);light(s,{sky:0xa9b8ff,ground:0x5a3a55,hemi:.75,sun:0xffd9a8,si:.9,sp:[5,40,9]});
@@ -41,8 +41,8 @@ function draw(t){const y=hoehe(t),i=Math.min(5,Math.round(y/HF)),pu=puls(t),top=
  gast.forEach((q,j)=>{q.geh(0,0);q.b.position.y=1+Math.abs(Math.sin(t/B*Math.PI+j*.4))*.13;q.arme(-2.5+Math.sin(t/B*Math.PI*2+j)*.3,.35,-.4)});wo.forEach(w=>w.scale.set(1+pu*.16,1,1+pu*.16));
  fw.forEach((o,j)=>{const q=t-o.t;o.p.visible=q>0&&q<1.7;if(!o.p.visible)return;const r=rng(j*97+5),a=o.p.geometry.attributes.position,R=3.4*(1-Math.exp(-q*3));for(let k=0;k<170;k++){const th=r()*6.28,z=r()*2-1,h=Math.sqrt(1-z*z);a.setXYZ(k,o.x+Math.cos(th)*h*R,o.y+z*R-q*q*.7,-12+Math.sin(th)*h*R)}a.needsUpdate=true;o.p.material.opacity=cl(1.8-q*1.1)});
  const q=ez(u/(1.6*BAR)),z0=ez(t/(2*BAR));let sh=top?Math.exp(-u*5)*.1:0;cam.position.set(Math.sin(t*.5)*.7*(top?1-q:1)+Math.sin(t*71)*sh,y+lerp(1.9,2.9,top?q:0)+Math.cos(t*83)*sh,top?lerp(6.2,9.6,q):lerp(5.3,6.2,z0));cam.lookAt(0,y+lerp(1.62,3.5,top?q:0),-.3);cam.fov=44-pu;cam.updateProjectionMatrix();
- ren.render(s,cam);if(top)flash(cl(.5-u*4));
- text(N[i],300,150,{c:i==5?'#ffd23f':'#fff',sc:top?.75+.25*back(u/.25):1});
+ zeig(s,cam);if(top)flash(cl(.5-u*4));
+ schild('DRAKE','STARTED FROM THE BOTTOM',t);text(N[i],300,150,{c:i==5?'#ffd23f':'#fff',sc:top?.75+.25*back(u/.25):1});
  text(top?'Remember where he started?':t<BAR?'Everyone starts somewhere.':t<2*BAR?'He starts here.':['','The shop.','The kitchen.','The office.','The studio.',''][i],1380,72);
 }
 run(DUR,draw);

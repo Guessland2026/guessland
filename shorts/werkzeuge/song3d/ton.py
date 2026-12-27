@@ -21,4 +21,5 @@ b=60/136;A=8*b
 bau('fotos.wav',48*b,[(0,'whoosh',.8)]+cut([A*i for i in range(1,5)])+[(4*A+2*b*i,'tick',1.4) for i in range(8)]+[(4*A+2*b*i+.05,'whoosh',.5) for i in range(8)])
 
 R=60/76*4;q=R/4
-bau('headlines.wav',8*R,[(0,'whoosh',.7),(R*1.25,'pop',.7)]+cut([2*R,3*R,5*R,6*R])+[(3*R+i*R/2,'ding',.35) for i in range(1,4)]+[(5*R+i*q/2,'whoosh',.35) for i in range(1,7)]+[(6*R+.75*R,'whoosh',.8),(6*R+1.5*R,'ding',.6)])
+def c2(ts): return [e for t in ts for e in((t-.9,'whoosh',.5),(t,'boom',.55))]
+bau('headlines.wav',8*R,[(0,'whoosh',.7)]+[(.35+i*.21,'pop',.45) for i in range(12)]+c2([R*i for i in range(1,8)])+[(R+1.05,'riser',.6),(R+2.1,'ding',.5)]+[(2*R+.35+j*.92+.42,'impact',.75) for j in range(3)]+[(3*R+i*.17,'tick',.8) for i in range(16)]+[(7*R-1.1,'riser',.7),(7*R,'impact',.8),(7*R+1.2,'ding',.5)])

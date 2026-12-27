@@ -1,0 +1,29 @@
+// Modellierter Kopf: eine feine Kugel, Form/Haar/Bart/Lippen/Brauen als Hoehen- und Farbkarte
+import * as T from 'three';
+import {mat,rng} from './lib3.js';
+const g=(x,s)=>Math.exp(-(x*x)/(2*s*s)),S=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
+const kurve=(P,x)=>{if(x<=P[0][0])return P[0][1];for(let i=1;i<P.length;i++)if(x<=P[i][0]){const[a,b]=P[i-1],[c,d]=P[i];return mix(b,d,(x-a)/(c-a))}return P[P.length-1][1]};
+export function kopf(o){const G=new T.Group(),geo=new T.SphereGeometry(1,300,220),p=geo.attributes.position,n=p.count,col=new Float32Array(n*3),rough=[];
+ const skin=new T.Color(o.skin),hair=new T.Color(o.haar),lip=new T.Color(o.lippe||0x9a5148),c=new T.Color(),warm=new T.Color(o.skin).lerp(new T.Color(0xb0402a),.28),dunkel=new T.Color(o.skin).multiplyScalar(.62);const R=rng(7),no=(a,b,f)=>Math.sin(a*f)*Math.sin(b*f*1.13+a*3.1);
+ const form=(az,el,out)=>{const A=Math.abs(az),x=Math.sin(az)*Math.cos(el),y=Math.sin(el),z=Math.cos(az)*Math.cos(el),dn=Math.max(0,-y),up=Math.max(0,y),fr=S(-.1,.5,z);
+  let rx=o.breit*(1-.30*dn**1.7+.02*g(el+.12,.16)*S(.5,.9,A)),ry=y<0?.345:.335,rz=.31*(1-.10*dn*(1-fr))+.018*fr*g(el+.85,.25);
+  let d=0;const sock=g(A-.40,.17)*g(el-.13,.12);d-=.026*sock*fr;d+=.016*g(el-.31,.07)*g(A-.34,.24)*fr;
+  d+=fr*(.052*g(az,.075)*S(.30,.02,el)*S(-.19,-.09,el)+.034*g(az,.12)*g(el+.105,.065)+.020*g(A-.125,.05)*g(el+.125,.05)-.012*g(A-.10,.035)*g(el+.185,.03));
+  d-=fr*.006*g(az,.03)*g(el+.225,.04);
+  const lu=g(el+.335-.018*Math.cos(az*13)*g(az,.1),.030)*S(.27,.16,A),ll=g(el+.415,.036)*S(.24,.12,A),sp=g(el+.375,.010)*S(.27,.22,A);d+=fr*(.021*lu+.026*ll-.012*sp);d+=.012*fr*g(el+.62,.10)*g(az,.2);d+=.008*fr*g(A-.62,.18)*g(el+.10,.12);d-=.006*fr*g(A-.36-(-el-.2)*.25,.03)*S(-.12,-.2,el)*S(-.42,-.3,el);
+  let hm=0,hd=0,bm=0;const hl=kurve(o.ansatz,A);hm=S(hl-.012,hl+.012,el);if(A>2.0)hm=S(-.62,-.48,el);const tiefe=S(hl,hl+mix(.16,.66,S(.55,1.0,A)),el);const seit=S(.50,.95,A);hd=mix(1,mix(o.fade,1,tiefe),seit);d+=hm*o.dick*mix(S(hl-.01,hl+.10,el),.10+.90*tiefe,seit)*(1+.05*no(az*2,el*2,61));
+  if(o.bart){const ob=kurve([[0,-.205],[.10,-.215],[.25,-.255],[.33,-.31],[.50,-.44],[.80,-.36],[1.05,-.20],[1.22,.02],[1.40,.16],[1.47,.16]],A),un=kurve([[0,-1.12],[.8,-.98],[1.2,-.72],[1.47,-.45]],A);bm=S(ob+.012,ob-.012,el)*S(un-.05,un+.05,el)*S(1.50,1.44,A);
+   const frei=S(.285,.255,A)*S(-.478,-.462,el)*S(-.283,-.297,el);bm*=1-frei;const mund=S(.36,.27,A)*S(-.50,-.52,el)*(1-g(az,.05))*S(-.60,-.57,el)*o.luecke;bm*=1-mund;d+=bm*o.bartdick*(S(ob,ob-.12,el)*.8+.2)*(1+.07*no(az*2,el*2,57))}
+  const br=kurve([[.10,.285],[.30,.335],[.46,.33],[.62,.265]],A),bw=o.braue*kurve([[.10,.030],[.3,.034],[.62,.012]],A);let brm=S(bw+.010,bw-.004,Math.abs(el-br))*S(.10,.13,A)*S(.64,.60,A)*fr;d+=brm*.009;
+  out.v=[x*rx+Math.sign(x)*0,y*ry,z*rz];const l=Math.hypot(...out.v);out.v=out.v.map(q=>q*(1+d/l));out.hm=hm*hd;out.bm=bm*o.bartdichte;out.brm=brm;out.lip=Math.min(1,(lu>.42||ll>.42?1:0)*fr*S(.27,.2,A));out.sp=sp*fr;out.sock=sock*fr;out.wange=fr*g(A-.55,.18)*g(el+.13,.12);out.nase=fr*g(az,.13)*g(el+.12,.07)};
+ const q={};for(let i=0;i<n;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),el=Math.asin(Math.max(-1,Math.min(1,y))),az=Math.atan2(x,z);form(az,el,q);p.setXYZ(i,...q.v);c.copy(skin);c.lerp(warm,.35*q.wange+.22*q.nase);c.lerp(dunkel,.35*q.sock);c.lerp(lip,q.lip*.85);c.lerp(dunkel,q.sp*.9);const k=1+.22*(R()-.5);c.lerp(hair,Math.min(1,Math.max(q.hm,q.bm,q.brm)));if(q.hm+q.bm>.3)c.multiplyScalar(k);col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}
+ geo.setAttribute('color',new T.BufferAttribute(col,3));geo.computeVertexNormals();
+ const m=new T.Mesh(geo,new T.MeshPhysicalMaterial({vertexColors:true,roughness:.6,clearcoat:.06,clearcoatRoughness:.6}));m.castShadow=m.receiveShadow=true;m.position.y=.30;G.add(m);
+ const sm=new T.MeshPhysicalMaterial({color:o.skin,roughness:.52,sheen:0});const add=(ge,ma,P,ro=[0,0,0],sc)=>{const e=new T.Mesh(ge,ma);e.position.set(...P);e.rotation.set(...ro);if(sc)e.scale.set(...sc);e.castShadow=e.receiveShadow=true;G.add(e);return e};
+ const lider=[];
+ for(const s of[-1,1]){add(new T.TorusGeometry(.045,.017,12,26),sm,[s*(o.breit+.012),.315,-.005],[0,s*1.25,0],[.8,1.25,1]);add(new T.SphereGeometry(.04,18,14),sm,[s*(o.breit+.002),.31,-.008],[0,0,0],[.45,1.25,.9]);add(new T.SphereGeometry(.018,14,10),sm,[s*(o.breit+.006),.26,.006]);
+  if(o.stecker)add(new T.SphereGeometry(.013,12,10),new T.MeshPhysicalMaterial({color:0xffffff,metalness:.2,roughness:.05,clearcoat:1}),[s*(o.breit+.022),.258,.012]);
+  if(!o.brille){const E=new T.Group();E.position.set(s*.107,.347,.226);G.add(E);const w=new T.Mesh(new T.SphereGeometry(.047,30,22),new T.MeshPhysicalMaterial({color:0xf7f3ee,roughness:.18,clearcoat:1}));E.add(w);const ir=new T.Group();E.add(ir);const I=(r,h,co,z)=>{const e=new T.Mesh(new T.CircleGeometry(r,26),new T.MeshPhysicalMaterial({color:co,roughness:.15,clearcoat:1}));e.position.z=z;ir.add(e)};const ka=(r,co,k)=>{const e=new T.Mesh(new T.SphereGeometry(.0475+k,26,18,0,Math.PI*2,0,r),new T.MeshPhysicalMaterial({color:co,roughness:.12,clearcoat:1}));e.rotation.x=Math.PI/2;ir.add(e)};ka(.52,0x3c2114,.0006);ka(.27,0x080506,.0012);const gl=new T.Mesh(new T.SphereGeometry(.0062,10,8),new T.MeshBasicMaterial({color:0xffffff}));gl.position.set(.012,.016,.046);E.add(gl);
+   const li=new T.Mesh(new T.SphereGeometry(.0535,30,16,0,Math.PI*2,0,Math.PI*.5),sm);li.rotation.x=o.lid;li.castShadow=true;E.add(li);const wi=new T.Mesh(new T.TorusGeometry(.0535,.0042,8,30,Math.PI),mat(0x120c0a,{flatShading:false}));wi.rotation.set(o.lid+Math.PI/2,0,0);li.userData.w=wi;E.add(wi);const lu=new T.Mesh(new T.SphereGeometry(.052,30,12,0,Math.PI*2,Math.PI*.64,Math.PI*.36),sm);lu.rotation.x=-.12;E.add(lu);lider.push({li,wi,ir,r:o.lid})}}
+ G.userData.blick=(x,y,zu=0)=>lider.forEach(e=>{e.ir.rotation.set(-y,x,0);const r=mix(e.r,.45,zu);e.li.rotation.x=r;e.wi.rotation.x=r+Math.PI/2});
+ return G}
