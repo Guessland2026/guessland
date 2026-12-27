@@ -1,3 +1,3 @@
 import {T,ren,zeig,scene,light,box,run} from './lib3.js';import {rolle} from './cast.js';
-const s=scene(0x5b6b94,[14,45]);light(s,{sky:0xcfdcff,ground:0x6a5a70,si:2.8});s.add(box(40,.2,40,0x6d7ba6,[0,-.1,0]));const F=['drake','kanye','badbunny','bruno'].map(n=>{const f=rolle(n);s.add(f.g);return f});const c=new T.PerspectiveCamera(30,1080/1920,.1,99);
-run(9,t=>{const i=Math.floor(t)%4;F.forEach((f,j)=>{f.g.visible=j==i;f.g.rotation.y=t%1;f.geh(0,0);f.arme(-.3,.15,-.5)});if(t<4){c.position.set(0,2.25,2.3);c.lookAt(0,2.13,0)}else{c.position.set(0,1.6,5.8);c.lookAt(0,1.3,0)}zeig(s,c)});
+const s=scene(0x5b6b94,[14,45]);light(s,{sky:0xcfdcff,ground:0x6a5a70,si:2.8});s.add(box(40,.2,40,0x6d7ba6,[0,-.1,0]));const F=[['kanye','dropout'],['tupac'],['eminem'],['drake','hotline'],['kanye','runaway'],['bruno','retro']].map(a=>{const f=rolle(...a);s.add(f.g);return f});const c=new T.PerspectiveCamera(30,1080/1920,.1,99);
+run(12,t=>{const i=Math.floor(t)%6;F.forEach((f,j)=>{f.g.visible=j==i;f.g.rotation.y=(t%1)*1.2;f.geh(0,0);f.arme(-.3,.15,-.5)});if(t<6){c.position.set(0,2.15,3.0);c.lookAt(0,2.0,0)}else{c.position.set(0,1.6,5.4);c.lookAt(0,1.32,0)}zeig(s,c)});

@@ -153,4 +153,6 @@ Adrian hat den Sparky-Kanal zum Song-Kanal gemacht: bekannte Songs, nachgespielt
 - Kein Songtext im Bild, kein Originalsong in der Datei: nur leise Effekte, Titel ehrlich („If … was a 3D cartoon“), Hinweis „Unofficial fan animation“.
 - Vorrang: Kanye West und Drake (zusammen mindestens die Hälfte). Dazu Bad Bunny, Bruno Mars, Travis Scott, Future, Kendrick Lamar, Eminem, 50 Cent, Tupac.
 - Schon gebaut: Headlines (online), Stronger, Started From the Bottom.
-- Wunschliste, zuerst: Runaway (Liebesgeschichte), Through the Wire (Comeback nach dem Autounfall, würdevoll, kein Blut), Locked Out of Heaven und DtMF (Skripte fertig, neu rendern), White Dress, When I Was Your Man, Grenade, MIA (Drake und Bad Bunny zusammen).
+- **Tagesplan bis 17.1.2027:** `blockhits/plan.json` (Datum, Uhrzeit, Song, Outfit, Thema). Er ist maßgeblich. Künstler dieser drei Wochen: Kanye West, Drake, Bad Bunny, Bruno Mars, 2Pac, Eminem.
+- **Outfits** passen zur Ära des Songs (`OUTFITS` in cast.js), damit man den Künstler sofort erkennt, z. B. „Through the Wire“ im orange-blau gestreiften Pullover. Gesicht bleibt immer gleich, innerhalb eines Videos ein Outfit. Keine Logos, Wappen oder Maskottchen.
+- **Vorbild-Stil** (zwei Reels von Adrian): alle 2 bis 3 Sekunden eine neue, wortwörtlich nachgespielte Szene am passenden Ort, Nebenfiguren spielen mit, kräftiges Licht, viele Details im Raum.

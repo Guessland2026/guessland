@@ -1,0 +1,422 @@
+[
+ {
+  "datum": "2026-12-28",
+  "zeit": "15:00",
+  "figur": "kanye",
+  "kuenstler": "Kanye West",
+  "song": "Stronger",
+  "outfit": "stronger",
+  "thema": "Vom Schwächling zum Stärksten",
+  "status": "gebaut"
+ },
+ {
+  "datum": "2026-12-28",
+  "zeit": "20:00",
+  "figur": "drake",
+  "kuenstler": "Drake",
+  "song": "Started From the Bottom",
+  "outfit": "schwarz",
+  "thema": "Vom Keller aufs Dach",
+  "status": "gebaut"
+ },
+ {
+  "datum": "2026-12-29",
+  "zeit": "15:00",
+  "figur": "kanye",
+  "kuenstler": "Kanye West",
+  "song": "Through the Wire",
+  "outfit": "dropout",
+  "thema": "Comeback nach dem Autounfall: Krankenhaus, Kiefer verdrahtet, macht trotzdem Musik; würdevoll, kein Blut",
+  "status": "offen"
+ },
+ {
+  "datum": "2026-12-29",
+  "zeit": "20:00",
+  "figur": "drake",
+  "kuenstler": "Drake",
+  "song": "Hotline Bling",
+  "outfit": "hotline",
+  "thema": "Sie rief früher immer spät an, jetzt lebt sie ihr Leben ohne ihn",
+  "status": "offen"
+ },
+ {
+  "datum": "2026-12-30",
+  "zeit": "15:00",
+  "figur": "kanye",
+  "kuenstler": "Kanye West",
+  "song": "Runaway",
+  "outfit": "runaway",
+  "thema": "Liebesgeschichte: er macht Fehler und sagt ihr, sie soll lieber gehen",
+  "status": "offen"
+ },
+ {
+  "datum": "2026-12-30",
+  "zeit": "20:00",
+  "figur": "drake",
+  "kuenstler": "Drake",
+  "song": "God's Plan",
+  "outfit": "weiss",
+  "thema": "Er verschenkt Glück an andere",
+  "status": "offen"
+ },
+ {
+  "datum": "2026-12-31",
+  "zeit": "15:00",
+  "figur": "bruno",
+  "kuenstler": "Bruno Mars",
+  "song": "24K Magic",
+  "outfit": "retro",
+  "thema": "Silvesterparty, alles glänzt golden",
+  "status": "offen"
+ },
+ {
+  "datum": "2026-12-31",
+  "zeit": "20:00",
+  "figur": "kanye",
+  "kuenstler": "Kanye West",
+  "song": "Good Life",
+  "outfit": "stronger",
+  "thema": "Das gute Leben genießen, Reise und Feier",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-01",
+  "zeit": "15:00",
+  "figur": "kanye",
+  "kuenstler": "Kanye West",
+  "song": "Homecoming",
+  "outfit": "dropout",
+  "thema": "Heimkehr in die Heimatstadt, erzählt wie eine alte Jugendliebe",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-01",
+  "zeit": "20:00",
+  "figur": "bruno",
+  "kuenstler": "Bruno Mars",
+  "song": "Locked Out of Heaven",
+  "outfit": "rot",
+  "thema": "Ihre Liebe fühlt sich an wie der Himmel, und er steht vor dem Tor (Skript heaven.js vorhanden, Partnerin ergänzen)",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-02",
+  "zeit": "15:00",
+  "figur": "eminem",
+  "kuenstler": "Eminem",
+  "song": "Lose Yourself",
+  "outfit": "hoodie",
+  "thema": "Eine einzige Chance: Lampenfieber, Bühne, Durchbruch",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-02",
+  "zeit": "20:00",
+  "figur": "badbunny",
+  "kuenstler": "Bad Bunny",
+  "song": "DtMF",
+  "outfit": "stroh",
+  "thema": "Hätte er mehr Fotos gemacht: Sehnsucht nach Menschen und Zeiten (Skript fotos.js vorhanden, Freunde ergänzen)",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-03",
+  "zeit": "15:00",
+  "figur": "kanye",
+  "kuenstler": "Kanye West",
+  "song": "White Dress",
+  "outfit": "whitedress",
+  "thema": "Er träumt von der Hochzeit mit ihr",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-03",
+  "zeit": "20:00",
+  "figur": "drake",
+  "kuenstler": "Drake",
+  "song": "Passionfruit",
+  "outfit": "weiss",
+  "thema": "Fernbeziehung, die auseinanderdriftet",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-04",
+  "zeit": "15:00",
+  "figur": "tupac",
+  "kuenstler": "2Pac",
+  "song": "California Love",
+  "outfit": "weste",
+  "thema": "Party und Stolz auf Kalifornien, Cabrio, Strand, Tanzen",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-04",
+  "zeit": "20:00",
+  "figur": "bruno",
+  "kuenstler": "Bruno Mars",
+  "song": "Grenade",
+  "outfit": "rot",
+  "thema": "Er würde alles für sie tun, sie nichts für ihn (Comic-Gefahren, harmlos)",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-05",
+  "zeit": "15:00",
+  "figur": "kanye",
+  "kuenstler": "Kanye West",
+  "song": "All Falls Down",
+  "outfit": "dropout",
+  "thema": "Shopping und Statussymbole aus Unsicherheit",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-05",
+  "zeit": "20:00",
+  "figur": "drake",
+  "kuenstler": "Drake",
+  "song": "Nice for What",
+  "outfit": "daunen",
+  "thema": "Eine selbstbewusste Frau genießt ihr Leben",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-06",
+  "zeit": "15:00",
+  "figur": "bruno",
+  "kuenstler": "Bruno Mars",
+  "song": "When I Was Your Man",
+  "outfit": "retro",
+  "thema": "Er hätte ihr Blumen bringen und mit ihr tanzen sollen, nun tanzt sie mit einem anderen",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-06",
+  "zeit": "20:00",
+  "figur": "kanye",
+  "kuenstler": "Kanye West",
+  "song": "Heartless",
+  "outfit": "heartbreak",
+  "thema": "Kalte Trennung, allein in der Winternacht",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-07",
+  "zeit": "15:00",
+  "figur": "badbunny",
+  "kuenstler": "Bad Bunny",
+  "song": "MIA",
+  "outfit": "stroh",
+  "thema": "Mit Drake: Sommerliebe in Miami, beide Künstler kommen vor",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-07",
+  "zeit": "20:00",
+  "figur": "tupac",
+  "kuenstler": "2Pac",
+  "song": "Dear Mama",
+  "outfit": "jeans",
+  "thema": "Danke an die Mutter, die ihn trotz allem großgezogen hat",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-08",
+  "zeit": "15:00",
+  "figur": "kanye",
+  "kuenstler": "Kanye West",
+  "song": "Flashing Lights",
+  "outfit": "stronger",
+  "thema": "Ruhm, Blitzlichter und eine Beziehung, die daran zerbricht",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-08",
+  "zeit": "20:00",
+  "figur": "drake",
+  "kuenstler": "Drake",
+  "song": "Take Care",
+  "outfit": "schwarz",
+  "thema": "Er kümmert sich um jemanden, der verletzt wurde",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-09",
+  "zeit": "15:00",
+  "figur": "eminem",
+  "kuenstler": "Eminem",
+  "song": "Without Me",
+  "outfit": "weiss",
+  "thema": "Ohne ihn ist es langweilig: rettet als eigener Fantasieheld die Show",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-09",
+  "zeit": "20:00",
+  "figur": "badbunny",
+  "kuenstler": "Bad Bunny",
+  "song": "Tití Me Preguntó",
+  "outfit": "stroh",
+  "thema": "Die Tante fragt nach seinen Freundinnen",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-10",
+  "zeit": "15:00",
+  "figur": "kanye",
+  "kuenstler": "Kanye West",
+  "song": "Touch the Sky",
+  "outfit": "dropout",
+  "thema": "Große Träume, er baut eine Rakete und hebt ab",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-10",
+  "zeit": "20:00",
+  "figur": "drake",
+  "kuenstler": "Drake",
+  "song": "Controlla",
+  "outfit": "weiss",
+  "thema": "Verliebt, Tanz in der Karibik",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-11",
+  "zeit": "15:00",
+  "figur": "tupac",
+  "kuenstler": "2Pac",
+  "song": "Changes",
+  "outfit": "jeans",
+  "thema": "Hoffnung auf Veränderung in einem armen Viertel, respektvoll",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-11",
+  "zeit": "20:00",
+  "figur": "bruno",
+  "kuenstler": "Bruno Mars",
+  "song": "Uptown Funk",
+  "outfit": "retro",
+  "thema": "Coole Gang zieht tanzend durch die Straße",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-12",
+  "zeit": "15:00",
+  "figur": "kanye",
+  "kuenstler": "Kanye West",
+  "song": "Bound 2",
+  "outfit": "heartbreak",
+  "thema": "Verliebte Motorradfahrt durch weite Landschaft",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-12",
+  "zeit": "20:00",
+  "figur": "drake",
+  "kuenstler": "Drake",
+  "song": "Marvins Room",
+  "outfit": "schwarz",
+  "thema": "Nachts allein ruft er die Ex an",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-13",
+  "zeit": "15:00",
+  "figur": "eminem",
+  "kuenstler": "Eminem",
+  "song": "Mockingbird",
+  "outfit": "hoodie",
+  "thema": "Vater tröstet seine Tochter (erfundenes Kind, kein echter Name)",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-13",
+  "zeit": "20:00",
+  "figur": "bruno",
+  "kuenstler": "Bruno Mars",
+  "song": "Just the Way You Are",
+  "outfit": "rot",
+  "thema": "Sie ist perfekt, wie sie ist",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-14",
+  "zeit": "15:00",
+  "figur": "kanye",
+  "kuenstler": "Kanye West",
+  "song": "Can't Tell Me Nothing",
+  "outfit": "stronger",
+  "thema": "Lässt sich von niemandem etwas sagen, Wüste und Freiheit",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-14",
+  "zeit": "20:00",
+  "figur": "drake",
+  "kuenstler": "Drake",
+  "song": "In My Feelings",
+  "outfit": "daunen",
+  "thema": "Er fragt, ob sie ihn liebt, Tanz neben dem Auto (nicht aus fahrendem Auto)",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-15",
+  "zeit": "15:00",
+  "figur": "badbunny",
+  "kuenstler": "Bad Bunny",
+  "song": "MONACO",
+  "outfit": "stroh",
+  "thema": "Rennstrecke, Yacht, Luxus",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-15",
+  "zeit": "20:00",
+  "figur": "kanye",
+  "kuenstler": "Kanye West",
+  "song": "Love Lockdown",
+  "outfit": "heartbreak",
+  "thema": "Er sperrt sein Herz ein",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-16",
+  "zeit": "15:00",
+  "figur": "eminem",
+  "kuenstler": "Eminem",
+  "song": "The Real Slim Shady",
+  "outfit": "weiss",
+  "thema": "Lauter Doppelgänger, wer ist der echte?",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-16",
+  "zeit": "20:00",
+  "figur": "drake",
+  "kuenstler": "Drake",
+  "song": "Nonstop",
+  "outfit": "schwarz",
+  "thema": "Er hört nie auf zu arbeiten, Uhr läuft rückwärts",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-17",
+  "zeit": "15:00",
+  "figur": "kanye",
+  "kuenstler": "Kanye West",
+  "song": "POWER",
+  "outfit": "runaway",
+  "thema": "Macht und ihr Preis, Thronsaal",
+  "status": "offen"
+ },
+ {
+  "datum": "2027-01-17",
+  "zeit": "20:00",
+  "figur": "tupac",
+  "kuenstler": "2Pac",
+  "song": "Keep Ya Head Up",
+  "outfit": "weste",
+  "thema": "Mut machen, besonders Müttern",
+  "status": "offen"
+ }
+]
