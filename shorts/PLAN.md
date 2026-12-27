@@ -135,3 +135,16 @@ Gilt für alle neuen Einträge in youtube_queue.json, zuerst Guessland. Vorlage:
 - **Beschreibung:** Zeile 1 = Hook in einem Satz (worum es geht und was schwer ist). Zeile 3 = Kommentar-Aufruf mit klarer, kurzer Antwort, die vor der Auflösung geschrieben wird („👇 Comment your guess BEFORE the reveal!“, „Comment your score: 0, 1, 2 or 3?“). Danach unverändert App-Hinweis, Links, Bildquellen, Hashtags.
 - **Tags:** die themenbezogenen Tags behalten, dazu „geography quiz“, „country quiz“, „guess the country“, „quiz shorts“, „trivia“, „guessland“ (zusammen unter 500 Zeichen).
 - **Im Video selbst:** In der letzten Sekunde vor der Auflösung kurz einblenden „Comment your answer!“, und am Ende ein Standbild mit der Lösung, damit die Leute zurückspulen. Ziel: mehr Kommentare und mehr Wiederholungen, die beiden Signale, die bisher fehlen (fast alle Videos: 0 Kommentare, keine Likes).
+
+## Reichweiten-Regeln aus Adrians Instagram-Tipps (27.12.2026, gilt für alle Kanäle)
+Adrian hat fünf Creator-Reels zum Thema Reichweite geschickt und will sie umgesetzt haben. Es sind Behauptungen der Creator, keine geprüften Daten: an unseren eigenen Zahlen messen (AUSWERTUNG.md).
+- **Dreifach-Hook** (kallawaymarketing), in den ersten 2 bis 3 Sekunden: (1) Kontext sofort klar, in Bild UND Text; (2) Neugier: Beweis, Problem oder etwas Überraschendes; (3) Wendung, die der Erwartung widerspricht. Beispiel: „Which is bigger?“ → „Everyone says Greenland“ → „The map is lying“. Zu später Kontext heißt mehr Wegwischen. Nie etwas versprechen, was das Video nicht einlöst.
+- **Riser und Impact** (itsruiz.jr): Vor jeder Auflösung steigt ein Ton 1,1 s an, die letzte bekommt einen tiefen Aufprall. Das passiert automatisch (`lib.mit_riser`, in `lib.beat` und `v2.fin`), nicht zusätzlich von Hand setzen. Ausgenommen: Sprecher-Reels und GOAT Vault. `arena.py` hat eine eigene Tonspur und nutzt ihn noch nicht.
+- **Kein stehendes Bild** (itsruiz.jr, Keyframes): Motive und Kamera bewegen sich immer leicht, mit weichem Anfahren und Abbremsen.
+- **Unter 30 Sekunden** (rudy_networks) als Obergrenze für neue Videos. Ausnahmen: „What if“, Sprecher-Reels, GOAT Vault.
+- **Eigene Sounds** (rudy_networks, bezahlte Partnerschaft mit Suno, daher mit Vorsicht): eigene, passende Musik statt beliebiger Lieblingslieder. Die „GL Musik“ erfüllt das schon.
+- **Menge** (rudy_networks, gwendolyneem): tägliches Posten allein bringt kein Wachstum. Für Instagram nennt rudy_networks 4 Reels und 1 Karussell pro Woche. Bei uns bisher nicht belegt, darum den Rhythmus nicht ändern.
+- **Teilbar** (gwendolyneem): Jede Woche mindestens ein Guessland-Video, das man einem Freund schickt („Send this to someone who …“).
+
+## Block Hits (frueher Sparky, seit 27.12.2026)
+Adrian hat den Sparky-Kanal zum Song-Kanal gemacht: bekannte Songs, nachgespielt von 3D-Figuren. Keine Sparky-Folgen mehr hochladen. Werkzeug und Regeln: `werkzeuge/song3d/README.md`. Videos gehen NICHT ueber die Warteschlange, weil der Song nur am Handy in der App dazukommt.

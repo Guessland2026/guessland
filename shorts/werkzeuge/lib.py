@@ -97,7 +97,21 @@ def sfx(k):
     if k=='boom': n=int(1.2*SR);t=np.arange(n)/SR; return np.tanh(3*np.sin(2*np.pi*(38*t+6*(1-np.exp(-t/.09)))))*_env(n,.4)*.8
     if k=='whoosh': n=int(.5*SR);r=np.random.default_rng(3);x=np.convolve(r.standard_normal(n),np.ones(14)/14,'same'); return x*np.sin(np.pi*np.arange(n)/n)**2*1.1
     if k=='wrong': n=int(.5*SR);t=np.arange(n)/SR; return np.sign(np.sin(2*np.pi*130*t))*_env(n,.18)*.3
+    if k=='riser': # 1,1 s Anlauf, endet genau auf dem Aufprall (Tipp „Risers", 27.12.2026)
+        n=int(1.1*SR);t=np.arange(n)/SR;u=t/1.1;r=np.random.default_rng(5);x=r.standard_normal(n);lo=np.convolve(x,np.ones(24)/24,'same')*3;hi=np.diff(x,prepend=0)*.5
+        return ((lo*(1-u)+hi*u)*.5+.35*np.sin(2*np.pi*(180*t+330*t*t)))*u**2.4*np.minimum(1,(n-np.arange(n))/300)*.55
+    if k=='impact': # tiefer Aufprall mit Knall und Nachhall
+        n=int(1.6*SR);t=np.arange(n)/SR;r=np.random.default_rng(6);x=np.convolve(r.standard_normal(n),np.ones(10)/10,'same')
+        return np.tanh(3*np.sin(2*np.pi*(34*t+7*(1-np.exp(-t/.08)))))*_env(n,.45)*.75+x*_env(n,.09)*.9+x*_env(n,.5)*.12
+def mit_riser(ev,abstand=2.4):
+    """Vor jede Aufloesung (boom ab 1,3 s) einen Riser legen, die letzte bekommt zusaetzlich einen Impact"""
+    b=sorted({t for t,k,_ in ev if k=='boom' and t>1.3}); L=[]; last=-9
+    for t in b:
+        if t-last>=abstand: L.append((t-1.1,'riser',.5)); last=t
+    if b: L.append((b[-1],'impact',.55))
+    return list(ev)+L
 def beat(dur,seed,ev,out,style=0):
+    ev=mit_riser(ev)
     r=np.random.default_rng(seed); bpm=[92,140,84,146,96,132][(seed+style)%6]; half=bpm>120; b=60/bpm; n=int(dur*SR); m=np.zeros(n)
     root=int(r.integers(-4,4)); sc=[0,2,3,5,7,8,10] if r.random()<.7 else [0,1,4,5,7,8,10]
     f=lambda s,o: 220*2**((root+s)/12+o)

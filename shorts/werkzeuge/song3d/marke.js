@@ -1,0 +1,9 @@
+import {T,ren,scene,light,figur,box,cyl,sph,mesh,mat,glow} from './lib3.js';
+const C=[0xff3d7f,0xffd23f,0x14d3c5,0x7a5cff,0xff8a3c];
+function kopf(){const f=figur({top:0xff3d7f,pants:0x1b1d2a,skin:0x9a6644,ac:0xffd23f,haar:0x1a100c,brille:'balken'});const h=mat(0xffd23f,{roughness:.4});f.head.add(mesh(new T.TorusGeometry(.36,.045,10,30,Math.PI),h,[0,.33,0]));for(const q of[-1,1])f.head.add(cyl(.15,.15,.13,h,[q*.36,.3,0],[0,0,Math.PI/2],20),cyl(.1,.1,.15,0x23252f,[q*.37,.3,0],[0,0,Math.PI/2],20));return f}
+window.bild=(w,h,art)=>{ren.setSize(w,h);const s=scene(0x16103a,[20,60]);light(s,{sky:0xd8ccff,ground:0xff9ac0,hemi:1.3,sun:0xffffff,si:2.6,sp:[4,7,9]});
+ const n=art=='b'?31:15;for(let i=0;i<n;i++){const x=(i-(n-1)/2)*.62,hh=.6+Math.abs(Math.sin(i*1.9)*1.3+Math.sin(i*.7))*(art=='b'?.75:1.35);for(let y=0;y<hh;y+=.36)s.add(box(.5,.3,.4,glow(C[(i)%5],.55),[x,(art=='b'?0:.1)+y,-2.2]))}
+ if(art=='p'){const f=kopf();f.arme(-.2,.3,0);f.g.rotation.y=-.18;s.add(f.g);const c=new T.PerspectiveCamera(30,1,.1,99);c.position.set(0,2.05,3.7);c.lookAt(0,2.0,0);ren.render(s,c)}
+ else{for(const[x,k]of[[-3.15,0],[3.15,1]]){const f=kopf();f.g.position.set(x,-.15,.2);f.g.rotation.y=k?-.35:.35;f.arme(-2.6,.4,-.3);s.add(f.g)}const c=new T.PerspectiveCamera(30,w/h,.1,99);c.position.set(0,1.5,8.6);c.lookAt(0,1.35,0);ren.render(s,c)}
+ const o=document.createElement('canvas');o.width=w;o.height=h;const x=o.getContext('2d');x.drawImage(ren.domElement,0,0,w,h);if(art=='b'){x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';const t=(s,y,g,c)=>{x.font=`800 ${g}px "Inter"`;x.strokeStyle='#0d0826';x.lineWidth=g*.2;x.strokeText(s,w/2,y);x.fillStyle=c;x.fillText(s,w/2,y)};t('BLOCK HITS',h/2-35,170,'#ffd23f');t('Famous songs, acted out in 3D',h/2+95,56,'#fff')}return o.toDataURL('image/png')};
+document.fonts.load('800 40px Inter').finally(()=>window.ready=true);

@@ -206,6 +206,7 @@ def fin(out,dur,frame,ev,T,mk,k,stills):
     if AKZENT2: # lange Videos ohne Stimme: nach dem ersten Akzent weich in das Musikende uebergehen, Schlussakzent bei AKZENT2
         s2=int((F-AKZENT2)*SR); z=np.zeros((2,N)); sg=src[:,max(0,s2):max(0,s2)+N-max(0,-s2)]; z[:,max(0,-s2):max(0,-s2)+sg.shape[1]]=sg; tt=np.arange(N)/SR; u=np.clip((tt-(T+1.6))/.9,0,1); x=x*np.cos(u*np.pi/2)+z*np.sin(u*np.pi/2)
     x=x/np.sqrt((x**2).mean()+1e-9)*.12
+    if not STIMME and not SONG: ev=mit_riser(ev)
     for t,kn,g in ev:
         z=sfx(kn)*g*.6; j=int(t*SR); z=z[:N-j]; x[:,j:j+len(z)]+=z
     if STIMME:

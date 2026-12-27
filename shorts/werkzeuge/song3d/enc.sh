@@ -1,0 +1,1 @@
+ffmpeg -v error -y -framerate 30 -i fr_$1/%05d.jpg -i $1.wav -c:v libx264 -preset veryfast -crf 17 -vf "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p" -colorspace bt709 -color_primaries bt709 -color_trc bt709 -af loudnorm=I=-20:TP=-2 -ar 48000 -c:a aac -b:a 192k -shortest -movflags +faststart "$2" && ffprobe -v error -show_entries format=duration,size -of csv=p=0 "$2"
