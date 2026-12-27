@@ -1,7 +1,7 @@
 import {T,ren,zeig,scene,light,figur,box,cyl,sph,mesh,mat,glow,welle,punkte,cl,ez,lerp,back,rng,text,run,schild,flash,W,H} from './lib3.js';
 import {rolle} from './cast.js';
 const BAR=60/86*4,B=BAR/4,DUR=8*BAR,HF=4.4,cam=new T.PerspectiveCamera(44,W/H,.1,160);
-const s=scene(0x0b0d22,[22,75]);light(s,{sky:0xa9b8ff,ground:0x5a3a55,hemi:.75,sun:0xffd9a8,si:.9,sp:[5,40,9]});
+const s=scene(0x0b0d22,[22,75]);const sonne=light(s,{sky:0xa9b8ff,ground:0x5a3a55,hemi:.75,sun:0xffd9a8,si:.9,sp:[5,40,9]});
 const f=rolle('drake');s.add(f.g);
 const N=['FLOOR -1','FLOOR 1','FLOOR 10','FLOOR 25','FLOOR 50','FLOOR 100'],WC=[0x3b4038,0x8a4b32,0xc99a3a,0x2f6f7d,0x5a2f7d,0],FC=[0x2c302b,0x5b3526,0x7d5c2a,0x274c57,0x3d2257,0x2a2c44];
 const mov=[];
@@ -34,8 +34,8 @@ const fw=[...Array(7)].map((_,i)=>{const p=punkte(170,[0xffcf4a,0xff5fa2,0x59d8f
 const puls=t=>Math.exp(-((t%B)/B)*4);
 // Fahrplan: 2 Takte Keller, 4 Takte je ein Stockwerk mit Ruck auf jede Eins, ab Takt 6 Dach
 const hoehe=t=>{if(t<2*BAR)return 0;const x=(t-2*BAR)/(BAR*.8);return Math.min(5,Math.floor(x)+ez((x%1)*1.7))*HF};
-function draw(t){const y=hoehe(t),i=Math.min(5,Math.round(y/HF)),pu=puls(t),top=t>6*BAR,u=t-6*BAR;lift.position.y=y+.01;f.g.position.set(0,y,.05);pl.position.set(.8,y+2.6,2.4);
- if(t<2*BAR-.35){const m=Math.sin(t/B*Math.PI);f.arme(-.75,.05,-.85);f.L.a.rotation.z=-.15+m*.2;f.R.a.rotation.z=.15+m*.2;f.b.rotation.set(.16,m*.22,0);f.head.rotation.set(.3,m*.1,0);f.geh(0,0);f.arme(-.7,-.12,-.8);mop.visible=true;mop.position.set(m*.45,0,.95);mop.rotation.set(-.3,0,m*.16)}
+s.add(sonne.target);function draw(t){const y=hoehe(t),i=Math.min(5,Math.round(y/HF)),pu=puls(t),top=t>6*BAR,u=t-6*BAR;lift.position.y=y+.01;sonne.position.set(2.5,y+3.6,8);sonne.target.position.set(0,y+1.2,0);f.g.position.set(0,y,.05);pl.position.set(.8,y+2.6,2.4);
+ if(t<2*BAR-.35){const m=Math.sin(t/B*Math.PI);f.arme(-.75,.05,-.85);f.L.a.rotation.z=-.15+m*.2;f.R.a.rotation.z=.15+m*.2;f.b.rotation.set(.16,m*.22,0);f.head.rotation.set(.3,m*.1,0);f.geh(0,0);f.arme(-.7,-.12,-.8);mop.visible=true;mop.position.set(m*.45+.32,0,.95);mop.rotation.set(-.3,0,m*.16-.1)}
  else if(!top){mop.visible=t<2*BAR+.1;mop.rotation.z=lerp(0,-1.5,ez((t-2*BAR+.35)*3));f.b.rotation.set(0,Math.sin(t*2)*.18,0);f.geh(0,0);f.b.position.y=1-pu*.05;f.arme(-.25-pu*.25,.18,-1.0);f.head.rotation.set(pu*.16-.08,Math.sin(t*1.7)*.25,0)}
  else{f.b.rotation.set(0,Math.sin(u*2.2)*.15,0);const k=back(u/.45);f.geh(0,0);f.b.position.y=1+Math.abs(Math.sin(t/B*Math.PI))*.14;f.arme(-2.75*k,.38,-.2);f.head.rotation.set(-.2,0,0)}
  gast.forEach((q,j)=>{q.geh(0,0);q.b.position.y=1+Math.abs(Math.sin(t/B*Math.PI+j*.4))*.13;q.arme(-2.5+Math.sin(t/B*Math.PI*2+j)*.3,.35,-.4)});wo.forEach(w=>w.scale.set(1+pu*.16,1,1+pu*.16));
