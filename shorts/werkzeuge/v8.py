@@ -220,6 +220,33 @@ pele=[
  (4,3.8,'The whole career','{}',1279,0,'goals','the Guinness figure'),
  (5,3.8,'Mexico 1970','#3',None,0,'his third World Cup','1958 · 1962 · 1970'),
  (2,4.4,'Our verdict: a true king','GOAT?',None,0,'Is he the GOAT of football?','Tell us in the comments!'),
+],
+ahonen=[
+ (1,3.8,'Guess the ski jumper','?',None,0,'Who am I?','Five clues. Think fast!'),
+ (2,3.8,'Clue 1','{}x',2,0,'Olympic silver','but never Olympic gold'),
+ (4,3.8,'Clue 2','{}',36,0,'World Cup wins','and 108 podiums'),
+ (1,3.8,'Clue 3','{}x',5,0,'world champion','2 solo · 3 with the team'),
+ (2,3.8,'Clue 4','{}x',2,0,'overall World Cup winner','2004 and 2005'),
+ (3,3.8,'Last clue','{}x',5,0,'Four Hills winner','the all-time record'),
+ (5,4.4,'Ahonen: our Four Hills king','GOAT?',None,0,'Is he the GOAT of ski jumping?','Tell us in the comments!'),
+],
+records=[
+ (4,3.8,'May never be broken','TOP 5',None,0,'sport records','Which one is the safest?'),
+ (1,3.8,'#5 Rafael Nadal','{}',14,0,'French Open titles','112 wins, only 4 losses'),
+ (2,3.8,'#4 Wilt Chamberlain','{}',100,0,'points in one game','NBA, 1962'),
+ (3,3.8,'#3 Cy Young','{}',511,0,'career wins','baseball'),
+ (4,3.8,'#2 Wayne Gretzky','{}',2857,0,'NHL points','1,963 of them assists'),
+ (5,3.8,'#1 Don Bradman','{}',99.94,2,'Test batting average','cricket'),
+ (5,4.4,'Our verdict','BRADMAN',None,0,'the safest record of all','Which falls first? Comment!'),
+],
+taylor=[
+ (1,3.8,'Phil Taylor: The Power','{}',16,0,'world championships','a record'),
+ (4,3.8,'A late starter','{}',29,0,'years old','at his first world title'),
+ (2,3.8,'Unbeatable','{}',8,0,'PDC world titles in a row','1995 to 2002'),
+ (2,3.8,'World Matchplay','{}x',16,0,'champion','in Blackpool'),
+ (3,3.8,'Perfect legs','{}',11,0,'televised nine-darters','two in ONE match, 2010'),
+ (5,3.8,'Major titles','{}',87,0,'major titles','a record'),
+ (5,4.4,'Our verdict: yes','GOAT',None,0,'Is he the GOAT of darts?','Tell us in the comments!'),
 ]
 )
 def video(k,st):
