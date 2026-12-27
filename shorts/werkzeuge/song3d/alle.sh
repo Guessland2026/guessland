@@ -1,5 +1,5 @@
 # alle.sh: arbeitet warteschlange.txt ab (Zeilen: skript|Ausgabename), 2 Prozesse je Film
-export NODE_PATH=$(npm root -g) OHNE=1; touch erledigt.txt
+export NODE_PATH=$(npm root -g) OHNE=1 SKAL=1 MSA=0; touch erledigt.txt
 while true; do z=""; while IFS= read -r l; do [ -n "$l" ] && ! grep -qxF "$l" erledigt.txt && { z="$l"; break; }; done < warteschlange.txt
  [ -z "$z" ] && { sleep 10; [ -f stopp ] && exit; continue; }
  n=${z%%|*}; o=${z#*|}; a=$(date +%s); rm -rf fr_${n}_ohne
