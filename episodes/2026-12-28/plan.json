@@ -1,0 +1,24 @@
+{
+  "MapLies": {
+    "title": "Which country fits this gap in South Africa? 🧩 #shorts",
+    "description": "Can you name the missing country just from its outline?\n\nNew map lie every day. Subscribe so you never trust a map again. Map data: Natural Earth\n#MapLies #BorderQuiz #Geography",
+    "tags": [
+      "MapLies",
+      "BorderQuiz",
+      "Geography"
+    ],
+    "references": [
+      "https://www.naturalearthdata.com/",
+      "https://centralbank.org.ls/about-the-kingdom-of-lesotho/"
+    ],
+    "status": "ready",
+    "credits": 0,
+    "timeVienna": "21:00",
+    "dateVienna": "2026-12-28",
+    "productionDateVienna": "2026-12-27",
+    "audio": "Original local instrumental beat and game cues. No speech.",
+    "test": "Missing country snaps into border",
+    "review": "2027-01-04",
+    "facts": "Lesotho is entirely surrounded by South Africa. Piece enlarged before placement."
+  }
+}

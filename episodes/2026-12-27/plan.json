@@ -1,0 +1,25 @@
+{
+  "MapLies": {
+    "title": "Japan or Italy — which is bigger? 🌍 #shorts",
+    "description": "Which country did you pick before the bars stopped moving?\n\nNew map lie every day. Subscribe so you never trust a map again. Map data: Natural Earth\n#MapLies #CountrySize #Geography",
+    "tags": [
+      "MapLies",
+      "CountrySize",
+      "Geography"
+    ],
+    "references": [
+      "https://www.naturalearthdata.com/",
+      "https://api.worldbank.org/v2/country/JPN/indicator/AG.SRF.TOTL.K2?format=json&date=2022",
+      "https://api.worldbank.org/v2/country/ITA/indicator/AG.SRF.TOTL.K2?format=json&date=2022"
+    ],
+    "status": "ready",
+    "credits": 0,
+    "timeVienna": "21:00",
+    "dateVienna": "2026-12-27",
+    "productionDateVienna": "2026-12-27",
+    "audio": "Original local instrumental beat and game cues. No speech.",
+    "test": "Paired area bars with labels above",
+    "review": "2027-01-03",
+    "facts": "World Bank 2022 surface area Japan 377969.27 km² Italy 302070 km². Simplified outlines, common Lambert azimuthal equal-area scale."
+  }
+}

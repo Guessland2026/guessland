@@ -27,3 +27,7 @@ Compare a zoomed detail with a full-flag opening, a moving meridian with a stati
 These replace tentative Map Lies ideas only. Claude handles publication.
 - Dec 25, 21:00 Vienna · Botswana / Austria · seven-area threshold · ready
 - Dec 26, 21:00 Vienna · Dublin / Hamburg · latitude magnifier · ready
+
+### Map Lies · 2026-12-27 production · Vienna
+- Dec 27 21:00 Japan / Italy · ready · review Jan 3
+- Dec 28 21:00 Lesotho puzzle · ready · review Jan 4
