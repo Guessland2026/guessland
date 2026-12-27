@@ -146,5 +146,9 @@ Adrian hat fünf Creator-Reels zum Thema Reichweite geschickt und will sie umges
 - **Menge** (rudy_networks, gwendolyneem): tägliches Posten allein bringt kein Wachstum. Für Instagram nennt rudy_networks 4 Reels und 1 Karussell pro Woche. Bei uns bisher nicht belegt, darum den Rhythmus nicht ändern.
 - **Teilbar** (gwendolyneem): Jede Woche mindestens ein Guessland-Video, das man einem Freund schickt („Send this to someone who …“).
 
-## Block Hits (frueher Sparky, seit 27.12.2026)
-Adrian hat den Sparky-Kanal zum Song-Kanal gemacht: bekannte Songs, nachgespielt von 3D-Figuren. Keine Sparky-Folgen mehr hochladen. Werkzeug und Regeln: `werkzeuge/song3d/README.md`. Videos gehen NICHT ueber die Warteschlange, weil der Song nur am Handy in der App dazukommt.
+## Block Hits (früher Sparky, seit 27.12.2026)
+Adrian hat den Sparky-Kanal zum Song-Kanal gemacht: bekannte Songs, nachgespielt von 3D-Figuren. Keine Sparky-Folgen mehr hochladen. Warteschlange `blockhits`, jeden Tag 2 Videos: 15:00 und 20:00 Wien. Werkzeug und Regeln: `werkzeuge/song3d/README.md`.
+- **Erst verstehen, worum es im Song geht**, dann eine kleine Geschichte daraus bauen (Anfang, Wendung, Schluss). Die Stimmung muss passen: Liebeslied mit Partnerin, Trennung traurig, Party laut. Man soll das Video auch ohne Ton gern ansehen.
+- Kein Songtext im Bild, kein Originalsong in der Datei: eigener Beat (`beat.sh`), Titel ehrlich („If … was a 3D cartoon“), Hinweis „Unofficial fan animation“.
+- Vorrang: Kanye West und Drake (zusammen mindestens die Hälfte). Dazu Bad Bunny, Bruno Mars, Travis Scott, Future, Kendrick Lamar, Eminem, 50 Cent, Tupac.
+- Wunschliste, zuerst: Runaway (Liebesgeschichte), Through the Wire (Comeback nach dem Autounfall, würdevoll, kein Blut), Locked Out of Heaven und DtMF (Skripte fertig, neu rendern), White Dress, When I Was Your Man, Grenade, MIA (Drake und Bad Bunny zusammen).

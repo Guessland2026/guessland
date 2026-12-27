@@ -4865,5 +4865,46 @@
     "publish_at": "2026-12-30T14:00:00+01:00"
    }
   ]
+ },
+ "blockhits": {
+  "channel_id": "UC_Tq27g1zdje4WHDHE5DBdg",
+  "authuser": "guessland2026@gmail.com",
+  "windsor_account": "214211",
+  "videos": [
+   {
+    "video_url": "https://raw.githubusercontent.com/Guessland2026/guessland/55b7e96a87a871297d98559109351520aac6e604/shorts/blockhits/headlines.mp4",
+    "title": "If \"Headlines\" by Drake was a 3D cartoon 📰 #shorts",
+    "description": "Too many compliments, one bottle of confidence and his face on every page.\n\n👇 Which Drake song should we act out next?\n\nUnofficial fan animation with our own instrumental beat. Not affiliated with any artist or label.\n\n#drake #headlines #animation",
+    "tags": [
+     "drake",
+     "headlines",
+     "drake headlines",
+     "3d animation",
+     "rap animation",
+     "music animation",
+     "block hits",
+     "cartoon"
+    ],
+    "publish_at": "2026-12-27T20:00:00+01:00",
+    "status": "uploaded"
+   },
+   {
+    "video_url": "https://raw.githubusercontent.com/Guessland2026/guessland/55b7e96a87a871297d98559109351520aac6e604/shorts/blockhits/stronger.mp4",
+    "title": "If \"Stronger\" by Kanye West was a 3D cartoon 🌍 #shorts",
+    "description": "Day 1: he can't even lift the bar. Wait for the end.\n\n👇 Which Kanye song should we act out next?\n\nUnofficial fan animation with our own instrumental beat. Not affiliated with any artist or label.\n\n#kanyewest #stronger #animation",
+    "tags": [
+     "kanye west",
+     "stronger",
+     "kanye stronger",
+     "3d animation",
+     "rap animation",
+     "music animation",
+     "block hits",
+     "cartoon"
+    ],
+    "publish_at": "2026-12-28T15:00:00+01:00",
+    "status": "uploaded"
+   }
+  ]
  }
 }
