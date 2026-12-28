@@ -43,6 +43,7 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 - 26.12.2026 (Marktlauf): Bestes neues Video „Change ONE color, get a new country“ (1.767 Aufrufe nach gut 2 Tagen). Schwächstes am selben Tag, ohne Sprecher-Reels: „Can the ball break out of this country?“ (154 Aufrufe). Eine Änderung: In neuen Quizfolgen ist die Lösung immer eine einzige sichtbare Veränderung im Bild (Farbe, Drehung, Platz auf der Karte), die schon in der ersten Sekunde angekündigt wird, statt nur zuzuschauen.
 
 - 27.12.2026 (Grafik, hr.py „True or false?“): Stempel-Moment bei der Auflösung und Behauptung schon im ersten Bild. Neu gerendert nach shorts/hr/v3/ (28, 29, 30 = 5.–7.1.). Nachgeprüft: 5.–7.1. (auch Harvard 8.1.) liegen schon privat bei YouTube, darum Warteschlange unverändert. Der Stempel gilt für neue Folgen.
+- 28.12.2026 (Grafik, gl.py Länderduell „One touch and you switch“): Start sofort in Bewegung mit „PICK ONE NOW!“ und Ländernamen über den Teams (statt 2 Sekunden Countdown), Farbschweife, Druckwelle mit Funken bei jeder Übernahme, Wandblitze, „LAST ONE!“, „… is OUT!“, „FINAL DUEL“. Testvideo gerendert (19,7 s, -14 LUFS). Keine Warteschlange geändert: b3 (30.12.) ließ sich nicht prüfen (YouTube-Abfragelimit bei Windsor), darum nicht angefasst.
 
 ## Jahreszeit (Wunsch vom 22.12.2026, gilt dauerhaft)
 - Die Kanäle sollen zur Jahreszeit passen. Zu jedem Anlass etwa eine Woche vorher passende Videos bauen und einplanen.
@@ -83,6 +84,7 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 - Gemalte Bilder (img_ein, img_leo, img_jahr usw.) immer mit ins Repo legen (shorts/werkzeuge/), sonst lassen sich diese Folgen später nicht verbessern.
 
 - „True or false?“ (History Royale, `werkzeuge/hr.py`, seit 27.12.): immer über `python3 v4.py t_<name>` rendern (Bühne). Die Behauptung steht schon im ersten Bild, bei der Auflösung knallt der Stempel „TRUE!“/„FALSE!“ mit Druckwelle, Funken und Wackeln auf die Bühne. Neue Quizformate mit Ja/Nein-Auflösung nutzen denselben Stempel (`hr.stempel`, `hr.ruettel`).
+- Länderduell (`gl.py b…`, seit 28.12.): kein Countdown, sofort Bewegung mit „PICK ONE NOW!“ und Namensschildern; Übernahmen erst nach 1,6 s. Effekte (Druckwellen, Schweife, „LAST ONE!“, „FINAL DUEL“) sind fest im Werkzeug, neue Folgen einfach in `B` ergänzen.
 
 ## GOAT Vault: Themenplan bis Februar 2027 (2 pro Tag, 12:00 Legende/Rekord, 18:00 Duell/Quiz)
 Die Bau-Aufgabe nimmt je Woche die nächsten noch fehlenden Themen der Reihe nach. Alle Zahlen vorher prüfen.
