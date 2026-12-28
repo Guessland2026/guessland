@@ -1657,5 +1657,59 @@
    "music animation",
    "block hits"
   ]
+ },
+ {
+  "publish_at": "2027-01-18T18:00:00+01:00",
+  "datum": "2027-01-18",
+  "zeit": "18:00",
+  "figur": "drake",
+  "kuenstler": "Drake",
+  "song": "Chicago Freestyle",
+  "outfit": "schwarz",
+  "thema": "Wunsch von Adrian. Nachts in Chicago: er denkt an sie und ruft an, Hotel, Skyline, Schnee; Refrain singt Giveon (neu in cast.js anlegen, falls er im Ausschnitt singt)",
+  "status": "offen",
+  "songzeit": "",
+  "titel": "If \"Chicago Freestyle\" by Drake was a 3D cartoon 🌃 #shorts",
+  "beschreibung": "One cold night in Chicago, and she is the only one on his mind.\n\n👇 What's your favorite Drake song?\n\nUnofficial fan animation. Not affiliated with any artist or label.\n\n#drake #chicagofreestyle #3danimation",
+  "tags": [
+   "drake",
+   "chicago freestyle",
+   "drake chicago freestyle",
+   "drake animation",
+   "giveon",
+   "drake giveon",
+   "3d animation",
+   "3d cartoon",
+   "animated song",
+   "music animation",
+   "block hits"
+  ]
+ },
+ {
+  "publish_at": "2027-01-18T21:00:00+01:00",
+  "datum": "2027-01-18",
+  "zeit": "21:00",
+  "figur": "travis",
+  "kuenstler": "Travis Scott",
+  "song": "90210",
+  "outfit": "neu",
+  "thema": "Wunsch von Adrian. Mädchen aus der Kleinstadt sucht ihren Traum in Hollywood: Palmen, Villen, Scheinwerfer, Einsamkeit. Travis Scott neu in cast.js anlegen (geflochtene Haare, keine Marken); Drogen- und Sexzeilen durch harmlose Bilder ersetzen oder anderen Ausschnitt",
+  "status": "offen",
+  "songzeit": "",
+  "titel": "If \"90210\" by Travis Scott was a 3D cartoon 🌴 #shorts",
+  "beschreibung": "She came to Hollywood for the dream. The city had other plans.\n\n👇 What's your favorite Travis Scott song?\n\nUnofficial fan animation. Not affiliated with any artist or label.\n\n#travisscott #90210 #3danimation",
+  "tags": [
+   "travis scott",
+   "90210",
+   "travis scott 90210",
+   "travis scott animation",
+   "rodeo",
+   "kacy hill",
+   "3d animation",
+   "3d cartoon",
+   "animated song",
+   "music animation",
+   "block hits"
+  ]
  }
 ]
