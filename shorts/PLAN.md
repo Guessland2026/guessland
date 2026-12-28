@@ -45,6 +45,8 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 - 27.12.2026 (Grafik, hr.py „True or false?“): Stempel-Moment bei der Auflösung und Behauptung schon im ersten Bild. Neu gerendert nach shorts/hr/v3/ (28, 29, 30 = 5.–7.1.). Nachgeprüft: 5.–7.1. (auch Harvard 8.1.) liegen schon privat bei YouTube, darum Warteschlange unverändert. Der Stempel gilt für neue Folgen.
 - 28.12.2026 (Grafik, gl.py Länderduell „One touch and you switch“): Start sofort in Bewegung mit „PICK ONE NOW!“ und Ländernamen über den Teams (statt 2 Sekunden Countdown), Farbschweife, Druckwelle mit Funken bei jeder Übernahme, Wandblitze, „LAST ONE!“, „… is OUT!“, „FINAL DUEL“. Testvideo gerendert (19,7 s, -14 LUFS). Keine Warteschlange geändert: b3 (30.12.) ließ sich nicht prüfen (YouTube-Abfragelimit bei Windsor), darum nicht angefasst.
 
+- 28.12.2026 (Wochenlauf): YouTube-Zahlen nicht abrufbar (Windsor-Tageskontingent bis 9:00 Uhr aufgebraucht), darum Stand vom 27.12. aus AUSWERTUNG.md verwendet. Läuft: Guessland falsche Flagge (1,28-fach) und „Change ONE color“ (1.787), Map Lies „fit inside“ (1,15-fach), History Royale Landkampf mit Napoleon und Genghis Khan (bis 1.272). Läuft nicht: Sprecher-Reels (Median 50 gegen 1.031), Ball, Weihnachtsfragen. Instagram ab 48 Stunden (Median): Guessland 188, Map Lies 162, History Royale 114; Ausreißer nach oben sind dort Arena, Hindernislauf, Antarktis und Afrika; die zwei Flaggen-Reels vom 26.12. liegen nach gut einem Tag schon bei 1.482 und 1.269. Noch kein Testformat ist 7 Tage alt, darum kein Urteil. Neu: 24 Videos, davon 10 Test- und Gewinnervideos für 1. bis 6.1. und 14 für die Lücken am 17. und 18.1. Nichts verschoben, weil der Upload-Stand nicht prüfbar war. Ab 17.1. gibt es keine Sprecher-Reels mehr (Vorrat zu Ende), 16:00 füllen dort Kartenquizze. Sprecher-Reels sind erst ab 3.1. zwei Wochen alt: beim Lauf danach entscheiden, ob sie ersetzt werden.
+
 ## Jahreszeit (Wunsch vom 22.12.2026, gilt dauerhaft)
 - Die Kanäle sollen zur Jahreszeit passen. Zu jedem Anlass etwa eine Woche vorher passende Videos bauen und einplanen.
 - Nächste Anlässe: Weihnachten bis 25.12., Silvester und Neujahr 30.12. bis 1.1., Winter im Jänner, Valentinstag, Fasching, Ostern, Sommer.
@@ -56,10 +58,13 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 
 | Test | Kanal | Start | Urteil frühestens | Status |
 |---|---|---|---|---|
-| Drei größte Länder weg (v5.py h) | Guessland | 24.12. | 31.12. | 1 Video, noch 2 bauen |
-| Ja/Nein-Weltkarte, z. B. Linksverkehr (v5.py l) | Map Lies | 24.12. | 31.12. | 1 Video, noch 2 bauen |
-| Du wachst hier auf, welches Jahr? (jahr.py, Vorlage jahr1.json) | History Royale | 24.12. | 31.12. | 2 Videos (1969, 79 n. Chr., 1888; 28.12.: 1903, 1666, 1783, `jahr2.json`), noch 1 bauen |
-| Eine Flagge ist falsch (v6.py f) | Guessland | 25.12. | 1.1. | 1 Video, noch 2 bauen |
+| Drei größte Länder weg (v5.py h, neu v9.py h) | Guessland | 24.12. | 7.1. | 3 Videos (24.12., 2.1., 5.1.), Zwischenstand 1.164 Aufrufe beim ersten |
+| Ja/Nein-Weltkarte, z. B. Linksverkehr (v5.py l, neu v9.py l) | Map Lies | 24.12. | 3.1., spätestens 7.1. | 3 Videos (Linksverkehr 24.12., Weihnachten im Sommer 24.12., Länder ohne Küste 1.1.) |
+| Du wachst hier auf, welches Jahr? (jahr.py, Vorlage jahr1.json) | History Royale | 24.12. | 31.12. | 2 Videos (1969, 79 n. Chr., 1888; 28.12.: 1903, 1666, 1783, `jahr2.json`), noch 1 bauen: braucht 3 gemalte Bilder (ChatGPT am Mac), in der Cloud am 28.12. nicht möglich |
+| Eine Flagge ist falsch (v6.py f, neu v9.py f) | Guessland | 25.12. | 5.1., spätestens 8.1. | 1 Video öffentlich, f2 am 3.1., f3 und f4 am 17. und 18.1.; ältere Folgen (Titel „fake“) mitzählen |
+| Größenvergleich „X fits inside Y“ (gross.py sz1–sz5, Wunsch vom 23.12.) | Map Lies | 2.1. | 9.1., spätestens 16.1. | 5 Videos gebaut: Sonne 2.1., Blauwal 3.1., Burj Khalifa 5.1., Planeten 17.1., Everest 18.1. |
+| Welche ZWEI lebten zur gleichen Zeit? (v9.py pair1–3) | History Royale | 2.1. | 9.1., spätestens 16.1. | 3 Videos gebaut (2.1., 4.1., 6.1.) |
+| Flagge drehen (v9.py t1) | Guessland | 18.1. | 25.1. | 1 Video, noch 2 bauen (andere Flaggen) |
 
 ## Sportkanal „GOAT Vault" (seit 23.12.2026, früher „The Streets Will Never Forget")
 - Wunsch von Adrian: beliebter Sport aller Art, 1 Video pro Tag um 18:00 Wien, Warteschlange `sport`. Claude betreut den Kanal allein.
@@ -85,6 +90,14 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 
 - „True or false?“ (History Royale, `werkzeuge/hr.py`, seit 27.12.): immer über `python3 v4.py t_<name>` rendern (Bühne). Die Behauptung steht schon im ersten Bild, bei der Auflösung knallt der Stempel „TRUE!“/„FALSE!“ mit Druckwelle, Funken und Wackeln auf die Bühne. Neue Quizformate mit Ja/Nein-Auflösung nutzen denselben Stempel (`hr.stempel`, `hr.ruettel`).
 - Länderduell (`gl.py b…`, seit 28.12.): kein Countdown, sofort Bewegung mit „PICK ONE NOW!“ und Namensschildern; Übernahmen erst nach 1,6 s. Effekte (Druckwellen, Schweife, „LAST ONE!“, „FINAL DUEL“) sind fest im Werkzeug, neue Folgen einfach in `B` ergänzen.
+
+- **Verbesserung der Gewinner vom 28.12.2026** (gilt für alle neuen Folgen dieser Formate):
+  - „Falsche Flagge“, „Change ONE color“ (Guessland): mit `werkzeuge/v9.py` bauen. Flaggen wehen als Stoff, die falsche Flagge kommt bei der Lösung groß in die Mitte und färbt sich vor den Augen richtig. In der letzten Sekunde „Comment your answer!“. Die Fälschung darf keiner echten Flagge ähneln.
+  - „fit inside“ (Map Lies, `v4.py fit_…`): Jedes Land landet mit Druckwelle und kurzem Wackeln, unten läuft ein Balken „x% full“ mit.
+  - „Drei größte Länder weg“: erhabene Karte mit Schatten, die fehlenden Länder fallen mit Aufprall und Funken herein.
+  - Landkampf mit Napoleon und Genghis Khan (History Royale): höchstens einmal pro Woche.
+- Größenvergleich (`werkzeuge/gross.py`): immer maßstabsgetreu, Quelle klein unten, Abweichungen vom Maßstab im Bild nennen. Kugeln mit `kugel()`. Alle Planeten passen nur bei größter Mondentfernung zwischen Erde und Mond, das immer dazusagen.
+- Bei „Which is B188ER?“ keine Paare, bei denen Land- und Gesamtfläche verschiedene Sieger ergeben (z. B. Niederlande/Bhutan).
 
 ## GOAT Vault: Themenplan bis Februar 2027 (2 pro Tag, 12:00 Legende/Rekord, 18:00 Duell/Quiz)
 Die Bau-Aufgabe nimmt je Woche die nächsten noch fehlenden Themen der Reihe nach. Alle Zahlen vorher prüfen.

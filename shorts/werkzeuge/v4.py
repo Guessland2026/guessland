@@ -19,8 +19,9 @@ CAP={'Australia':('Canberra',-35.28,149.13,'Sydney',-33.87,151.21),'Turkey':('An
 'Spain':('Madrid',40.42,-3.70,'Barcelona',41.39,2.17),'New Zealand':('Wellington',-41.29,174.78,'Auckland',-36.85,174.76),"Côte d'Ivoire":('Yamoussoukro',6.83,-5.29,'Abidjan',5.36,-4.01),
 'Poland':('Warsaw',52.23,21.01,'Kraków',50.06,19.94),'Vietnam':('Hanoi',21.03,105.85,'Ho Chi Minh City',10.82,106.63),'Belize':('Belmopan',17.25,-88.76,'Belize City',17.50,-88.20),
 'Italy':('Rome',41.90,12.50,'Milan',45.46,9.19),'Ecuador':('Quito',-.18,-78.47,'Guayaquil',-2.19,-79.89),'Libya':('Tripoli',32.89,13.19,'Benghazi',32.12,20.07),
-'Germany':('Berlin',52.52,13.40,'Munich',48.14,11.58),'United Arab Emirates':('Abu Dhabi',24.45,54.38,'Dubai',25.20,55.27),'Malawi':('Lilongwe',-13.96,33.79,'Blantyre',-15.79,35.01)}
-KQ=dict(k1=['Australia','Turkey','Kazakhstan'],k2=['Canada','Brazil','Myanmar'],k3=['United States of America','Switzerland','Nigeria'],k4=['China','Cameroon','Tanzania'],k5=['Spain','New Zealand',"Côte d'Ivoire"],k6=['Poland','Vietnam','Belize'],k7=['Italy','Ecuador','Libya'],k8=['Germany','United Arab Emirates','Malawi'])
+'Germany':('Berlin',52.52,13.40,'Munich',48.14,11.58),'United Arab Emirates':('Abu Dhabi',24.45,54.38,'Dubai',25.20,55.27),'Malawi':('Lilongwe',-13.96,33.79,'Blantyre',-15.79,35.01),
+'Morocco':('Rabat',34.02,-6.84,'Casablanca',33.57,-7.59),'India':('New Delhi',28.61,77.21,'Mumbai',19.08,72.88),'Pakistan':('Islamabad',33.69,73.05,'Karachi',24.86,67.01),'Bolivia':('Sucre',-19.04,-65.26,'La Paz',-16.50,-68.15),'Sweden':('Stockholm',59.33,18.07,'Gothenburg',57.71,11.97),'Colombia':('Bogotá',4.71,-74.07,'Medellín',6.24,-75.58)}
+KQ=dict(k1=['Australia','Turkey','Kazakhstan'],k2=['Canada','Brazil','Myanmar'],k3=['United States of America','Switzerland','Nigeria'],k4=['China','Cameroon','Tanzania'],k5=['Spain','New Zealand',"Côte d'Ivoire"],k6=['Poland','Vietnam','Belize'],k7=['Italy','Ecuador','Libya'],k8=['Germany','United Arab Emirates','Malawi'],k9=['Sweden','Colombia','Bolivia'])
 def opts(c,A,B,u,rev,w):
     for q,s in enumerate((A,B)):
         p=back((u-.1-q*.12)/.35); x=W/2+(-1,1)[q]*262; y=1330; z=max(.01,p)*(1.05 if rev>0 and q==w else 1); c.save(); c.translate(x,y); c.scale(z,z)
@@ -97,7 +98,7 @@ def flagquiz(k,st):
     go(k,DUR,frame,ev,T0[2]+Q_[2],'8',st,[2.2,5.6,9,11,16,DUR-.6])
 # ---------- Map Lies: passt hinein
 E1=['France','Spain','Germany','Japan','Italy','United Kingdom','Poland','Greece','Portugal','Austria','Ireland']; KL=['Croatia','Czechia','Switzerland','Netherlands','Belgium','Denmark']
-FIT=dict(sa=('Saudi Arabia','Saudi Arabia','sa',E1),ir=('Iran','Iran','ir',E1+KL),ly=('Libya','Libya','ly',E1+KL),mn=('Mongolia','Mongolia','mn',E1+KL),pe=('Peru','Peru','pe',E1+KL),za=('South Africa','South Africa','za',E1[2:]+KL),ng=('Nigeria','Nigeria','ng',E1[2:]+KL),tr=('Turkey','Turkey','tr',E1[4:]+KL),et=('Ethiopia','Ethiopia','et',E1[2:]+KL),co=('Colombia','Colombia','co',E1[2:]+KL))
+FIT=dict(sa=('Saudi Arabia','Saudi Arabia','sa',E1),ir=('Iran','Iran','ir',E1+KL),ly=('Libya','Libya','ly',E1+KL),mn=('Mongolia','Mongolia','mn',E1+KL),pe=('Peru','Peru','pe',E1+KL),za=('South Africa','South Africa','za',E1[2:]+KL),ng=('Nigeria','Nigeria','ng',E1[2:]+KL),tr=('Turkey','Turkey','tr',E1[4:]+KL),et=('Ethiopia','Ethiopia','et',E1[2:]+KL),co=('Colombia','Colombia','co',E1[2:]+KL),aq=('Antarctica','Antarctica','aq',['Iran','Egypt','Turkey','France','Spain','Germany','Japan','Italy','United Kingdom','Poland','Romania','Greece','Portugal','Austria','Ireland','Croatia']))
 def fit(k,st):
     key,name,code,lst=FIT[k]; ml.V[k]=(key,name,code,lst,1); name,code,q,pl,_=ml.build(k); n=len(pl); print(k,n,[p[0] for p in pl],flush=True); assert n>=3
     g0,c0=geo.shape(ml.G[key],400); x0,y0,x1,y1=g0.bounds; S=min(1010/(x1-x0),930/(y1-y0)); ox=W/2-(x0+x1)/2*S; oy=900-(y0+y1)/2*S; ctr=((W/2-ox)/S,(H/2-oy)/S); A,B=raster(c0,ctr,W/S,W,H); w=W/S
@@ -107,12 +108,18 @@ def fit(k,st):
         P=[np.array(p.exterior.coords) for p in geo.polys(g)]; a,b,c_,d=g.bounds; mw,mh=int(c_-a)+80,int(d-b)+90; s=C.ImageSurface(C.FORMAT_ARGB32,mw,mh); cc=C.Context(s); P=[z-[a-40,b-35] for z in P]
         cc.save(); cc.translate(5,9); allp(cc,P); cc.set_source_rgba(0,0,.05,.5); cc.fill(); cc.restore()
         big=max(P,key=lambda z:np.ptp(z[:,0])*np.ptp(z[:,1])); bb=(big[:,0].min(),big[:,1].min(),big[:,0].max(),big[:,1].max()); cc.save(); allp(cc,P); cc.clip(); v2.fillflag(cc,ml.CC[nm],bb); gr=C.LinearGradient(*bb); gr.add_color_stop_rgba(0,1,1,1,.25); gr.add_color_stop_rgba(.5,1,1,1,0); gr.add_color_stop_rgba(1,0,0,.05,.28); cc.set_source(gr); cc.paint(); cc.restore(); allp(cc,P); cc.set_source_rgb(1,1,1); cc.set_line_width(3.5); cc.set_line_join(C.LINE_JOIN_ROUND); cc.stroke(); s.flush(); items.append((nm,s,a-40+mw/2,b-35+mh/2))
+    voll=[sum(g.area for _,g in pl[:j])/q.area for j in range(n+1)] # Fuellstand (28.12.2026)
     T_=3.2; step=min(1.3,12.5/n); Te=T_+n*step+.4; dur=Te+3.4; ev=[(0,'whoosh',.7),(T_-.3,'whoosh',.5)]+[(T_+i*step+.22,'pop',.8) for i in range(n)]+[(j*T_/3+.02,'tick',.9) for j in range(3)]+[(Te,'boom',.7),(Te+.05,'ding',.8)]
     def frame(c,t):
         c.set_source_surface(base,0,0); c.paint(); cnt=0; cur=None
+        j_=int((t-T_)/step) if t>T_ else -1; q_=(t-T_-j_*step-.24)/.3 if j_>=0 else 9
+        if 0<q_<1 and j_<n: c.translate(5*math.sin(q_*22)*(1-q_),7*math.sin(q_*17)*(1-q_)) # Aufprall wackelt
         for i,(nm,s,x,y) in enumerate(items):
             p=(t-T_-i*step)/.42
             if p<=0: break
+            z_=(t-T_-i*step-.24)/.5
+            if 0<z_<1: # Druckwelle und Staub unter dem gelandeten Land
+                R_=max(s.get_width(),s.get_height())*(.35+.55*ease(z_)); c.new_path(); c.arc(x,y,R_,0,7); c.set_source_rgba(1,.86,.45,.85*(1-z_)); c.set_line_width(16*(1-z_)+2); c.stroke()
             cur=i; cnt+=p>.6; e=back(p); sprite(c,s,x,y-(1-ease(p))*520,1+(1-ease(p))*.6,min(1,p*3))
         c.set_source(TOP); c.rectangle(0,0,W,560); c.fill(); short=name
         if t<T_: ttl,sub,sc=f'Inside {short}?','How many countries fit? GUESS!',GOLD
@@ -121,7 +128,10 @@ def fit(k,st):
         head(c,ttl,sub,sc,False)
         if t<T_: j=max(1,3-int(t/(T_/3))); soft(c,str(j),W/2,985,250*(1.15-.15*ease((t%(T_/3))*3)),GOLD); pill(c,f'{short} at true size',W/2,1470,50,flagcode=code,sc=back(t/.4))
         else:
-            soft(c,str(cnt),W/2-150 if t<Te else W/2,1535,170 if t<Te else 200*(1+.05*math.sin(t*6)),GOLD)
+            if t<Te:
+                f_=voll[max(0,cnt-1)]+(voll[cnt]-voll[max(0,cnt-1)])*ease((t-T_-max(0,cnt-1)*step-.25)/.4) if cnt else 0
+                rr(c,190,1575,700,34,17); c.set_source_rgba(.02,.05,.13,.85); c.fill_preserve(); c.set_source_rgba(1,1,1,.6); c.set_line_width(3); c.stroke(); rr(c,194,1579,max(26,692*f_),26,13); c.set_source_rgb(*GOLD); c.fill(); soft(c,f'{round(f_*100)}% full',W/2,1660,40,WHITE,False)
+            soft(c,str(cnt),W/2-(150 if cnt<10 else 215) if t<Te else W/2,1535,170 if t<Te else 200*(1+.05*math.sin(t*6)),GOLD)
             if t<Te and cur is not None: pill(c,'+ '+items[cur][0],W/2-75+(tw(c,'+ '+items[cur][0],52)+52*2.45)/2,1480,52,flagcode=ml.CC[items[cur][0]])
         if t>Te: sparks(c,W/2,900,t-Te,3,60)
         if t>Te+.9: endcard(c,'ml',t-Te-.9,1690) if False else mark(c,'ml',1620)
@@ -180,7 +190,7 @@ def richtung(k,st):
     go(k,dur,frame,ev,2*(TQ+TA)+TQ,'6',st,[2,TQ+1,TQ+TA+2,2*TQ+TA+1,2*(TQ+TA)+2,2*(TQ+TA)+TQ+1])
 # ---------- Map Lies: wahre Groesse, Land wandert auf der Mercator-Karte
 AFR=['Algeria','Angola','Benin','Botswana','Burkina Faso','Burundi','Cameroon','Central African Rep.','Chad','Congo','Dem. Rep. Congo',"Côte d'Ivoire",'Djibouti','Egypt','Eq. Guinea','Eritrea','Ethiopia','Gabon','Gambia','Ghana','Guinea','Guinea-Bissau','Kenya','Lesotho','Liberia','Libya','Madagascar','Malawi','Mali','Mauritania','Morocco','Mozambique','Namibia','Niger','Nigeria','Rwanda','Senegal','Sierra Leone','Somalia','Somaliland','South Africa','S. Sudan','Sudan','Tanzania','Togo','Tunisia','Uganda','W. Sahara','Zambia','Zimbabwe','eSwatini']
-SQ=dict(s1=('Alaska','Brazil'),s2=('Russia','Africa'),s3=('Greenland','Argentina'),s4=('Iceland','Madagascar'),s5=('Germany','Botswana'),s6=('United Kingdom','Nigeria'),s7=('Finland','Zambia'),s8=('Norway','Kenya'),s9=('Canada','Africa'),s10=('Sweden','Ethiopia'))
+SQ=dict(s1=('Alaska','Brazil'),s2=('Russia','Africa'),s3=('Greenland','Argentina'),s4=('Iceland','Madagascar'),s5=('Germany','Botswana'),s6=('United Kingdom','Nigeria'),s7=('Finland','Zambia'),s8=('Norway','Kenya'),s9=('Canada','Africa'),s10=('Sweden','Ethiopia'),s11=('United Kingdom','Madagascar'))
 def rings(n):
     w=ml.G
     if n=='Alaska': return [r for r in w['United States of America'] if r[:,1].mean()>51 and r[:,0].mean()<-129]
@@ -307,6 +317,7 @@ def older(k,st):
         if end: mark(c,'hr',1545)
     go(k,dur,frame,ev,2*(TQ+TA)+TQ,'8',st,[2,TQ+1,2*TQ+TA+1,2*(TQ+TA)+2,2*(TQ+TA)+TQ+1,dur-.4])
 hr.V.update(
+ orville=(['Orville Wright lived to','see a plane fly faster','than sound'],True,[(1903,'1903','The Wrights fly first','✈️'),(1947,'1947','Sound barrier is broken','💥'),(1948,'1948','Orville Wright dies','🕯️')],[(0,1,'Only 44 years later',GREEN)],'He lived to see it!','From 12 seconds to supersonic'),
  picasso=(['Picasso was alive','when humans walked','on the Moon'],True,[(1881,'1881','Picasso is born','🎨'),(1969,'1969','First Moon landing','🌕'),(1973,'1973','Picasso dies','🕯️')],[(0,2,'His lifetime',GREEN)],'He lived to see it!','Picasso was 87 years old'),
  ottoman=(['The Ottoman Empire','was still there when','the Titanic sank'],True,[(1299,'About 1299','Ottoman state begins','🌙'),(1912,'1912','The Titanic sinks','🚢'),(1922,'1922','The sultanate ends','👑')],[(1,2,'10 more years',GREEN)],'It outlived the Titanic!','By a whole decade'),
  napfoto=(['There is a real','photograph of','Napoleon Bonaparte'],False,[(1769,'1769','Napoleon is born','👶'),(1821,'1821','Napoleon dies','🕯️'),(1826,'About 1826','Oldest surviving photo','📷')],[(1,2,'About 5 years too late',RED)],'No photo of him exists!','Only paintings and sketches'),
@@ -398,9 +409,9 @@ def who(k,st):
         if end: mark(c,'hr',1545)
     go(k,dur,frame,ev,TQ,'6',st,[1,S_+1,3*S_+1.2,TQ+.8,dur-.5])
 # ---------- neue Laendersaetze fuer v3
-v3.Z.update(z10=['Italy','Ukraine','Cambodia'],z11=['Cuba','Ethiopia','Bulgaria'],z12=['Portugal','Iraq','Namibia'],z13=['Australia','Venezuela','Tanzania'],z14=['Norway','Algeria','Honduras'],z15=['Brazil','Finland','Zimbabwe'],z16=['South Africa','Myanmar','Belarus'],z17=['United Kingdom','Madagascar','Guatemala'])
+v3.Z.update(z10=['Italy','Ukraine','Cambodia'],z11=['Cuba','Ethiopia','Bulgaria'],z12=['Portugal','Iraq','Namibia'],z13=['Australia','Venezuela','Tanzania'],z14=['Norway','Algeria','Honduras'],z15=['Brazil','Finland','Zimbabwe'],z16=['South Africa','Myanmar','Belarus'],z17=['United Kingdom','Madagascar','Guatemala'],z18=['Japan','New Zealand','Senegal'])
 v3.MI.update(m9=['France','Thailand','Malawi'],m10=['Norway','Bolivia','Burundi'],m11=['Turkey','Ecuador','Moldova'],m12=['Portugal','Cambodia','Guinea'],m13=['Greece','Paraguay','Tajikistan'],m14=['Ukraine','Venezuela','Togo'],m15=['Argentina','Switzerland','Eritrea'],m16=['Brazil','Romania','Lesotho'])
-v3.BI.update(g7=[('Portugal','Guatemala'),('Romania','Burkina Faso'),('Turkey','Nigeria')],g8=[('Ireland','Iceland'),('Finland','Paraguay'),('Iran','Sudan')],g9=[('Greece','Tunisia'),('Germany','Cameroon'),('Mongolia','Algeria')],g10=[('Austria','Ireland'),('Sweden','Botswana'),('Dem. Rep. Congo','Kazakhstan')],g11=[('Hungary','Iceland'),('United Kingdom','Guyana'),('Ethiopia','Peru')],g12=[('Denmark','Sri Lanka'),('Ukraine','Thailand'),('Mexico','Iran')],g13=[('Bulgaria','Nepal'),('Japan','Botswana'),('Egypt','Angola')],g14=[('Czechia','Georgia'),('Italy','Iraq'),('Greenland','Argentina')])
+v3.BI.update(g7=[('Portugal','Guatemala'),('Romania','Burkina Faso'),('Turkey','Nigeria')],g8=[('Ireland','Iceland'),('Finland','Paraguay'),('Iran','Sudan')],g9=[('Greece','Tunisia'),('Germany','Cameroon'),('Mongolia','Algeria')],g10=[('Austria','Ireland'),('Sweden','Botswana'),('Dem. Rep. Congo','Kazakhstan')],g11=[('Hungary','Iceland'),('United Kingdom','Guyana'),('Ethiopia','Peru')],g12=[('Denmark','Sri Lanka'),('Ukraine','Thailand'),('Mexico','Iran')],g13=[('Bulgaria','Nepal'),('Japan','Botswana'),('Egypt','Angola')],g14=[('Czechia','Georgia'),('Italy','Iraq'),('Greenland','Argentina')],g15=[('Switzerland','Togo'),('Germany','Somalia'),('Spain','Afghanistan')],g16=[('Austria','Senegal'),('United Kingdom',"Côte d'Ivoire"),('France','Turkmenistan')])
 if __name__=='__main__':
     s=('-s' in sys.argv) or None; os.makedirs(OUT,exist_ok=True)
     for a in [x for x in sys.argv[1:] if x!='-s']:

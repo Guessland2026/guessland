@@ -492,6 +492,7 @@ CFG=dict(
  l2=(land,dict(names=['mozart','beethoven','davinci','shakespeare'],seed=13,title='Genius War',sub='Who takes the most land?',bg='ballon',music=A('4 Landkampf','B'))),
  p2=(race,dict(names=['caesar','cleopatra','napoleon','davinci','genghis','elizabeth','mozart','vangogh','beethoven','shakespeare'],seed=17,title='Race Through Time',sub='Only first place counts',bg='wasserfall',music=A('3 Hindernislauf','B'))),
  a3=(arena,dict(names=ALL10,seed=19,title="New Year's Arena",sub='Who makes it to 2027?',bg='stadt',music=A('2 Arena','A'))),
+ l4=(land,dict(names=['napoleon','genghis','beethoven','elizabeth'],seed=31,title='Napoleon vs Genghis Khan',sub='Who takes the map?',bg='karte',music=A('4 Landkampf','B'))),
  l3=(land,dict(names=['columbus','elizabeth','davinci','vangogh'],seed=23,title='Fight for 2027',sub='First map of the new year',bg='wueste',music=A('4 Landkampf','A'))),
 )
 if __name__=='__main__':
