@@ -31,3 +31,7 @@ These replace tentative Map Lies ideas only. Claude handles publication.
 ### Map Lies · 2026-12-27 production · Vienna
 - Dec 27 21:00 Japan / Italy · ready · review Jan 3
 - Dec 28 21:00 Lesotho puzzle · ready · review Jan 4
+
+### Map Lies · 2026-12-28 production · Vienna
+- Dec 29 21:00 Poland / Portugal · ready · review Jan 5
+- Dec 30 21:00 Equator quiz · ready · review Jan 6

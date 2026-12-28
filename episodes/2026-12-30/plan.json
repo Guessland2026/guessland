@@ -1,0 +1,24 @@
+{
+  "MapLies": {
+    "title": "Which city is closest to the equator? 🧭 #shorts",
+    "description": "Which did you choose before the dots stopped moving — Quito, Nairobi or Singapore?\n\nNew map lie every day. Subscribe so you never trust a map again. Map data: Natural Earth\n#MapLies #EquatorQuiz #Geography",
+    "tags": [
+      "MapLies",
+      "EquatorQuiz",
+      "Geography"
+    ],
+    "references": [
+      "https://www.naturalearthdata.com/",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places_simple.geojson"
+    ],
+    "status": "ready",
+    "credits": 0,
+    "timeVienna": "21:00",
+    "dateVienna": "2026-12-30",
+    "productionDateVienna": "2026-12-28",
+    "audio": "Original locally synthesized instrumental beat and game cues. No narration.",
+    "test": "Three simultaneous latitude tracks instead of two",
+    "review": "2027-01-06",
+    "facts": "Natural Earth city points Quito -0.213042, Nairobi -1.281401, Singapore 1.294979. Same latitude scale across tracks."
+  }
+}

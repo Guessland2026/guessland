@@ -1,0 +1,25 @@
+{
+  "MapLies": {
+    "title": "Is Poland at least 3× as big as Portugal? 🌍 #shorts",
+    "description": "Did you pick over or under three before the counter started?\n\nNew map lie every day. Subscribe so you never trust a map again. Map data: Natural Earth\n#MapLies #CountrySize #Geography",
+    "tags": [
+      "MapLies",
+      "CountrySize",
+      "Geography"
+    ],
+    "references": [
+      "https://www.naturalearthdata.com/",
+      "https://api.worldbank.org/v2/country/POL/indicator/AG.SRF.TOTL.K2?format=json&date=2022",
+      "https://api.worldbank.org/v2/country/PRT/indicator/AG.SRF.TOTL.K2?format=json&date=2022"
+    ],
+    "status": "ready",
+    "credits": 0,
+    "timeVienna": "21:00",
+    "dateVienna": "2026-12-29",
+    "productionDateVienna": "2026-12-28",
+    "audio": "Original locally synthesized instrumental beat and game cues. No narration.",
+    "test": "Segmented counter instead of two bars",
+    "review": "2027-01-05",
+    "facts": "World Bank 2022 surface area Poland 312720 km² Portugal 92230 km². Generalized mainland silhouettes, Lambert azimuthal equal-area. National totals include islands."
+  }
+}
