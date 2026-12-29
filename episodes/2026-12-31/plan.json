@@ -1,0 +1,25 @@
+{
+  "MapLies": {
+    "title": "Who hit 2027 first — Sydney or Auckland? 🎆 #shorts",
+    "description": "Which city would you pick before the clocks start moving?\n\nNew map lie every day. Subscribe so you never trust a map again. Map data: Natural Earth\n#MapLies #NewYear2027 #Geography",
+    "tags": [
+      "MapLies",
+      "NewYear2027",
+      "Geography"
+    ],
+    "references": [
+      "https://www.naturalearthdata.com/",
+      "https://www.iana.org/time-zones",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places_simple.geojson"
+    ],
+    "status": "ready",
+    "credits": 0,
+    "timeVienna": "21:00",
+    "dateVienna": "2026-12-31",
+    "productionDateVienna": "2026-12-29",
+    "audio": "Original locally synthesized instrumental beat and game cues. No narration.",
+    "test": "Synchronized local clocks",
+    "review": "2027-01-07",
+    "facts": "2026-12-31 11:00 UTC: Auckland UTC+13, Sydney UTC+11. Natural Earth city points."
+  }
+}

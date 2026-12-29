@@ -2,7 +2,7 @@
 
 21:00 Europe/Vienna. Tentative only, check the queue before assigning each day.
 
-- Jan 01 · open · area threshold · review Dec 25
+- Jan 01 · ready · UK vs Romania · produced Dec 29 · review Jan 8 · review Dec 25
 - Jan 02 · open · north or south · review Dec 26
 - Jan 03 · open · coastline mystery
 - Jan 04 · open · longitude sweep

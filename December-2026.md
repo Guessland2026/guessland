@@ -35,3 +35,5 @@ These replace tentative Map Lies ideas only. Claude handles publication.
 ### Map Lies · 2026-12-28 production · Vienna
 - Dec 29 21:00 Poland / Portugal · ready · review Jan 5
 - Dec 30 21:00 Equator quiz · ready · review Jan 6
+
+- Dec 31 21:00 Vienna · Auckland / Sydney · produced Dec 29 · ready · review Jan 7
