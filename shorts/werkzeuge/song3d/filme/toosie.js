@@ -11,7 +11,7 @@ const fusspunkt=(f,s)=>{const l=s=='R'?f.lR:f.lL;f.g.updateMatrixWorld(true);con
 const nebel=(s,c=0x9ab0e8,a=.17)=>W.dampf(s,26,{x:5.6,y:.9,z:[-3.2,1.2],v:.12,g:1.3,c,a});
 const treppe=(c=0x8a5a4a)=>G(box(1.5,.18,.5,c,[0,.09,.5]),box(1.5,.36,.5,c,[0,.18,0]),box(1.5,.54,.5,c,[0,.27,-.5]));
 // Songzeit 0:19,0 bis 0:48,8
-film({sek:1,szenen:[
+film({sek:1,stimmung:'party',szenen:[
 // Er hat einen Tanz, und zwar draussen auf der Strasse
 [2.9,(s,c,F)=>{viertel(s);const lk=lichterkette(s,-1.7);const ne=nebel(s);const x=F(ich({laune:.8}));const D=menge(F,[[-1.25,-1.15,.55,1],[1.28,-1.25,-.55,2],[-.72,-2.3,.25,4],[.80,-2.4,-.25,7]],{laune:.9});const r=W.radio(0xd8453a);r.scale.setScalar(1.25);r.position.set(.95,0,.55);r.rotation.y=-.5;s.add(r);const N=[0,1,2,3].map(i=>{const n=W.note([0xffd23f,0x35c8ff,0xff5a9a,0x7affc0][i]);s.add(n);return n});return(u,p,t)=>{lk(t);ne(t);hier(x,-.12,lerp(-.5,.55,ez(p*2)),0);if(p<.38)P.geh(x,t,.9,.7);else{P.tanz(x,t,1.36,0)}if(p>.62){x.greif('R',[-.34,.10,.62],[-.9,-.2,0]);}redet(x,t);x.head.rotation.x=.04;D.forEach((f,i)=>{P.tanz(f,t+i*.2,1.36,i%2);f.sing(.2)});N.forEach((n,i)=>{const k=(t*.7+i*.25)%1;n.position.set(.95+Math.sin(i*2+k*4)*.22,.55+k*1.5,.6);n.scale.setScalar(1.2*Math.sin(k*3.1)+.01)});kam(c,p,t,[-.7,1.15,5.3],[.35,1.6,4.7],[0,1.5,0],[0,1.6,0])}}],
 // Er zeigt, wie es geht

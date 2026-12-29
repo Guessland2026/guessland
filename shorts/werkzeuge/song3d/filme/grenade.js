@@ -2,7 +2,7 @@ import * as W from './mehr.js';const {T,P,G,film,rolle,frau,leute,kam,hier,halte
 const ich=(o={})=>rolle('bruno','rot',{laune:-.2,innen:0x0b0b10,...o}),sie=(o={})=>frau({skin:0xd9a27a,haar:0x6a1a1a,kleid:0x1c1c24,laune:.2,...o});
 const strasse=(s,o={})=>{himmel(s,0x6a7ab8,0xffd0a8,{mitte:0xe8a8a0});licht(s,'abend');return W.strasse(s,{farben:[0xb8705a,0x8a7a9a,0xd0a08a],...o})};
 // Songzeit 0:04,4 bis 0:34
-film({sek:1,szenen:[
+film({sek:1,stimmung:'traurig',szenen:[
 // Sie kommt und geht, wie sie will
 [3.86,(s,c,F)=>{raum(s,{wand:0x6a5a78,bod:'holz',bc:0x7a5038,fen:'abend',fx:-1.6,vor:0xc8a0b0});const tu=W.tuer(0x4a3a5a);tu.position.set(.75,0,-2.68);tu.scale.setScalar(1.18);s.add(tu);const so=W.sofa(0x8a3a4a,1.7);so.position.set(-.85,0,-1.2);s.add(so);const x=F(ich({laune:-.4})),f=F(sie({laune:.5}));const ko=W.koffer(0x2a2c38);return(u,p,t)=>{const h=p<.42;tu.userData.auf(1.5*(h?ez(p*6):1-ez((p-.88)*9)));if(h){const k=ez(p*2.6);hier(f,lerp(.75,.55,k),lerp(-2.6,.1,k),lerp(0,-.5,k))}else{const k=ez((p-.45)*1.9);hier(f,lerp(.55,.75,k),lerp(.1,-3.0,k),Math.PI)}P.geh(f,t,1.0,.6);halte(f,'L',ko,[.42,-.16,.02],[.6,-.4,-.4]);f.R.a.rotation.set(-2.3,0,-.4+Math.sin(t*10)*.3);hier(x,-.55,-.3,.45);P.steh(x,t);h?x.arme(-1.1,.45,-.3):x.arme(-.7,.6,-.9);x.head.rotation.y=.35;redet(x,t);kam(c,p,t,[-.4,1.8,6.4],[.2,1.8,5.8],[0,1.5,-.4])}}],
 // Sie nimmt alles und gibt nie

@@ -9,7 +9,7 @@ const schweiss=(f,n=5)=>{const m=W.phys(0xbfe8ff,{roughness:.05,clearcoat:1}),L=
 const faechelt=(f,s,t)=>f.greif(s,[(s=='R'?-1:1)*(.30+.07*Math.sin(t*17)),1.03,.42],[s=='R'?-.9:.9,-.6,0],[0,(s=='R'?1:-1)*(.9+.4*Math.sin(t*17)),0]);
 const stadt=(s,{li='abend',o=0x4a3aa0,u=0xffb060,mitte=0xff6a7a,nacht=0,st=.35,c=[0xc8604a,0x4a8a9a,0xe0a850,0x7a6ab0,0xb85a7a]}={})=>{himmel(s,o,u,{mitte});licht(s,li);const f=W.strasse(s,{nacht,farben:c});W.spiegelboden(s,{staerke:st,b:4.6,l:30,z:-9,y:.022});W.skyline(s,{nacht:1,z:-28,n:14,hmin:4,hmax:11,b:40,farben:[0x5a3a7a,0x6a3a6a,0x4a3a80]});return f};
 // Songzeit 0:29,0 bis 0:58,9
-film({sek:1,szenen:[
+film({sek:1,stimmung:'party',szenen:[
 // Leinenturnschuhe zum feinen Anzug
 [2.5,(s,c,F)=>{stadt(s);const la=W.laden(0x7a1f3a,0xe8962a);la.scale.setScalar(1.25);la.position.set(-.2,0,-2.4);s.add(la);const ho=G(box(.62,.30,.52,0x8a5430,[0,.15,0]),box(.66,.05,.56,0xc98a4a,[0,.32,0]),box(.30,.05,.40,0x5a3420,[0,.37,0]));ho.position.set(-.27,-.15,.50);s.add(ho);lampe(s,0xffd0a0,20,[1,2.6,2.8],7);const x=F(ich());const ga=menge(F,[[1.15,-1.2,-.5,4],[-1.25,-1.3,.5,1]],{laune:.8});return(u,p,t)=>{hier(x,-.12,.10,.12);P.steh(x,t);x.lR.a.rotation.set(-.98,0,-.05);x.lR.f.rotation.x=1.12;x.b.rotation.x=.05;const k=ez(p*2.2-.7);x.greif('R',[-.17,lerp(.20,.62,k),.42],[-.9,-.3,0]);x.greif('L',[.17,lerp(.20,.62,k),.42],[.9,-.3,0]);x.head.rotation.set(lerp(.42,-.04,k),.05*Math.sin(t*5),.05);redet(x,t);ga.forEach((f,i)=>{P.steh(f,t,i);f.head.rotation.x=.12});kam(c,cl(p*1.35),t,[-.55,.42,4.0],[.25,1.55,5.1],[-.10,1.36,.1],[0,1.42,0])}}],
 // So schoen, dass er sich selbst im Spiegel kuesst

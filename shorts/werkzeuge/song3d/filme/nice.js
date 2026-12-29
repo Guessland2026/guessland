@@ -3,7 +3,7 @@ const ich=(o={})=>rolle('drake','daunen',{laune:.6,...o}),sie=(o={})=>frau({skin
 const club=(s,o={})=>{raum(s,{wand:0x2a2450,bod:'fliesen',bc:0x1c1a38,bd:0x3a2f68,fen:null,li:'club',sockel:0xff5fa2,...o});lampe(s,0xff4fb0,28,[-2.4,3,.4]);lampe(s,0x4fd0ff,28,[2.4,3,.4]);const k=mesh(new T.SphereGeometry(.42,14,10),mat(0xdfe6f5,{metalness:1,roughness:.08,flatShading:true}),[0,3.7,-1.2]);s.add(k);return t=>k.rotation.y=t*2};
 const djpult=(s,z=.3)=>{const g=G(box(1.9,.9,.7,0x15161f,[0,.45,0]),box(1.92,.08,.72,glow(0xff5fa2,1.2),[0,.86,0]),box(1.7,.05,.6,0x23252f,[0,.93,0]));const T0=[-1,1].map(q=>{const d=G(cyl(.23,.23,.02,mat(0x0c0d12,{roughness:.3}),[0,0,0]),cyl(.08,.08,.024,0xffc23f,[0,0,0]),box(.10,.004,.02,0xffffff,[.14,.012,0]));d.position.set(q*.5,.97,0);g.add(d);return d});g.position.z=z;s.add(g);g.userData.t=T0;return g};
 // Songzeit 0:34,4 bis 1:04
-film({sek:1,szenen:[
+film({sek:1,stimmung:'party',szenen:[
 // Alle los, alle tanzen
 [2.12,(s,c,F)=>{const k=club(s);const x=F(ich({laune:.9}));const D=menge(F,[[-.98,-.4,.3,1],[.98,-.4,-.3,3],[-.6,-1.5,.1,7],[.65,-1.5,-.1,13]],{laune:1});const ko=W.regnen(s,110,W.KONF,{x:5,z:[-2,1.4]});return(u,p,t)=>{k(t);ko(t);hier(x,0,.25);P.steh(x,t);x.L.a.rotation.set(-2.7,0,.3+Math.sin(t*B*6.28)*.35);x.R.a.rotation.set(-1.4,0,-.5);x.R.f.rotation.x=-.8+.4*Math.sin(t*B*6.28);x.b.position.y=1+.06*Math.abs(Math.sin(t*B*3.14*2));redet(x,t);D.forEach((f,i)=>P.tanz(f,t,B*1.2,i%2));kam(c,p,t,[-.6,1.6,6.6],[.4,1.75,5.6],[0,1.55,-.1])}}],
 // Bitte keinen langsamen Song
