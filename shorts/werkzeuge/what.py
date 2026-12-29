@@ -634,9 +634,283 @@ def africa(st=None):
     v2.AKZENT2=TT[9]+.8+.7 # Guthaben fuer Stimme fehlte: nur Musik und Text
     S=[(0,1.9),(0,3.7),(0,5.0),(1,1.6),(1,4.5),(2,1.2),(2,4.8),(3,1.2),(3,4.6),(4,1.4),(4,4.8),(5,1.8),(5,4.4),(6,1.4),(6,4.6),(7,1.6),(7,5),(8,1.6),(8,5.4),(9,1.4),(5,.45),(6,.4),(7,.4)]
     serie('/home/claude/prod/v3/w4.mp4',TT[-1],frame,ev,TT[7]+.1,'4','w4',st and [TT[a]+b for a,b in S],[('Africa were',WHITE),('ONE country?',WHITE)],18,4)
+# ---------- Folge w5: einmal um den Aequator ----------
+KM=111.32
+class Band:
+    """durchgehende Reliefkarte entlang des Aequators (Plattkarte, dort unverzerrt); lon laeuft ueber 180 weiter"""
+    def __init__(s):
+        T,R=v3.tex(); s.T=np.concatenate([T,T[:,:4500]],1); s.R=np.concatenate([R,R[:,:4500]],1); s.H=[cv2.resize(z,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA) for z in (s.T,s.R)]
+    def at(s,w,lon,lat=0.):
+        k=W/w*KM/30; T,R,p=(s.T,s.R,30.) if k>.7 else (*s.H,15.); k=k if p==30 else k*2; l0=(lon-w/2/KM+180)%360; x0=l0*p-.5; y0=(90-lat)*p-.5; a=int(x0)-3; b=int(x0+W/k)+4; a=max(0,a); c0=max(0,int(y0-CY/k)-3); d0=min(T.shape[0],int(y0+(H-CY)/k)+4)
+        M=np.float32([[k,0,-(x0-a)*k],[0,k,CY-(y0-c0)*k]]); f=cv2.INTER_CUBIC if k>1.3 else cv2.INTER_LINEAR
+        return [cv2.warpAffine(z[c0:d0,a:b],M,(W,H),flags=f,borderMode=cv2.BORDER_REPLICATE) for z in (T,R)]
+def glied(c,P,lw,col):
+    c.new_path(); [c.line_to(*p) for p in P]; c.set_line_cap(C.LINE_CAP_ROUND); c.set_line_join(C.LINE_JOIN_ROUND); c.set_line_width(lw); c.set_source_rgb(*col); c.stroke()
+def wanderer(c,x,y,k,ph,ri=1,rad=False):
+    """Figur in Seitenansicht, Fuesse bei (x,y), etwa 160*k hoch; ph=Schrittphase; rad=auf dem Fahrrad"""
+    DK=(.03,.06,.16); c.save(); c.translate(x,y); c.scale(k*ri,k); teile=[]
+    if not rad:
+        c.save(); c.scale(1,.28); c.new_path(); c.arc(0,4,46,0,7); c.restore(); c.set_source_rgba(0,0,.05,.45); c.fill()
+    bob=0 if rad else -3*abs(math.sin(ph)); hip=(-14,-70) if rad else (0,-66+bob); sch=(12,-112) if rad else (5,-116+bob); kopf=(24,-140) if rad else (10,-146+bob)
+    def bein(a):
+        if rad:
+            f=(math.cos(a)*13,-26+math.sin(a)*13); mx,my=(hip[0]+f[0])/2,(hip[1]+f[1])/2; dx,dy=f[0]-hip[0],f[1]-hip[1]; d=math.hypot(dx,dy); h=math.sqrt(max(0,31**2-(d/2)**2)); kn=(mx-dy/d*h*-1,my+dx/d*h*-1); kn=kn if kn[0]>mx else (2*mx-kn[0],2*my-kn[1]); return [hip,kn,f]
+        o=.52*math.sin(a); b=.12+.75*max(0,math.cos(a)); kn=(hip[0]+33*math.sin(o),hip[1]+33*math.cos(o)); f=(kn[0]+33*math.sin(o-b),kn[1]+33*math.cos(o-b)); return [hip,kn,f,(f[0]+10,f[1]+1)]
+    def arm(a):
+        if rad: return [sch,(30,-90),(44,-84)]
+        o=-.5*math.sin(a); e=(sch[0]+24*math.sin(o),sch[1]+4+24*math.cos(o)); return [sch,e,(e[0]+22*math.sin(o+.6),e[1]+22*math.cos(o+.6))]
+    if rad:
+        for lw,co in ((13,DK),(6,(1,1,1))):
+            for wx in (-42,42): c.new_path(); c.arc(wx,-26,27,0,7); c.set_line_width(lw); c.set_source_rgb(*co); c.stroke()
+            for P in ([(-42,-26),(-14,-60),(34,-62),(0,-26),(-42,-26)],[(0,-26),(-14,-64)],[(42,-26),(34,-66),(44,-82)]): glied(c,P,lw,co if co==DK else GOLD)
+        for wx in (-42,42):
+            for j in range(3): a=ph+j*math.pi/3; c.new_path(); c.move_to(wx-25*math.cos(a),-26-25*math.sin(a)); c.line_to(wx+25*math.cos(a),-26+25*math.sin(a)); c.set_line_width(1.6); c.set_source_rgba(1,1,1,.7); c.stroke()
+    teile=[(bein(ph+math.pi),13,(.42,.50,.66)),(arm(ph+math.pi),10,(.70,.42,.10)),([hip,sch],25,(1,.62,.16)),(bein(ph),14,(.72,.80,.93)),(arm(ph),10,(1,.80,.40))]
+    def pack(col,g): rr(c,sch[0]-36-g,sch[1]-6-g,24+2*g,46+2*g,9+g); c.set_source_rgb(*col); c.fill()
+    pack(DK,5)
+    for P,lw,co in teile: glied(c,P,lw+10,DK)
+    c.new_path(); c.arc(*kopf,23,0,7); c.set_source_rgb(*DK); c.fill()
+    pack((.88,.28,.22),0)
+    for P,lw,co in teile: glied(c,P,lw,co)
+    c.new_path(); c.arc(*kopf,18,0,7); c.set_source_rgb(1,.86,.70); c.fill(); c.new_path(); c.arc(kopf[0],kopf[1]-2,19,math.pi,2*math.pi); c.close_path(); c.set_source_rgb(.88,.28,.22); c.fill(); glied(c,[(kopf[0]+4,kopf[1]-3),(kopf[0]+27,kopf[1]-2)],6,(.88,.28,.22)); c.restore()
+def segler(c,x,y,k,t,ri=1):
+    """Segelboot mit Bugwelle"""
+    c.save(); c.translate(x,y); c.scale(k*ri,k)
+    for j in range(3): u=(t*.7+j/3)%1; c.save(); c.translate(-20-70*u,8); c.scale(1,.3); c.new_path(); c.arc(0,0,16+34*u,0,7); c.restore(); c.set_source_rgba(.85,.97,1,.75*(1-u)); c.set_line_width(3); c.stroke()
+    c.translate(0,3*math.sin(t*4)); c.rotate(.07*math.sin(t*2.7)); DK=(.03,.06,.16)
+    def form(P): c.new_path(); [c.line_to(*p) for p in P]; c.close_path()
+    R=[(-52,-16),(58,-16),(38,10),(-38,10)]; S1=[(-4,-128),(-4,-24),(-50,-24)]; S2=[(5,-116),(5,-24),(50,-24)]
+    for P in (R,S1,S2): form(P); c.set_source_rgb(*DK); c.set_line_width(11); c.set_line_join(C.LINE_JOIN_ROUND); c.stroke()
+    form(R); c.set_source_rgb(.62,.30,.12); c.fill(); c.rectangle(-48,-16,102,7); c.set_source_rgb(1,.90,.70); c.fill(); form(S1); c.set_source_rgb(1,1,1); c.fill(); form(S2); c.set_source_rgb(*GOLD); c.fill(); c.restore()
+def berg(n=1160,HO=640):
+    """verschneiter Vulkan, schraeg von vorn; liefert Bild und Wegprofil (auf der Suedseite)"""
+    m=int(n*.62); yy,xx=np.mgrid[0:m,0:n].astype('f4'); X=(xx-n/2)/(n/2); Y=(yy-m/2)/(m/2); r=np.sqrt(X*X+Y*Y); an=np.arctan2(Y,X); a=noise(m,n,260,71)-.5; b=noise(m,n,70,72)-.5; ri=np.abs(np.sin(an*4.5+a*7))**.7
+    h=np.clip(1-r,0,1); h=h**1.45*(1+.16*(1-ri)*np.clip(r*3,0,1))+(.17*a+.075*b)*np.clip(1-r,0,1)**.8*np.clip(r*4,.25,1); h=np.clip(h,0,None); gy,gx=np.gradient(cv2.GaussianBlur(h,(0,0),1.2)*n*.5); li=np.clip(.70-gx*.42+gy*-.10,.20,1.35)[...,None]
+    s=np.clip((h-.36-.22*a-.18*b)*9,0,1)[...,None]; fels=np.array([62,84,104],'f4')*(.8+.6*(noise(m,n,30,73)))[...,None]; gr=np.array([48,98,72],'f4'); g=np.clip((.20-h)*7,0,1)[...,None]; col=(fels*(1-g)+gr*g)*(1-s)+np.array([255,247,238],'f4')*s; col=np.clip(col*li+np.array([26,14,4],'f4')*(1-li)*s*2,0,255); al=np.clip((1-r)*3.2,0,1)**1.3
+    top=int(HO*1.05); hh=top+int(m*.45)+4; I=np.zeros((hh,n,4),'f4'); Yy=np.arange(hh)[:,None]
+    for j in range(m):
+        b0=top+j*.45; ys=b0-h[j]*HO; k=(Yy>=ys[None])&(Yy<=b0+1)&(al[j][None]>0); A=al[j][None,:,None]; q=np.concatenate([col[j],np.full((n,1),255,'f4')],1)[None]; y0=max(0,int(ys.min())-1); y1=int(b0)+3; sl=I[y0:y1]; sl[:]=np.where(k[y0:y1][...,None],sl*(1-A)+q*A,sl)
+    jf=int(m*.60); prof=cv2.GaussianBlur((h[jf]*HO).reshape(1,-1),(0,0),7)[0]; basis=top+jf*.45; I=np.ascontiguousarray(np.clip(I,0,255).astype('u1')); return C.ImageSurface(C.FORMAT_ARGB32,n,hh,data=bytearray(I.tobytes()),stride=n*4),prof,basis,n
+def equator(st=None):
+    from shapely.geometry import LineString
+    from shapely.ops import unary_union
+    D=[5.4,5.8,5.6,6.2,5.4,5.8,5.8,5.8,6.4,4.4]; TT=zeit(D); wd=world(); BM=Band(); LY=CY+70; rnd=random.Random(21); HI=(.35,.78,1); ROT=(1,.5,.4)
+    # Land/Meer genau auf dem Aequator, zur Kontrolle der 78 Prozent
+    lin=LineString([(-180,0),(180,0)]); LAND=[]
+    for m,r in wd.items():
+        if m=='Antarctica': continue
+        for q in r:
+            if q[:,1].min()<0<q[:,1].max() and np.ptp(q[:,0])<350:
+                z=Polygon(q).buffer(0).intersection(lin); LAND+=[g.bounds[::2] for g in (z.geoms if hasattr(z,'geoms') else [z]) if not g.is_empty]
+    LAND.sort(); la_=sum(b-a for a,b in LAND)/360; print('Meer auf dem Aequator %.1f %%'%(100*(1-la_)))
+    an_land=lambda lo: any(a-.4<=((lo+180)%360-180)<=b+.4 for a,b in LAND)
+    # Laender: (Name, Code, Laenge beim Betreten)
+    KI=[('Ecuador','ec',-80.0),('Colombia','co',-75.5),('Brazil','br',-69.4),('São Tomé','st',6.5),('Gabon','ga',9.4),('Congo','cg',13.9),('DR Congo','cd',17.8),('Uganda','ug',29.8),('Kenya','ke',34.0),('Somalia','so',41.0),('Maldives','mv',73.2),('Indonesia','id',109.2),('Kiribati','ki',173.6)]
+    KM_=lambda q,off=0: np.stack([(q[:,0]+off)*KM,-q[:,1]*KM],1)
+    G_={}
+    for n,o in (('Ecuador',0),('Colombia',0),('Brazil',0),('Gabon',0),('Congo',0),('Dem. Rep. Congo',0),('Uganda',0),('Kenya',0),('Indonesia',0),('Somalia',0)):
+        r=[q for q in wd[n]+(wd['Somaliland'] if n=='Somalia' else []) if not (n=='Ecuador' and q[:,0].min()<-85)]; Z=[KM_(q) for q in r]
+        if n=='Somalia': Z=[np.array(p.exterior.coords) for p in geo.polys(unary_union([Polygon(z).buffer(6) for z in Z]).buffer(-5))]
+        G_[n]=sorted(Z,key=lambda z:-np.ptp(z[:,0])*np.ptp(z[:,1]))[:60]
+    ALLE=[]
+    for m,r in wd.items():
+        if m!='Antarctica': ALLE+=[KM_(q,o) for q in r if len(q)>12 and np.ptp(q[:,0])<300 and q[:,1].min()<48 and q[:,1].max()>-48 for o in ((0,360) if q[:,0].mean()<-60 else (0,))]
+    FL=[np.array(z) for z in json.load(open('kongo.json'))]
+    FL=np.concatenate(FL); FK=np.stack([FL[:,0]*KM,-FL[:,1]*KM],1); FS=np.concatenate([[0],np.cumsum(np.linalg.norm(np.diff(FK,axis=0),axis=1))]); X2=[(i,FK[i]) for i in range(len(FK)-1) if FK[i][1]*FK[i+1][1]<=0 and FK[i][1]!=FK[i+1][1]]; print('Kongo quert den Aequator bei',[round(p[0]/KM,2) for _,p in X2]); X2=sorted(X2,key=lambda z:z[1][0])[:1]+sorted(X2,key=lambda z:z[1][0])[-1:]
+    BG,PR,BA_,BN=berg(); BS=.50
+    # je Szene: Kamera (Laenge von/bis, Breite von/bis), Figur (Laenge von/bis)
+    KA={1:(-79.6,-78.6,1130,980,-80.3,-78.05),2:(-71,-58,3900,3700,-75.6,-54.5),3:(19.6,21.2,2500,2250,11.5,26.6),4:(37.6,38.8,2700,2500,32.6,43.6),5:(62,84,5000,5200,59,88),6:(112,163,5900,5700,107,174.6),7:(196,222,5200,4900,193,226)}
+    def cam(t):
+        i=max(j for j in range(10) if t>=TT[j]); q=t-TT[i]; p=q/D[i]
+        if i not in KA: return i,q,None,None,None
+        a,b,wa,wb,fa,fb=KA[i]; p=.985*sm(q/4.1)+.015*p if i==6 else p; lo=lerp(a,b,p); w=lerp(wa,wb,p); f=lerp(fa,fb,sm(q/(D[i]-.9)) if i==1 else p)
+        if i-1 in KA:
+            e=sm(q/1.15); A_=KA[i-1]; lo=lerp(A_[1],lo,e); w=math.exp(lerp(math.log(A_[3]),math.log(w),e)); w*=1+.25*math.sin(math.pi*e); f=lerp(A_[5],f,e)
+        return i,q,lo,w,f
+    TS=np.arange(TT[1],TT[8],.02); FS_=[cam(t)[4] for t in TS]; STP=[next((float(t) for t,f in zip(TS,FS_) if f>=lo),TT[8]) for _,_,lo in KI]; STP[0]=TT[1]+.45; print('Stempel',[round(x,1) for x in STP])
+    SNOW=[(rnd.uniform(0,W),rnd.uniform(0,1),rnd.uniform(2.2,7),rnd.uniform(0,6.28),rnd.uniform(.5,1.2)) for _ in range(300)]; BL=[(rnd.uniform(-1,1),rnd.uniform(0,2.9),rnd.uniform(-1,1),rnd.uniform(-3,3)) for _ in range(26)]; STR=[(rnd.uniform(0,1),rnd.uniform(470,1230),rnd.uniform(140,460),rnd.uniform(1.1,2.4),rnd.uniform(2,6)) for _ in range(70)]; GLI=[(rnd.uniform(0,1),rnd.uniform(470,1260),rnd.uniform(14,46),rnd.uniform(0,6.28)) for _ in range(170)]
+    ev=[(4.35,'ding',.7)]+[(t,'whoosh',.75) for t in TT[1:-1]]+[(x,'pop',.6) for x in STP]+[(TT[1]+4.4,'ding',.5),(TT[2]+4.2,'ding',.5),(TT[3]+2.6,'boom',.5),(TT[3]+4.3,'boom',.5),(TT[4]+2.6,'ding',.5),(TT[7]+.1,'boom',.7),(TT[8]+.1,'ding',.9),(TT[8]+5.0,'ding',.6)]
+    def sterne(c,cx,cy,R):
+        for x,y,r in STARS:
+            if (x-cx)**2+(y-cy)**2>(R*1.12)**2: c.new_path(); c.arc(x,y,r,0,7); c.set_source_rgba(1,1,1,.75); c.fill()
+    def gring(c,lon,lat,R,cx,cy,a,b,col=GOLD,lw=10,al=1):
+        """Linie auf dem Aequator der Kugel von Laenge a bis b, nur Vorderseite"""
+        f=math.radians(lat); n=max(2,int(abs(b-a)/2)); S=[]; cur=[]
+        for j in range(n+1):
+            d=math.radians(lerp(a,b,j/n)-lon)
+            if math.cos(d)>.02: cur.append((cx+R*1.004*math.sin(d),cy+R*1.004*math.sin(f)*math.cos(d)))
+            elif cur: S.append(cur); cur=[]
+        if cur: S.append(cur)
+        for lw_,co,al_ in ((lw*3.4,col,.22),(lw*1.9,(.02,.04,.10),.45),(lw,col,1),(lw*.35,(1,.97,.8),.9)):
+            for P in S:
+                if len(P)>1: c.new_path(); [c.line_to(*p) for p in P]; c.set_line_cap(C.LINE_CAP_ROUND); c.set_line_join(C.LINE_JOIN_ROUND); c.set_source_rgba(*co,al_*al); c.set_line_width(lw_); c.stroke()
+    def male_globus(c,lon,lat,R,cy): A=globe(lon,lat,R,W/2,cy); c.set_source_surface(surf(np.ascontiguousarray(np.clip(A,0,255).astype('u1'))),0,0); c.paint(); sterne(c,W/2,cy,R)
+    def leiste(c,t,a=1,gross=0):
+        """13 Flaggen-Plaketten, fuellen sich unterwegs"""
+        c.push_group()
+        for j,(n,co,_) in enumerate(KI):
+            x=W/2+(j-6)*76; y=440; u=(t-STP[j])/.4; c.new_path(); c.arc(x,y,31,0,7); c.set_source_rgba(.02,.05,.13,.78); c.fill_preserve(); c.set_source_rgba(1,1,1,.45); c.set_line_width(3); c.stroke()
+            if u>0:
+                k=max(.01,back(u))*(1+gross*.16*max(0,math.sin(t*5-j*.55))); c.save(); c.translate(x,y); c.scale(k,k); s=v2.fflag(co); c.new_path(); c.arc(0,0,30,0,7); c.save(); c.clip(); z=64/s.get_height(); c.scale(z,z); c.set_source_surface(s,-s.get_width()/2,-s.get_height()/2); c.get_source().set_filter(C.FILTER_GOOD); c.paint(); c.restore(); c.new_path(); c.arc(0,0,30,0,7); c.set_source_rgb(*GOLD); c.set_line_width(4.5); c.stroke(); c.restore()
+                if u<1.8: c.new_path(); c.arc(x,y,30+34*u/1.8,0,7); c.set_source_rgba(*GOLD,1-u/1.8); c.set_line_width(5); c.stroke()
+        c.pop_group_to_source(); c.paint_with_alpha(a)
+    def marke(c,x,y,s,a,oben=True):
+        if a<=0: return
+        w_=tw(c,s,46,False)+44; yy=y-(96 if oben else -78); x_=min(max(x,w_/2+16),W-w_/2-16); c.push_group(); c.new_path(); c.arc(x,y,17+7*math.sin(a*3),0,7); c.set_source_rgb(*GOLD); c.set_line_width(6); c.stroke(); rr(c,x_-w_/2,yy-36,w_,70,24); c.set_source_rgba(.02,.05,.13,.88); c.fill_preserve(); c.set_source_rgb(*GOLD); c.set_line_width(4); c.stroke(); text(c,s,x_,yy+16,46,WHITE,False); c.pop_group_to_source(); c.paint_with_alpha(min(1,a))
+    def frame(c,t):
+        t=min(t,TT[-1]-.001); i,q,lo,w,fi=cam(t)
+        if i in(0,8,9):
+            cy=CY+20
+            if i==0:
+                R=lerp(2500,415,ease(q/1.1)) if q<1.1 else 415; u=sm((q-.7)/3.6); lon=-78+360*u; lat=lerp(0,22,sm(q/1.1)); a=-78; b=lon
+            elif i==8: R=lerp(520,415,ease(q/.7)); u=sm((q-.3)/4.7); lon=9.5-360*u; lat=22; a=9.5; b=lon
+            else: R=415*(1+.012*math.sin(q*4)); lon=-76+q*5; lat=22; u=1; a,b=lon-180,lon+180
+            male_globus(c,lon,lat,R,cy); gring(c,lon,lat,R,W/2,cy,lon-90,lon+90,(1,1,1),3,.35)
+            if abs(b-a)>.5: gring(c,lon,lat,R,W/2,cy,a,b,lw=11 if i!=9 else 12+3*math.sin(q*4))
+            fy=cy+R*math.sin(math.radians(lat)); k_=ease((q-.8)/.4) if i==0 else ease(q/.4)
+            if i==0 and k_>0: (wanderer(c,W/2,fy,1.15*k_,q*11) if u<=0 or u>=1 or an_land(lon) else segler(c,W/2,fy+6,1.15*k_,q))
+            if i==8:
+                l=(lon+180)%360-180; m='rad' if 9.3<=l<=43 and u>.5 else 'fuss' if an_land(l) else 'boot'
+                if u>=1: m='rad'
+                if m=='boot': segler(c,W/2,fy+8,1.25*k_,q,-1)
+                else: wanderer(c,W/2,fy,1.25*k_,q*(9 if m=='rad' else 11),-1,m=='rad')
+                sparks(c,W/2,fy-60,(q-5.0)/1.2,8,60)
+            if i==9: wanderer(c,W/2,fy,1.3,q*11); sparks(c,W/2,fy-60,(q-.3)/1.5,5,60)
+            if i==0: sparks(c,W/2,fy-60,(q-4.35)/1.2,3,60)
+        else:
+            A,B=BM.at(w,lo,(LY-CY)*w/W/KM); A=A.astype('f4')*VIG; f=W/w; ctr=(lo*KM,-(LY-CY)/f); PX=lambda l,la=0.: (W/2+(l-lo)*KM*f,LY-la*KM*f); nacht=0; fahrt=1-sm(q/1.0)
+            if i==5: ph=(q-.55)/2.55; so=ph%2; nacht=sm((so-.92)/.16)*(1-sm((so-1.88)/.12)) if ph>0 else 0
+            if nacht: L=A.mean(2,keepdims=True); A=A*(1-.86*nacht)+(L*np.array([.52,.28,.18],'f4'))*.86*nacht
+            if i==1: A=A*(1-.18*sm(q/1))+np.array([190,176,160],'f4')*.18*sm(q/1)*VIG
+            if i==4: s_=sm((q-.6)/1.6); A=A*(1-.55*s_)+cv2.blur(np.clip(A,0,255),(int(1+90*s_)|1,1)).astype('f4')*.55*s_
+            A=clouds(A,t,w,(ctr[0]%3000,0),.30 if i in(2,5,6,7) else .2); c.set_source_surface(surf(np.ascontiguousarray(np.clip(A,0,255).astype('u1'))),0,0); c.paint(); rel=None
+            for z in ALLE:
+                P=pts(z,ctr,f,CY)
+                if P is not None and len(P)>2 and max(np.ptp(P[:,0]),np.ptp(P[:,1]))>9: allp(c,[P]); c.set_line_join(C.LINE_JOIN_ROUND); c.set_source_rgba(1,1,1,.34*(1-.4*nacht)); c.set_line_width(2); c.stroke()
+            def land(n,co,q0,lift=.5,a=1):
+                nonlocal rel
+                if q0<=0: return
+                Q=[p for p in (pts(z,ctr,f,CY) for z in G_[n]) if p is not None and len(p)>2 and max(np.ptp(p[:,0]),np.ptp(p[:,1]))>5]
+                if Q:
+                    if rel is None: rel=relsurf(B,1.25,1.1)
+                    c.push_group(); raised(c,Q,co,rel,lift*back(q0/.4),0,(.5,.5,.5),1,(q0-.3)/.8); c.pop_group_to_source(); c.paint_with_alpha(a*min(1,q0/.2))
+            if i==2: land('Colombia','co',q-.5); land('Brazil','br',t-STP[2])
+            if i==3:
+                for n,j in (('Gabon',4),('Congo',5)): land(n,KI[j][1],t-STP[j],.3,1-sm((q-1.7)/.6))
+            if i==4:
+                for n,j in (('Uganda',7),('Kenya',8),('Somalia',9)): land(n,KI[j][1],t-STP[j],.55)
+            if i==6: land('Indonesia','id',q-.7)
+            if i in(5,7): # Glitzern auf dem Meer
+                for a,y,l,p0 in GLI:
+                    x=((a*1500-lo*KM*f*1.0)%1500)-200; s_=max(0,math.sin(t*2.2+p0))**2
+                    if s_>.05 and abs(y-LY)>26: c.new_path(); c.move_to(x,y); c.curve_to(x+l*.3,y-5,x+l*.7,y-5,x+l,y); c.set_source_rgba(.75,.95,1,.5*s_); c.set_line_width(3); c.stroke()
+            fx,_=PX(fi); prof=lambda x:0.
+            if i==1:
+                bx,by=PX(-78.0); g=back((q-.35)/.8) if q>.35 else 0; bs=BS
+                if g>0:
+                    prof=lambda x: float(np.interp((x-bx)/bs+BN/2,np.arange(BN),PR,left=0,right=0))*bs*g
+                    c.save(); c.translate(bx,LY); c.scale(bs,bs*g); c.set_source_surface(BG,-BN/2,-BA_); c.get_source().set_filter(C.FILTER_GOOD); c.paint(); c.restore()
+            # Weg: gegangen gold, voraus gestrichelt
+            for x0,x1,ga in ((-20,min(W+20,fx),1),(max(-20,fx),W+20,0)):
+                if x1<=x0: continue
+                P=[(x,LY-prof(x)) for x in (np.arange(x0,x1+6,6) if i==1 else (x0,x1))]
+                for lw,co,al in (((30,GOLD,.25),(17,(.02,.04,.1),.5),(9,GOLD,1),(3,(1,.97,.8),.9)) if ga else ((12,(.02,.04,.1),.35),(5,(1,1,1),.9))):
+                    c.new_path(); [c.line_to(*p) for p in P]; c.set_line_join(C.LINE_JOIN_ROUND); c.set_line_cap(C.LINE_CAP_ROUND); c.set_source_rgba(*co,al); c.set_line_width(lw)
+                    if not ga and lw==5: c.set_dash([4,20],(lo*KM*f)%24)
+                    c.stroke(); c.set_dash([])
+            if i==3: # Kongo
+                e=sm((q-1.0)/2.9); S_=FS[-1]*(1-e); P=[(W/2+(a-ctr[0])*f,CY+(b-ctr[1])*f) for (a,b),s_ in zip(FK,FS) if s_>=S_]
+                P=P if FL[-1][1]<-6 and FL[-1][0]>20 else [(W/2+(a-ctr[0])*f,CY+(b-ctr[1])*f) for (a,b),s_ in zip(FK,FS) if s_<=FS[-1]*e]
+                if len(P)>1:
+                    for lw,co,al in ((46,HI,.20),(27,HI,.35),(17,(.02,.07,.2),.75),(12,HI,1),(4,(.9,1,1),.95)): c.new_path(); [c.line_to(*p) for p in P]; c.set_line_cap(C.LINE_CAP_ROUND); c.set_line_join(C.LINE_JOIN_ROUND); c.set_source_rgba(*co,al); c.set_line_width(lw); c.stroke()
+                    if e>=1:
+                        for j in range(9): s_=((t*.13+j/9)%1)*FS[-1]; a=np.interp(s_,FS,FK[:,0]); b=np.interp(s_,FS,FK[:,1]); c.new_path(); c.arc(W/2+(a-ctr[0])*f,CY+(b-ctr[1])*f,6,0,7); c.set_source_rgb(1,1,1); c.fill()
+            if i==4: # Fahrtwind
+                s_=sm((q-.6)/1.6)
+                for a,y,l,v_,lw in STR:
+                    if abs(y-LY+80)<100 and lw>3: continue
+                    x=((a+t*v_*.9)%1.5)*W-300; G=C.LinearGradient(x,0,x+l,0); G.add_color_stop_rgba(0,1,1,1,0); G.add_color_stop_rgba(1,1,1,1,.55*s_); c.set_source(G); c.new_path(); c.move_to(x,y); c.line_to(x+l,y); c.set_line_width(lw); c.set_line_cap(C.LINE_CAP_ROUND); c.stroke()
+            if i==5: # Sonne und Mond ziehen von Ost nach West
+                ph=max(0,(q-.55)/2.55)
+                for typ in (0,1):
+                    u=(ph+typ)%2-0
+                    if u>=1.06: continue
+                    an=math.pi*u; X=W/2+430*math.cos(an); Y=880-330*math.sin(an); al=min(1,math.sin(min(math.pi,an))*4+.02)*(1 if ph>0 else 0)
+                    if al<=0: continue
+                    c.push_group()
+                    for r_,a_ in ((210,.30),(130,.5)): g=C.RadialGradient(X,Y,20,X,Y,r_); g.add_color_stop_rgba(0,*((1,.86,.42) if typ==0 else (.70,.82,1)),a_); g.add_color_stop_rgba(1,1,.7,.3,0) if typ==0 else g.add_color_stop_rgba(1,.4,.6,1,0); c.set_source(g); c.new_path(); c.arc(X,Y,r_,0,7); c.fill()
+                    c.new_path(); c.arc(X,Y,62,0,7); g=C.RadialGradient(X-16,Y-18,4,X,Y,62); g.add_color_stop_rgb(0,*((1,1,.88) if typ==0 else (1,1,1))); g.add_color_stop_rgb(1,*((1,.72,.18) if typ==0 else (.74,.80,.92))); c.set_source(g); c.fill()
+                    if typ: [(c.new_path(),c.arc(X+a,Y+b,r_,0,7),c.set_source_rgba(.52,.58,.72,.5),c.fill()) for a,b,r_ in ((-20,-14,13),(18,10,17),(-8,26,9),(22,-26,8))]
+                    c.pop_group_to_source(); c.paint_with_alpha(al)
+                if nacht>.02:
+                    for x,y,r in STARS:
+                        if y<LY-190: c.new_path(); c.arc(x,y,r*1.1,0,7); c.set_source_rgba(1,1,1,.8*nacht*(.6+.4*math.sin(t*4+x))); c.fill()
+            # Figur
+            amLand=an_land(fi)
+            y=LY-prof(fx)
+            if i==7:
+                for j,(r_,v_,ps) in enumerate(((300,.55,0),(400,-.42,2.2),(240,.7,4))): # Haifischflossen
+                    an=q*v_*2+ps; X=fx+r_*math.cos(an); Y=LY+20+r_*.36*math.sin(an); ri=-1 if math.sin(an)*v_>0 else 1; a=ease((q-1.0-j*.2)/.4)
+                    if a>0:
+                        c.save(); c.translate(X,Y); c.scale(ri*1.15*a,1.15*a); [(c.new_path(),c.move_to(-14,4+3*k),c.line_to(-14-46-20*k,8+9*k),c.set_source_rgba(.85,.97,1,.7),c.set_line_width(3),c.stroke()) for k in (0,1)]; c.new_path(); c.move_to(-26,4); c.curve_to(-12,-22,0,-44,18,-54); c.curve_to(14,-32,18,-12,28,4); c.close_path(); c.set_source_rgb(.02,.05,.12); c.set_line_width(7); c.stroke_preserve(); c.set_source_rgb(.45,.56,.66); c.fill(); c.restore()
+            if amLand: wanderer(c,fx,y,.96 if i in(2,4) else 1.12,t*(9 if i==1 else 11))
+            else: segler(c,fx,y+6,1.2,t)
+            if i==1:
+                sn=sm((q-.7)/1.6)
+                for x,y0,r_,p0,v_ in SNOW:
+                    Y=470+((y0+q*.22*v_)%1)*800; X=(x+34*math.sin(q*1.4+p0)-q*60*v_)%W; c.new_path(); c.arc(X,Y,r_,0,7); c.set_source_rgba(1,1,1,.92*sn*min(1,(Y-470)/60)*min(1,(1270-Y)/160)); c.fill()
+                e=ease((q-1.2)/.4); hoe=4600*sm((q-1.0)/3.6)
+                if e>0: s_=f'{int(round(hoe,-1)):,} m'; w2=320; c.push_group(); rr(c,W-w2-40,520,w2,92,32); c.set_source_rgba(.02,.05,.13,.9); c.fill_preserve(); c.set_source_rgb(*GOLD); c.set_line_width(4); c.stroke(); text(c,s_,W-w2/2-40,586,62,GOLD); c.pop_group_to_source(); c.paint_with_alpha(e)
+            if i==2: # Abreisskalender
+                k=back((q-.5)/.4); n=int(1002*sm((q-.7)/3.6)); cx,cy_=W/2,612
+                for dx,s0,dr,ph in BL:
+                    u=(q-.9-s0)/1.3
+                    if 0<u<1: c.save(); c.translate(cx+dx*430*u,cy_+520*u*u-190*u); c.rotate(dr*u*2.2); c.scale(1-.35*u,(1-.35*u)*(.55+.45*abs(math.cos(ph+u*5)))); rr(c,-105,-100,210,200,14); c.set_source_rgba(0,0,.05,.3*(1-u)); c.fill(); rr(c,-110,-106,210,200,14); c.set_source_rgba(.97,.97,1,1-u**3); c.fill(); rr(c,-110,-106,210,44,14); c.set_source_rgba(.90,.30,.24,1-u**3); c.fill(); c.restore()
+                if q>.5:
+                    c.save(); c.translate(cx,cy_); c.scale(.82*max(.01,k),.82*max(.01,k)); [(rr(c,-160-d/2,-140-d/2+12,320+d,290+d,34),c.set_source_rgba(0,0,.04,a),c.fill()) for d,a in ((28,.12),(16,.18),(8,.25))]
+                    rr(c,-160,-140,320,290,28); c.set_source_rgb(.98,.98,1); c.fill(); c.save(); rr(c,-160,-140,320,290,28); c.clip(); c.rectangle(-160,-140,320,84); c.set_source_rgb(.90,.30,.24); c.fill(); c.restore(); text(c,'DAY',0,-78,58,WHITE,False); [(c.new_path(),c.arc(x,-140,13,0,7),c.set_source_rgb(.75,.80,.88),c.fill_preserve(),c.set_source_rgb(.03,.06,.16),c.set_line_width(4),c.stroke()) for x in (-90,90)]; text(c,f'{max(1,n):,}',0,80,96,(.04,.08,.18)); c.restore()
+            if i==3:
+                for j,(k_,p) in enumerate(X2):
+                    u=q-(2.6 if j==0 else 4.3); x,y=W/2+(p[0]-ctr[0])*f,LY
+                    if u>0:
+                        for h_ in (0,.5): z=((u*.9+h_)%1); c.new_path(); c.arc(x,y,40+70*z,0,7); c.set_source_rgba(*GOLD,(1-z)*.9); c.set_line_width(6); c.stroke()
+                        k=max(.01,back(u/.4)); c.save(); c.translate(x,y+(118)); c.scale(k,k); c.new_path(); c.arc(0,0,46,0,7); c.set_source_rgb(*GOLD); c.fill_preserve(); c.set_source_rgb(.03,.06,.16); c.set_line_width(6); c.stroke(); text(c,str(j+1),0,24,68,(.04,.08,.18)); c.restore()
+            if i==4: # Tacho
+                v_=1670*sm((q-.6)/2.0); k=back((q-.35)/.45)
+                if q>.35:
+                    cx,cy_,R=W/2,682,205; c.save(); c.translate(cx,cy_); c.scale(.84*max(.01,k),.84*max(.01,k)); c.new_path(); c.arc(0,0,R+34,math.pi-.25,2*math.pi+.25); c.close_path(); c.set_source_rgba(.02,.05,.13,.88); c.fill_preserve(); c.set_source_rgb(*GOLD); c.set_line_width(5); c.stroke(); c.new_path(); c.arc(0,0,R-8,math.pi,2*math.pi); c.set_source_rgba(1,1,1,.16); c.set_line_width(26); c.set_line_cap(C.LINE_CAP_BUTT); c.stroke(); u=v_/2000
+                    if u>0: g=C.LinearGradient(-R,0,R,0); g.add_color_stop_rgb(0,.36,.95,.5); g.add_color_stop_rgb(.55,1,.78,.25); g.add_color_stop_rgb(1,1,.35,.25); c.new_path(); c.arc(0,0,R-8,math.pi,math.pi*(1+u)); c.set_source(g); c.stroke()
+                    for j in range(11): a=math.pi*(1+j/10); r0=R-34; c.new_path(); c.move_to(r0*math.cos(a),r0*math.sin(a)); c.line_to((r0-(18 if j%5==0 else 10))*math.cos(a),(r0-(18 if j%5==0 else 10))*math.sin(a)); c.set_source_rgba(1,1,1,.8); c.set_line_width(4); c.stroke()
+                    a=math.pi*(1+u+(.006*math.sin(t*40) if u>.7 else 0)); glied(c,[(0,0),((R-50)*math.cos(a),(R-50)*math.sin(a))],9,ROT); c.new_path(); c.arc(0,0,18,0,7); c.set_source_rgb(1,1,1); c.fill(); text(c,'km/h',0,-62,38,(.8,.86,.95),False); c.restore()
+            if i==6: x,yy=PX(174.2); marke(c,x,LY,'Kiribati',ease((t-STP[12]+.35)/.4),False) if x<W+60 else None
+            if i==5: x,yy=PX(73.3); marke(c,x,LY,'Maldives',ease((t-STP[10])/.4)*(1-ease((t-STP[10]-1.7)/.4)),False) if -60<x<W+60 else None
+            if i==7: # Streifen: Land und Meer entlang der Linie, ab Ecuador nach Osten
+                e=ease((q-.35)/.4); u=sm((q-.6)/2.8); x0,w_,y0,h_=70,940,560,84; c.push_group(); rr(c,x0-14,y0-14,w_+28,h_+28,34); c.set_source_rgba(.02,.05,.13,.9); c.fill_preserve(); c.set_source_rgb(*GOLD); c.set_line_width(4); c.stroke(); c.save(); rr(c,x0,y0,w_,h_,22); c.clip(); c.rectangle(x0,y0,w_*u,h_); g=C.LinearGradient(0,y0,0,y0+h_); g.add_color_stop_rgb(0,.35,.80,1); g.add_color_stop_rgb(1,.06,.38,.78); c.set_source(g); c.fill()
+                for a,b in LAND:
+                    s0=((a+80.1)%360)/360; s1=s0+(b-a)/360
+                    if s0<u: c.rectangle(x0+w_*s0,y0,max(1.5,w_*(min(s1,u)-s0)),h_); c.set_source_rgb(*GOLD); c.fill()
+                c.restore(); al=ease((q-1.2)/.4); [text(c,s_,x,y0+h_+66,42,co,False,al) for s_,x,co in (('land',x0+70,GOLD),('ocean',W/2+170,HI))]; c.pop_group_to_source(); c.paint_with_alpha(e)
+        topbar(c); bottom(c)
+        if i==8: s_=f'{int(lerp(1,513,u)):,} days'; w2=430; yk=476; e=back((q-.2)/.4); c.save(); c.translate(W/2,yk); c.scale(max(.01,e),max(.01,e)); rr(c,-w2/2,-52,w2,104,36); c.set_source_rgba(.02,.05,.13,.9); c.fill_preserve(); c.set_source_rgb(*GOLD); c.set_line_width(5); c.stroke(); text(c,s_,0,28,80,GOLD); c.restore()
+        if 1<=i<=7: leiste(c,t,ease((t-TT[1]-.1)/.4)*(1-sm((q)/.35) if i==7 else 1),1 if i==6 and q>3.9 else 0)
+        T1,T2,tq=(('But here is',WHITE),('the problem!',ROT),q+.05) if i==7 else (('But one man',WHITE),('really did it!',GREEN),q+.05) if i==8 else (('What if you walked',WHITE),('around the whole equator?',GOLD),t+.5 if i<7 else 9); lines(c,[T1,T2],238,tq,84,96)
+        if i==0: lines(c,[('You would travel',WHITE),(f'{int(40075*sm((q-.7)/3.6)):,} km',GOLD)],1320,q-.5,80,104); src(c,'24,901 miles · National Geographic')
+        if i==1: lines(c,[('You would need SNOW boots',WHITE),('at 4,600 metres',(.70,.90,1))],1320,q-.3,80,90); src(c,'Cayambe volcano, Ecuador · Oregon State University')
+        if i==2: lines(c,[('More than 1,000 days,',GOLD),('walking 8 hours every day',WHITE)],1320,q-.3,82,90); src(c,'At 5 km/h, if you could walk on water too · our calculation')
+        if i==3: lines(c,[('One giant river blocks you',WHITE),('TWICE: the Congo',HI)],1320,q-.6,80,90); src(c,'It crosses the equator two times · Live Science')
+        if i==4: lines(c,[('Even standing still, you move at',WHITE),(f'{int(1670*sm((q-.6)/2.0)):,} km/h',GOLD)],1320,q-.3,74,100); src(c,'Speed of Earth’s spin at the equator · National Geographic')
+        if i==5: lines(c,[('About 12 hours of daylight,',GOLD),('every single day of the year',WHITE)],1320,q-.3,80,90); src(c,'timeanddate.com')
+        if i==6: lines(c,[(f'{sum(t>=s_ for s_ in STP)} countries',GOLD),('on one single line',WHITE)],1320,q-.3,96,96); src(c,'2 of them only touch it with their waters · timeanddate.com')
+        if i==7: lines(c,[(f'{int(round(78*sm((q-.6)/2.8)))}% of your path',HI),('is open OCEAN',WHITE)],1320,q-.2,88,92); src(c,'31,361 of 40,075 km · Wikipedia, Natural Earth map data')
+        if i==8: lines(c,[('Mike Horn circled the equator',WHITE),('with no motor, 1999 to 2000',GOLD)],1320,q-.2,76,90); src(c,'By foot, bike, canoe and sail · Guinness World Records')
+        if i==9: lines(c,[('Would you do it?',GOLD),('Yes or no? Comment!',WHITE)],1330,q+.2,88,92); v2.brand(c,1590)
+    v2.AKZENT2=TT[9]+.8+.7 # Guthaben fuer Stimme fehlte: nur Musik und Text
+    S=[(0,.5),(0,2.6),(0,4.6),(1,.6),(1,2.6),(1,5.2),(2,.5),(2,2.4),(2,5.0),(3,.5),(3,3.0),(3,5.6),(4,.8),(4,3.6),(5,.5),(5,1.9),(5,3.4),(5,4.6),(6,1.6),(6,3.5),(6,5.5),(7,1.4),(7,4.6),(8,1.2),(8,3.0),(8,5.4),(9,1.6)]
+    serie('/home/claude/prod/v3/w5.mp4',TT[-1],frame,ev,TT[7]+.1,'4','w5',st and [TT[a]+b for a,b in S],[('you walked around',WHITE),('the whole EQUATOR?',WHITE)],-78,4)
 if __name__=='__main__':
     st='-s' in sys.argv
     if 'w1' in sys.argv: pollute2(st)
     if 'w2' in sys.argv: city2(st)
     if 'w3' in sys.argv: ice(st)
     if 'w4' in sys.argv: africa(st)
+    if 'w5' in sys.argv: equator(st)
