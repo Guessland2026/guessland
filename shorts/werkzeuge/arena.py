@@ -2,6 +2,7 @@
 Glaenzende Portraet-Kugeln mit Schatten, Tiefe, Splitter-Effekte, Kamerawackeln, Start ohne Vorspann.
 Aufruf: python3 arena.py a1 p1 l1   (-s = nur Standbilder). Ergebnis in /home/claude/prod/arena."""
 import sys,math,subprocess,wave,colorsys
+from PIL import ImageEnhance,ImageFilter
 from lib import *
 from lib import _add
 FPS=60; OUT='/home/claude/prod/arena'; MUS='/home/claude/gm/Guessland-Musik/'
@@ -18,13 +19,14 @@ def ball(k,r):
         col=np.array(F[k][1],np.float32)*255
         face=Image.open(io.BytesIO(cairosvg.svg2png(url=f'node_modules/flag-icons/flags/1x1/{k}.svg',output_width=D,output_height=D)) if not os.path.exists(f'bild/hr_{k}.png') else f'bild/hr_{k}.png').convert('RGB'); w=face.width; m=int(w*.04); face=face.crop((m,m,w-m,w-m)) if os.path.exists(f'bild/hr_{k}.png') else face
         face=face.resize((D,D),Image.LANCZOS)
-        im=np.array(face,np.float32); im=im*min(1.45,max(1,112/max(1,im.mean())))
+        face=ImageEnhance.Contrast(face).enhance(1.18).filter(ImageFilter.UnsharpMask(radius=max(2,r//18),percent=110,threshold=2))
+        im=np.array(face,np.float32); im=im*min(1.3,max(1,108/max(1,im.mean())))
         nz=np.sqrt(np.clip(1-d*d,0,1)); light=np.clip(.52+.62*(nz*.75-x*.22-y*.38),.35,1.12)[...,None]; im=im*light
         ring=np.clip((d-.80)/.04,0,1)[...,None]; rc=col*np.clip(.75-.45*(x+y),.35,1.35)[...,None]
         im=im*(1-ring)+rc*ring
         rim=np.clip((d-.93)/.07,0,1)[...,None]; im=im*(1-rim*.55)
         g1=np.exp(-(((x+.36)/.30)**2+((y+.50)/.17)**2))[...,None]; g2=np.exp(-(((x+.42)/.10)**2+((y+.50)/.07)**2))[...,None]
-        im=im+(255-im)*np.clip(g1*.55+g2*.75,0,1)
+        im=im+(255-im)*np.clip(g1*.40+g2*.75,0,1)
         al=np.clip((1-d)*R2/1.5,0,1)*255
         rgba=np.dstack([im.clip(0,255),al]).astype(np.uint8)
         _B[(k,r)]=pil2surf(Image.fromarray(rgba,'RGBA').resize((R2,R2),Image.LANCZOS))
@@ -443,6 +445,33 @@ def pick_land(names,seed):
         if final[-1]==final[-2]: continue
         if best is None or sc>best[0]: best=(sc,(r,fr,flips),s)
     return best[1],best[2]
+def crown(c,x,y,s=1.0):
+    """goldene Krone ueber dem Fuehrenden"""
+    c.save(); c.translate(x,y); c.scale(s,s)
+    c.move_to(-34,0); c.line_to(-42,-44); c.line_to(-18,-22); c.line_to(0,-56); c.line_to(18,-22); c.line_to(42,-44); c.line_to(34,0); c.close_path()
+    g=C.LinearGradient(0,-56,0,0); g.add_color_stop_rgb(0,1,.95,.62); g.add_color_stop_rgb(1,.93,.62,.10); c.set_source(g); c.fill_preserve(); c.set_source_rgb(.22,.12,0); c.set_line_width(5); c.set_line_join(C.LINE_JOIN_ROUND); c.stroke()
+    for px,py in ((-42,-46),(0,-58),(42,-46)): c.new_path(); c.arc(px,py,7,0,7); c.set_source_rgb(1,.36,.30); c.fill()
+    c.restore()
+def captures(fr):
+    """je Eroberung: (Zeit, Mitte x, Mitte y, neuer Besitzer, alter Besitzer)"""
+    out=[]
+    for f in range(1,len(fr)):
+        a,b=fr[f-1][2],fr[f][2]; dif=a!=b
+        if not dif.any(): continue
+        for o in np.unique(b[dif]):
+            ys,xs=np.nonzero(dif&(b==o)); out.append((f/FPS,GX+(xs.mean()+.5)*CS,GY+(ys.mean()+.5)*CS,int(o),int(np.bincount(a[ys,xs]).argmax())))
+    return out
+def borders(c,own,cols):
+    """leuchtende Grenzen: jedes Reich hat einen klaren Rand"""
+    seg=[]
+    for y in range(NY):
+        for x in range(NX):
+            if x+1<NX and own[y,x]!=own[y,x+1]: seg.append((GX+(x+1)*CS,GY+y*CS,GX+(x+1)*CS,GY+(y+1)*CS))
+            if y+1<NY and own[y,x]!=own[y+1,x]: seg.append((GX+x*CS,GY+(y+1)*CS,GX+(x+1)*CS,GY+(y+1)*CS))
+    c.set_line_cap(C.LINE_CAP_ROUND)
+    for w_,col,al,dy in ((20,(0,0,0),.30,6),(22,(1,.86,.45),.22,0),(9,(.20,.10,0),.85,0),(5,(1,.97,.86),1,0)):
+        for x0,y0,x1,y1 in seg: c.move_to(x0,y0+dy); c.line_to(x1,y1+dy)
+        c.set_source_rgba(*col,al); c.set_line_width(w_); c.stroke()
 def land(k,cfg,stills=False):
     names=cfg['names']; (r,fr,flips),seed=pick_land(names,cfg['seed']); L=len(fr)/FPS; dur=L+3.6
     final=np.bincount(fr[-1][2].ravel(),minlength=4); win=int(final.argmax()); print(k,'seed',seed,'winner',names[win],final,flush=True)
@@ -452,25 +481,63 @@ def land(k,cfg,stills=False):
         rr(c,1,h,CS-2,CS-2+13-h,9); c.set_source_rgb(*mix(col,(0,0,0),.62)); c.fill(); rr(c,1,1,CS-2,CS-2,9) if h==0 else rr(c,1,h,CS-2,CS-2,9)
         g=C.LinearGradient(0,0,CS,CS); g.add_color_stop_rgb(0,*mix(base,WHITE,.20)); g.add_color_stop_rgb(1,*mix(base,(0,0,0),.20)); c.set_source(g); c.fill(); return s
     tiles=[tile(c_,3) for c_ in cols]; hi=[tile(mix(c_,WHITE,.65),0) for c_ in cols]
+    caps=captures(fr)
+    # Fuehrungswechsel (frueheste nach 1,8 s, hoechstens alle 2,2 s, mit 2 Feldern Vorsprung)
+    leads=[]; cur=-1; lt=-9
+    for f_,fd in enumerate(fr):
+        cn_=np.bincount(fd[2].ravel(),minlength=4); o=int(cn_.argmax()); tt=f_/FPS
+        if o!=cur and (cur<0 or cn_[o]>=cn_[cur]+2) and tt>1.8 and tt-lt>2.2 and tt<L-1:
+            leads.append((tt,o)); cur=o; lt=tt
     ev=[(0,'boom',.8),(0,'whoosh',.8)]; last=-1
     for t,i in flips:
         if t-last>.11: ev.append((t,'clack',.55)); last=t
-    ev+=[(L-5+i,'tick',1.4) for i in range(5)]+[(L,'fanfare',1),(L,'boom',.9)]
+    ev+=[(L-5+i,'tick',1.4) for i in range(5)]+[(L,'fanfare',1),(L,'boom',.9)]+[(tt,'ding',.45) for tt,_ in leads]
     def draw(c,t):
         f=min(len(fr)-1,int(t*FPS)); P,V,own,ch=fr[f]; now=min(t,L)
         c.set_source_surface(bg,0,0); c.paint(); ambient(c,t,snow)
         sprite(c,soft(1500,(0,0,0),.9),W/2,GY+NY*CS/2+60)
         rr(c,GX-18,GY-16,NX*CS+36,NY*CS+46,26); c.set_source_rgb(.30,.21,.06); c.fill(); rr(c,GX-18,GY-16,NX*CS+36,NY*CS+32,26); c.set_source_rgb(*GOLD); c.fill(); rr(c,GX-6,GY-4,NX*CS+12,NY*CS+18,14); c.set_source_rgb(.02,.03,.08); c.fill()
+        pop=[]
         for y in range(NY):
             for x in range(NX):
-                o=own[y,x]; fresh=now-ch[y,x]<.22; c.set_source_surface((hi if fresh else tiles)[o],GX+x*CS,GY+y*CS-(2 if fresh else 0)); c.paint()
+                o=own[y,x]; age=now-ch[y,x]
+                if age<.34: pop.append((age,x,y,o))
+                c.set_source_surface(tiles[o],GX+x*CS,GY+y*CS); c.paint()
+        borders(c,own,cols)
+        for age,x,y,o in sorted(pop,reverse=True): # neu erobert: Feld springt hoch und setzt sich
+            h=math.sin(math.pi*min(1,age/.34)); z=1+.26*h; cx_,cy_=GX+(x+.5)*CS,GY+(y+.5)*CS
+            c.save(); c.translate(cx_+6*h,cy_+12*h); rr(c,-CS*z/2,-CS*z/2,CS*z,CS*z,11); c.set_source_rgba(0,0,0,.38*h); c.fill(); c.restore()
+            c.save(); c.translate(cx_,cy_-20*h); c.scale(z,z); c.set_source_surface(tiles[o],-CS/2,-CS/2); c.paint()
+            rr(c,-CS/2+1,-CS/2+1,CS-2,CS-2,9); c.set_source_rgba(1,1,1,.85*max(0,1-age/.26)); c.fill(); c.restore()
+        for n_,(tc,px,py,o,old) in enumerate(caps): # Druckwelle und Splitter
+            q=(now-tc)/.42
+            if not 0<=q<1 or t>=L: continue
+            c.new_path(); c.arc(px,py,30+130*ease(q),0,7); c.set_source_rgba(*mix(cols[o],WHITE,.55),.85*(1-q)); c.set_line_width(13*(1-q)+2); c.stroke()
+            g_=np.random.default_rng(n_+7)
+            for j in range(9):
+                an=g_.uniform(0,6.283); v=g_.uniform(60,190); sz=g_.uniform(7,15)*(1-q*.7)
+                c.save(); c.translate(px+math.cos(an)*v*q,py+math.sin(an)*v*q-90*q+190*q*q); c.rotate(an+q*9); c.rectangle(-sz,-sz,2*sz,2*sz)
+                c.set_source_rgba(*(cols[old] if j%3 else WHITE),1-q*q); c.fill_preserve(); c.set_source_rgba(0,0,0,.45*(1-q)); c.set_line_width(2); c.stroke(); c.restore()
+        left=max(0,L-t)
+        if 0<left<=5: # grosser Countdown auf dem Feld, roter Rand
+            q=1-(left-int(left)); z=1.5-.5*ease(min(1,q*2.5))
+            c.save(); c.translate(W/2,GY+NY*CS/2); c.scale(z,z); c.push_group(); text(c,str(int(math.ceil(left))),0,125,380,WHITE,outline=22); c.pop_group_to_source(); c.paint_with_alpha(.62); c.restore()
+            rr(c,GX-10,GY-8,NX*CS+20,NY*CS+24,18); c.set_source_rgba(1,.22,.16,.85*(1-q*.7)); c.set_line_width(14); c.stroke()
         cn=np.bincount(own.ravel(),minlength=4); lead=int(cn.argmax())
         for i in range(4):
             for q in (9,6,3):
                 if f>=q: p=fr[f-q][0][i]; c.new_path(); c.arc(GX+p[0],GY+p[1],r*(1-q*.05),0,7); c.set_source_rgba(1,1,1,.13); c.fill()
         for i in sorted(range(4),key=lambda i:P[i,1]): draw_ball(c,names[i],GX+P[i,0],GY+P[i,1],r,*V[i])
         for i in range(4): label(c,F[names[i]][0],min(max(GX+P[i,0],130),W-130),GY+P[i,1]+r+22,28)
-        left=max(0,L-t)
+        past=[(tt,o) for tt,o in leads if tt<=t]
+        if 1.8<t<L: # die Krone sitzt immer auf dem, der gerade vorne liegt
+            crown(c,GX+P[lead,0],GY+P[lead,1]-r-4+5*math.sin(t*5),max(.01,back((t-1.8)/.3))*1.05)
+        if past and t<L:
+            tt,o=past[-1]; q=t-tt
+            if q<1.2 and left>5 and o==lead: # Banner beim Fuehrungswechsel
+                p_=max(.01,back(q/.25)); c.save(); c.translate(W/2,GY+92); c.scale(p_,p_); al=min(1,(1.2-q)/.2)
+                s_=f'{F[names[o]][0]} takes the lead!'; w_=min(900,tw(c,s_,52,False)+80)
+                rr(c,-w_/2,-50,w_,100,50); c.set_source_rgba(.02,.03,.09,.92*al); c.fill_preserve(); c.set_source_rgba(*cols[o],al); c.set_line_width(8); c.stroke(); text(c,s_,0,18,52,WHITE,False,al,maxw=840); c.restore()
         topbar(c,cfg['title'],cfg['sub'] if t<3 else (f'{int(math.ceil(left))} second{"s" if left>1 else ""} left!' if 0<left<=6 else f'{F[names[lead]][0]} is ahead'),t,(1,.45,.35) if left<=6 else GOLD)
         y0=GY+NY*CS+58; x=GX
         rr(c,GX,y0,NX*CS,40,20); c.save(); c.clip()
