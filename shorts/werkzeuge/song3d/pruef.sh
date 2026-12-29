@@ -1,0 +1,1 @@
+o="$1"; ffprobe -v error -show_entries stream=codec_type,width,height:format=duration,size -of csv=p=0 "$o.mp4"; ffmpeg -v error -y -i "$o.mp4" -vf "fps=1,scale=200:-1,tile=10x3:padding=3" -frames:v 1 a.jpg; ffmpeg -v error -i "$o.mp4" -vf blackdetect=d=0.04:pix_th=0.05 -f null - 2>&1 | head
