@@ -14,7 +14,8 @@ Diese Datei nicht kürzen oder ersetzen, nur ergänzen. Alle Aufgaben, die Video
 9. **Tägliche Auswertung:** Vor dem Bauen neuer Videos immer zuerst `AUSWERTUNG.md` lesen (falls vorhanden). Formate mit „mehr davon“ bevorzugen, „weglassen“ nicht mehr bauen, dazu immer ein kleiner Anteil neuer Tests.
 
 ## Feste Regeln für Guessland
-- Englische Reels mit Sprecherstimme: täglich eines um 16:00 Uhr Wien, Originallänge, nie Musik darunter.
+- **Neu seit 30.12.2026 (Adrian: anpassen, damit der Kanal läuft):** Englische Reels mit Sprecherstimme nur noch einmal pro Woche, sonntags um 16:00 Uhr Wien, Originallänge, nie Musik darunter. Das ersetzt die frühere Regel „täglich um 16:00“. Grund: 16 bis 128 Aufrufe je Reel, Kanalmitte rund 1.000. Keine neuen Reels bauen, solange noch fertige im Vorrat sind.
+- **16:00 Uhr an den anderen Tagen:** Rätsel zum Mitsuchen, abwechselnd fehlendes Land (`m`, `h`), falsche Flagge und Farbe tauschen (`f`, `c`), Karte lügt (`g`). Neue Videos zuerst in diesen Formaten bauen, jede Folge mit eigenem Thema. Schon hochgeladene Reels verschiebt eine eigene Fortsetzung schrittweise (höchstens 4 YouTube-Änderungen pro Tag, das Tageslimit teilt sich mit Block Hits). Dadurch freie Plätze ab Mitte Jänner beim Wochenlauf füllen.
 - Quizvideos mit `werkzeuge/v3.py`: Zoom, Missing, Bigger. Quizbild mindestens 4 Sekunden vor der Lösung. Nie zwei gleiche Formate direkt hintereinander.
 - What if: 20:00 Uhr, 50 bis 58 Sekunden.
 
@@ -33,6 +34,7 @@ Aufruf `python3 v4.py k1 f1 n4` (mit `-s` nur Standbilder), Ergebnis in `/home/c
 Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Reel mit Sprecherstimme.
 
 ## Verlauf
+- 30.12.2026 (Umbau Guessland): Sprecher-Reels von täglich auf sonntags reduziert, der Platz um 16:00 geht an Rätsel zum Mitsuchen. Auslöser: „One country vanished“ 3.404 Aufrufe nach gut einem Tag, Reels höchstens 128.
 - 21.12.2026: Karten mit Auflösung halten 80 bis 107 Prozent, lange Rennen und Eroberungen 54 bis 63 Prozent. Folge: kürzere Kartenquizze, neue Reliefgrafik, neue Reihen „What if“, „How X really lived“, „24 hours in“.
 - 22.12.2026: 95 neue Videos (v4) für 29.12. bis 16.1. eingeplant, 6 neue Formate. Nach 4 Tagen Wiedergabe vergleichen: k, f, s, w sind Tests.
 - 22.12.2026 (Marktlauf): Bestes Video „7 countries fit inside Africa“ (5.836 Aufrufe, 106 Prozent). Schwächstes nach angesehenem Anteil, bei genug Aufrufen: „Napoleon vs Caesar vs Cleopatra: who wins the race?“ (1.285 Aufrufe, 53 Prozent). Eine Änderung: In „fit inside“ fällt das erste Land schon in der ersten Sekunde, statt nach 3 Sekunden Countdown.
