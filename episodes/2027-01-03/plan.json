@@ -1,0 +1,24 @@
+{
+  "MapLies": {
+    "title": "Can you name this rotated island? 🌊 #shorts",
+    "description": "Did you recognize the island before north pointed up?\n\nNew map lie every day. Subscribe so you never trust a map again. Map data: Natural Earth\n#MapLies #IslandQuiz #Geography",
+    "tags": [
+      "MapLies",
+      "IslandQuiz",
+      "Geography"
+    ],
+    "references": [
+      "https://www.naturalearthdata.com/",
+      "https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/"
+    ],
+    "status": "ready",
+    "credits": 0,
+    "timeVienna": "21:00",
+    "dateVienna": "2027-01-03",
+    "productionDateVienna": "2026-12-30",
+    "audio": "Original locally synthesized instrumental beat and game cues. No narration.",
+    "test": "Moving north marker during rigid island rotation",
+    "review": "2027-01-10",
+    "facts": "Main island of Cuba in the Caribbean. Natural Earth simplified outline in local Lambert azimuthal equal-area projection."
+  }
+}

@@ -3,8 +3,8 @@
 21:00 Europe/Vienna. Tentative only, check the queue before assigning each day.
 
 - Jan 01 · ready · UK vs Romania · produced Dec 29 · review Jan 8 · review Dec 25
-- Jan 02 · open · north or south · review Dec 26
-- Jan 03 · open · coastline mystery
+- Jan 02 · ready · Montréal vs Venice · produced Dec 30 · review Jan 9 · review Dec 26
+- Jan 03 · ready · Cuba rotation · produced Dec 30 · review Jan 10
 - Jan 04 · open · longitude sweep
 - Jan 05 · open · border zoom
 - Jan 06 · open · area threshold
