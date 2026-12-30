@@ -1,5 +1,7 @@
 # Feste Reihen (Stand 21.12.2026)
 
+> **Pausiert seit 30.12.2026:** „WHAT IF …?“ und „How X REALLY lived“ (zu wenig Aufrufe). Keine neuen Folgen, stattdessen den Ersatz aus PLAN.md „Wochenentscheidung“ bauen. „Could you survive 24 hours in …?“ läuft weiter als Test.
+
 Vor jedem Lauf lesen, zusammen mit PLAN.md. Alles auf Englisch, 9:16. **Alle Reihen: knapp eine Minute, 50 bis 58 Sekunden.** Großer Text. Höchste Bildqualität: lieber ein Video weniger als ein mittelmäßiges.
 
 ## 1. Guessland: „WHAT IF …?“

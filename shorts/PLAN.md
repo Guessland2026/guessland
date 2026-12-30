@@ -12,6 +12,31 @@ Diese Datei nicht kürzen oder ersetzen, nur ergänzen. Alle Aufgaben, die Video
 8. Nie Geld ausgeben, nichts erfinden, Sprecherstimme nie mit Musik darunter.
 
 9. **Tägliche Auswertung:** Vor dem Bauen neuer Videos immer zuerst `AUSWERTUNG.md` lesen (falls vorhanden). Formate mit „mehr davon“ bevorzugen, „weglassen“ nicht mehr bauen, dazu immer ein kleiner Anteil neuer Tests.
+10. **Wochenentscheidung ist verbindlich (Adrian, 30.12.2026):** Welche Formate weiterlaufen, pausieren oder ersetzt werden, steht im Abschnitt „Wochenentscheidung“. Sie wird jeden Sonntag neu getroffen und geht älteren Formatwünschen in dieser Datei, in REIHEN.md und in FORMATE.md vor. Pausierte Formate nicht neu bauen, stattdessen den dort genannten Ersatz.
+
+## Wochenentscheidung
+Jeden Sonntag neu geschrieben (nur dieser Abschnitt). Schon hochgeladene Videos laufen immer wie geplant weiter.
+
+**Stand 30.12.2026 (Zwischenstand, Zahlen aus AUSWERTUNG.md vom 30.12.; erste volle Entscheidung am 3.1.2027)**
+
+| Kanal | Ausbauen | Läuft weiter | Pausiert | Ersatz (neue Idee) |
+|---|---|---|---|---|
+| Guessland | Falsche Flagge; fehlendes Land (erst 2 gewertete Videos, aber 3.510 und 2.052) | Arena, Größe/Karte lügt, Zoom, Farbe tauschen, Emoji | What if (183, 22, 18 Aufrufe), Ball im Umriss, Weihnachtsfragen | „The country thief“ |
+| Map Lies | fit inside | True size, Farther north/west, Kartenfrage | – | zusätzlich als Test „Stop the counter“ |
+| History Royale | Eroberung | Hindernislauf, Arena, Zeitvergleich | How X REALLY lived (Median 17) | „Who is still alive?“ |
+| Block Hits | noch offen | alle Künstler, jeden Abend 1 Bad Bunny | – | noch offen (Titeltest A/B läuft) |
+| GOAT Vault | keine Zahlen (nicht mit Windsor verbunden) | wie geplant | – | – |
+
+**Neue Ideen, je bis zu 3 Folgen bauen, dann Urteil nach den Regeln unter „Testformate“:**
+- **Guessland, „The country thief“:** Ein Schatten huscht über die Karte und nimmt in jeder Runde ein Land mit. Hook in Sekunde 1: „He just STOLE a country“. 3 Runden, je mindestens 4 Sekunden suchen, die Lücke wird jedes Mal kleiner. Am Ende bringt er alle zurück, sie füllen sich mit ihrer Flagge. Titelidee: „A thief stole 3 countries. Which ones? 🕵️ #shorts“. Unter 22 Sekunden, Platz 20:00.
+- **Map Lies, „Stop the counter“:** Ein kleines Land wird immer wieder in ein großes gelegt, der Zähler läuft. Hook: „Say STOP at the right number“. Der Zähler läuft kurz über die richtige Zahl hinaus und springt zurück. 2 Runden, Flächen vorher prüfen. Titelidee: „How many Italys fit in Algeria? Say stop 🛑 #shorts“.
+- **History Royale, „Who is still alive?“:** Vier Porträts, eine Jahreszahl läuft vorwärts. Hook: „Only ONE is still alive in 1900“. Wer stirbt, dessen Porträt erlischt, einer bleibt übrig. Lebensdaten vorher prüfen, unter 22 Sekunden. Titelidee: „4 legends, 1 survivor: who was still alive in 1900? ⏳ #shorts“.
+
+**Klicks pro Woche (YouTube, neue Aufrufe; in Klammern Gesamtaufrufe des Kanals)**
+
+| Zeitraum | Guessland | Map Lies | History Royale | Block Hits | GOAT Vault |
+|---|---|---|---|---|---|
+| 23.12. bis 30.12.2026, 9:00 (Startwert) | 34.204 (65.357) | 26.884 (48.517) | 8.476 (11.056) | 5.463 seit 28.12. (6.333) | keine Zahlen |
 
 ## Feste Regeln für Guessland
 - **Neu seit 30.12.2026 (Adrian: anpassen, damit der Kanal läuft):** Englische Reels mit Sprecherstimme nur noch einmal pro Woche, sonntags um 16:00 Uhr Wien, Originallänge, nie Musik darunter. Das ersetzt die frühere Regel „täglich um 16:00“. Grund: 16 bis 128 Aufrufe je Reel, Kanalmitte rund 1.000. Keine neuen Reels bauen, solange noch fertige im Vorrat sind.
@@ -71,6 +96,9 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 | Größenvergleich „X fits inside Y“ (gross.py sz1–sz5, Wunsch vom 23.12.) | Map Lies | 2.1. | 9.1., spätestens 16.1. | 5 Videos gebaut: Sonne 2.1., Blauwal 3.1., Burj Khalifa 5.1., Planeten 17.1., Everest 18.1. |
 | Welche ZWEI lebten zur gleichen Zeit? (v9.py pair1–3) | History Royale | 2.1. | 9.1., spätestens 16.1. | 3 Videos gebaut (2.1., 4.1., 6.1.) |
 | Flagge drehen (v9.py t1) | Guessland | 18.1. | 25.1. | 1 Video, noch 2 bauen (andere Flaggen) |
+| The country thief (siehe „Wochenentscheidung“) | Guessland | offen | 7 Tage nach Start | noch nicht gebaut |
+| Stop the counter (siehe „Wochenentscheidung“) | Map Lies | offen | 7 Tage nach Start | noch nicht gebaut |
+| Who is still alive? (siehe „Wochenentscheidung“) | History Royale | offen | 7 Tage nach Start | noch nicht gebaut |
 
 ## Sportkanal „GOAT Vault" (seit 23.12.2026, früher „The Streets Will Never Forget")
 - Wunsch von Adrian: beliebter Sport aller Art, 1 Video pro Tag um 18:00 Wien, Warteschlange `sport`. Claude betreut den Kanal allein.
