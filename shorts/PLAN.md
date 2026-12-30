@@ -59,6 +59,7 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 - Ein neues Format wird 1 bis 2 Wochen beobachtet. Geurteilt wird erst nach mindestens 7 Tagen und ab 3 öffentlichen Videos (je mindestens 48 Stunden alt), spätestens nach 14 Tagen.
 - Vergleich mit dem Median des Kanals: ab gleich gut (höchstens 25 % darunter) behalten, ab dem 1,5-Fachen ausbauen, klar darunter einstellen und durch eine neue Idee aus dem aktuellen Markt (FORMATE.md „Nächste Formate“) ersetzen.
 - Keine alten Formate wegen eines einzelnen Videos streichen.
+- **Eigene Ideen auf allen Kanälen (Adrian, 30.12.2026, gilt dauerhaft):** Claude denkt sich laufend selbst neue Videoideen aus, für Guessland, Map Lies, History Royale, GOAT Vault und Block Hits. Funktioniert eine Idee, wird sie fest eingebaut, wenn nicht, fällt sie weg. Jede Bau-Aufgabe bringt pro Kanal und Woche mindestens eine wirklich neue eigene Idee ein (nicht nur ein neues Thema in einem alten Format), trägt sie in die Tabelle unten ein und baut bis zu 3 Folgen. Danach gilt die Urteilsregel oben. Fester Stil und Thema des Kanals bleiben; bei Block Hits betrifft das Songauswahl, Szenen, Titel und Einstieg, nicht das Grundprinzip. Höchstens etwa ein Drittel der Videos sind Tests, der Rest sind bewährte Formate.
 
 | Test | Kanal | Start | Urteil frühestens | Status |
 |---|---|---|---|---|
