@@ -912,17 +912,20 @@
   "figur": "kanye",
   "kuenstler": "Kanye West",
   "song": "Father Stretch My Hands Pt. 1",
-  "outfit": "stronger",
-  "thema": "Schöner Morgen: Sonnenaufgang, sie ist seine Sonne, nichts stört, dann Freiheit und Entschuldigung",
-  "status": "offen",
-  "songzeit": "",
+  "outfit": "pablo",
+  "thema": "Schöner Morgen mit Kid Cudi: Sonnenaufgang über den Wolken, sie ist seine Sonne, Störendes fliegt raus, Gewitterwolke wird weggefegt, Vögel frei, Flug auf dem Riesenvogel, Entschuldigung mit Blumen",
+  "status": "gebaut",
+  "songzeit": "0:31-1:00",
   "songzeit_vorschlag": "0:31-1:00 (Adrian, 30.12.: gleich am Anfang ab der Zeile mit dem schönen Morgen, direkt nach dem Beat-Einsatz)",
-  "titel": "If \"Father Stretch My Hands Pt. 1\" by Kanye West was a 3D cartoon 🌅 #shorts",
-  "beschreibung": "One sunrise, one beat drop and he finally feels free.\n\n👇 What's your favorite Kanye West song?\n\nUnofficial fan animation. Not affiliated with any artist or label.\n\n#kanyewest #fatherstretchmyhandspt1 #animation",
+  "titel": "If \"Father Stretch My Hands Pt. 1\" by Kanye West & Kid Cudi was a 3D cartoon 🌅 #shorts",
+  "beschreibung": "A storm cloud ruins the picnic, so he sweeps it out of the sky with a broom.\n\n👇 What would you sweep out of your morning?\nWhat's your favorite Kanye West song? The next video could be yours.\n\nFather Stretch My Hands Pt. 1 by Kanye West & Kid Cudi, acted out as a 3D cartoon. 3 new songs every day.\nUnofficial fan animation. Not affiliated with any artist or label.\n\n#kanyewest #fatherstretchmyhands #3danimation",
   "tags": [
    "kanye west",
+   "kid cudi",
    "father stretch my hands pt. 1",
-   "kanye west father stretch my hands pt. 1",
+   "father stretch my hands",
+   "kanye west father stretch my hands",
+   "the life of pablo",
    "kanye west animation",
    "3d animation",
    "3d cartoon",
@@ -930,7 +933,7 @@
    "music animation",
    "block hits"
   ],
-  "zeiten_hinweis": "Stelle von Adrian bestätigt, Song darf gebaut werden. Zeiten je Zeile sind nur gerechnet (113 BPM, 1 Takt = 2,12 s, Einsatz bei etwa 0:31,4), nicht belegt: Kid Cudi singt vom schönen Morgen und der Sonne (0:31,4), nichts Unerwünschtes (ca. 0:35,6), beides noch einmal (ca. 0:39,9 und 0:44,1), dann Kanye: Wunsch nach Freiheit (ca. 0:48,4 und 0:52,6), Entschuldigung für Ärger (ca. 0:56,9). Zuerst noch einmal echte Zeitmarken suchen; sonst Szenen so bauen, dass 1 s Abweichung nicht stört, und Adrian ehrlich sagen, dass die Zeiten gerechnet sind. Kid Cudi singt mit: eigene Figur anlegen, beide kommen vor."
+  "zeiten_hinweis": "Zeiten je Zeile nur aus dem Tempo gerechnet (113 BPM), nicht belegt; auch am 30.12. keine Quelle mit Zeitmarken gefunden."
  },
  {
   "publish_at": "2027-01-08T18:00:00+01:00",
@@ -1032,13 +1035,12 @@
   "figur": "migos",
   "kuenstler": "Migos & Lil Uzi Vert",
   "song": "Bad and Boujee",
-  "outfit": "",
-  "thema": "Neue Figuren Quavo, Offset und Takeoff in cast.js anlegen (respektvoll, Takeoff ist 2022 gestorben), alle drei kommen vor. Dazu Lil Uzi Vert, wenn er im Ausschnitt rappt. Refrain (Offset). Wunsch von Adrian 30.12.2026. Beste Stelle des ganzen Songs nehmen. Drogen, Waffen und Sexuelles durch harmlose Bilder ersetzen.",
-  "status": "offen",
-  "songzeit": "",
-  "songzeit_vorschlag": "Refrain von Offset",
+  "outfit": "culture",
+  "thema": "Refrain: Regentropfen und Cabrio, Autowäsche, Verehrer abgeblitzt, Riesen-Schongarer, vom kahlen Zimmer auf den Thron, Spione, Truppe, Taschentücher, edle Freundin, Pfeffermühle, Essensschlacht, Donut-Türme",
+  "status": "in Arbeit",
+  "songzeit": "0:15-0:44",
   "titel": "If \"Bad and Boujee\" by Migos & Lil Uzi Vert was a 3D cartoon 🍲 #shorts",
-  "beschreibung": "They cook, they shine, and she is the boss of the whole kitchen.\n\n👇 What is always cooking in your kitchen?\nWhat's your favorite Migos song? The next video could be yours.\n\nBad and Boujee by Migos & Lil Uzi Vert, acted out as a 3D cartoon. 3 new songs every day.\nUnofficial fan animation. Not affiliated with any artist or label.\n\n#migos #badandboujee #3danimation",
+  "beschreibung": "They guard one giant pot of soup like it is pure gold.\n\n👇 What is always cooking in your kitchen?\nWhat's your favorite Migos song? The next video could be yours.\n\nBad and Boujee by Migos & Lil Uzi Vert, acted out as a 3D cartoon. 3 new songs every day.\nUnofficial fan animation. Not affiliated with any artist or label.\n\n#migos #badandboujee #3danimation",
   "tags": [
    "migos",
    "bad and boujee",
@@ -1055,7 +1057,7 @@
    "music animation",
    "block hits"
   ],
-  "zeiten_hinweis": "Zeitmarken: rentanadviser.com (Migos Bad and Boujee ft Lil Uzi Vert, Official Video) und megalobiz.com/lrc/maker/Bad+and+Boujee.54663343; Album- und Videofassung unterscheiden."
+  "zeiten_hinweis": "Zeitmarken aus zwei Fan-Quellen (megalobiz, rentanadviser), stimmen auf etwa 0,4 s überein; Quellen eher Videofassung, Album nicht gegengeprüft."
  },
  {
   "publish_at": "2027-01-09T21:00:00+01:00",
@@ -1064,23 +1066,27 @@
   "figur": "badbunny",
   "kuenstler": "Bad Bunny",
   "song": "Tití Me Preguntó",
-  "outfit": "stroh",
-  "thema": "Die Tante fragt nach seinen Freundinnen",
-  "status": "offen",
-  "songzeit": "",
+  "outfit": "oase",
+  "thema": "Die Tante fragt nach seinen Freundinnen: heute die eine, morgen die andere, keine Hochzeit, alle in den VIP-Bereich, Selfies mit der Tante",
+  "status": "in Arbeit",
+  "songzeit": "0:19-0:48",
   "titel": "If \"Tití Me Preguntó\" by Bad Bunny was a 3D cartoon 💌 #shorts",
-  "beschreibung": "His aunt has one question. He has too many answers.\n\n👇 What's your favorite Bad Bunny song?\n\nUnofficial fan animation. Not affiliated with any artist or label.\n\n#badbunny #titimepregunto #animation",
+  "beschreibung": "His aunt has one question. By the end she is the star of the party.\nSu tía tiene una sola pregunta. Al final, ella es la estrella de la fiesta.\n\n👇 Who in your family asks this question every time? ¿Quién en tu familia siempre pregunta esto?\nWhat's your favorite Bad Bunny song? ¿Cuál es tu canción favorita?\n\nTití Me Preguntó by Bad Bunny, acted out as a 3D cartoon. 3 new songs every day.\nUnofficial fan animation. Not affiliated with any artist or label.\n\n#badbunny #titimepregunto #3danimation",
   "tags": [
    "bad bunny",
    "tití me preguntó",
-   "bad bunny tití me preguntó",
-   "bad bunny animation",
+   "titi me pregunto",
+   "bad bunny titi me pregunto",
+   "un verano sin ti",
+   "bad bunny animado",
+   "bad bunny caricatura",
+   "animacion 3d",
+   "reggaeton",
    "3d animation",
    "3d cartoon",
-   "animated song",
-   "music animation",
    "block hits"
-  ]
+  ],
+  "zeiten_hinweis": "Zeitmarken aus drei Fan-Quellen (2x megalobiz, rentanadviser), Abweichung bis etwa 1 s."
  },
  {
   "publish_at": "2027-01-10T01:00:00+01:00",

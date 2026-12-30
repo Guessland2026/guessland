@@ -1,0 +1,2 @@
+# zeit.sh <skript> Sekunden...: Standbilder zu festen Zeiten als Uebersicht z_<skript>.jpg
+export NODE_PATH=$(npm root -g) OHNE=1 SKAL=${SKAL:-.4}; n=$1; shift; rm -f st_${n}_*.jpg; node shot.cjs $n s "$@" >/dev/null; L=""; for t in "$@"; do L="$L st_${n}_$t.jpg"; done; ffmpeg -v error -y $(for f in $L; do echo -i $f; done) -filter_complex "$(i=0; for f in $L; do echo -n "[$i]scale=330:-1,pad=336:592:3:3[a$i];"; i=$((i+1)); done; for j in $(seq 0 $((i-1))); do echo -n "[a$j]"; done; k=$(( (i+5)/6 )); echo -n "concat=n=$i:v=1:a=0,tile=6x$k")" -frames:v 1 z_$n.jpg
