@@ -270,9 +270,10 @@ def arena(k,cfg,stills=False):
     output(k,dur,draw,ev,cfg['music'],stills and [0.2,4,L*.6,L-.8,L+1.8])
 # ---------- 2) Hindernislauf mit Kamera
 TX0,TX1=70,1010
+SLOW_S,SLOW_F=.8,.34 # die letzten 0,8 s des Rennens laufen in Zeitlupe
 def course(seed):
     g=np.random.default_rng(seed); segs=[]; pegs=[]; spin=[]; y=900
-    order=['pegs','ramps','spin','bars','ramps','spin','pegs','funnel']; mid=order[1:-1]; g.shuffle(mid); order=['pegs']+mid+['funnel']
+    mid=['ramps','spin','bars']; g.shuffle(mid); order=['pegs']+mid[:2]+['funnel']
     zones=[]
     for kind in order:
         zones.append((y,kind))
@@ -299,14 +300,15 @@ def course(seed):
 def sim_race(names,seed):
     g=np.random.default_rng(seed); segs,pegs,spin,zones,FIN=course(seed); n=len(names); r=48
     P=np.array([[TX0+90+(i%5)*170+g.uniform(-20,20),480+(i//5)*140] for i in range(n)]); V=np.zeros((n,2)); V[:,0]=g.uniform(-120,120,n)
-    sg=np.array(segs,float); pg=np.array(pegs,float); dt=1/(FPS*4); frames=[]; hits=[]; finish=[]; stuck=np.zeros(n); lastY=P[:,1].copy()
-    def seg_hit(i,x0,y0,x1,y1,half,vs=(0,0),bounce=.55):
+    sg=np.array(segs,float); pg=np.array(pegs,float); dt=1/(FPS*4); frames=[]; hits=[]; finish=[]; lights=[]; lastY=P[:,1].copy()
+    def seg_hit(i,x0,y0,x1,y1,half,vs=(0,0),bounce=.55,tag=None):
         ax,ay=x1-x0,y1-y0; u=max(0,min(1,((P[i,0]-x0)*ax+(P[i,1]-y0)*ay)/(ax*ax+ay*ay))); qx,qy=x0+ax*u,y0+ay*u; dx,dy=P[i,0]-qx,P[i,1]-qy; L=math.hypot(dx,dy)
         if L<r+half and L>1e-6:
             nx,ny=dx/L,dy/L; P[i]=(qx+nx*(r+half),qy+ny*(r+half)); vn=(V[i,0]-vs[0])*nx+(V[i,1]-vs[1])*ny
             if vn<0:
                 V[i]-=np.array([nx,ny])*vn*(1+bounce)
                 if vn<-420: hits.append(len(frames)/FPS)
+                if vn<-90: lights.append((len(frames)/FPS,tag,i))
     for f in range(FPS*40):
         for s in range(4):
             tm=(f+s/4)/FPS
@@ -317,14 +319,14 @@ def sim_race(names,seed):
                 if x<TX0+r: P[i,0]=TX0+r; V[i,0]=abs(V[i,0])*.7+20
                 if x>TX1-r: P[i,0]=TX1-r; V[i,0]=-abs(V[i,0])*.7-20
                 near=np.where((np.abs(pg[:,1]-P[i,1])<r+18)&(np.abs(pg[:,0]-P[i,0])<r+18))[0] if len(pg) else []
-                for j in near: seg_hit(i,pg[j,0],pg[j,1],pg[j,0]+.01,pg[j,1],16,bounce=.7)
-                for j in np.where((np.minimum(sg[:,1],sg[:,3])-70<P[i,1])&(np.maximum(sg[:,1],sg[:,3])+70>P[i,1]))[0]: seg_hit(i,*sg[j],14,bounce=.35)
-                for (cx,cy,ln,w,ph) in spin:
+                for j in near: seg_hit(i,pg[j,0],pg[j,1],pg[j,0]+.01,pg[j,1],16,bounce=.7,tag=('p',int(j)))
+                for j in np.where((np.minimum(sg[:,1],sg[:,3])-70<P[i,1])&(np.maximum(sg[:,1],sg[:,3])+70>P[i,1]))[0]: seg_hit(i,*sg[j],14,bounce=.35,tag=('s',int(j)))
+                for k_,(cx,cy,ln,w,ph) in enumerate(spin):
                     if abs(P[i,1]-cy)<ln+r+20:
                         a=ph+w*tm
                         for q in (0,math.pi/2):
                             ex,ey=math.cos(a+q)*ln,math.sin(a+q)*ln; rx,ry=P[i,0]-cx,P[i,1]-cy
-                            seg_hit(i,cx-ex,cy-ey,cx+ex,cy+ey,14,(-w*ry*.8,w*rx*.8),.4)
+                            seg_hit(i,cx-ex,cy-ey,cx+ex,cy+ey,14,(-w*ry*.8,w*rx*.8),.4,('r',k_))
         if f%30==29:
             for i in range(n):
                 if P[i,1]-lastY[i]<40 and i not in finish: V[i]+=(g.uniform(-600,600),-g.uniform(200,600))
@@ -332,17 +334,15 @@ def sim_race(names,seed):
         for i in range(n):
             if P[i,1]>FIN and i not in finish: finish.append(i)
         frames.append((P.copy(),V.copy()))
-        if finish and f/FPS>0 and len(frames)>=1:
-            if not hasattr(sim_race,'t') : pass
-            if P[:,1].max()>FIN: break
-    return r,frames,hits,(finish[0] if finish else None),segs,pegs,spin,zones,FIN
+        if finish: break
+    return r,frames,hits,(finish[0] if finish else None),segs,pegs,spin,zones,FIN,lights
 def pick_race(names,seed):
     best=None; found=0
     for s in range(seed*1000,seed*1000+60):
         res=sim_race(names,s); fr=res[1]; win=res[3]
         if win is None: continue
         L=len(fr)/FPS
-        if not 14<=L<=24: continue
+        if not 14<=L<=21: continue
         lead=[int(np.argmax(p[:,1])) for p,_ in fr[::15]]; ch=sum(a!=b for a,b in zip(lead,lead[1:]))
         y=sorted(fr[-1][0][:,1]); close=y[-1]-y[-2]; sc=ch-close/120
         if best is None or sc>best[0]: best=(sc,res,s)
@@ -350,38 +350,64 @@ def pick_race(names,seed):
         if found>=10: break
     return best[1],best[2]
 def race(k,cfg,stills=False):
-    names=cfg['names']; (r,fr,hits,win,segs,pegs,spin,zones,FIN),seed=pick_race(names,cfg['seed']); L=len(fr)/FPS; dur=L+3.4; print(k,'seed',seed,'len',round(L,2),'winner',names[win],flush=True)
+    names=cfg['names']; (r,fr,hits,win,segs,pegs,spin,zones,FIN,lights),seed=pick_race(names,cfg['seed']); L=len(fr)/FPS
+    S0=L-SLOW_S; vt=lambda s_:s_ if s_<S0 else S0+(s_-S0)/SLOW_F; st_=lambda t:t if t<S0 else min(L,S0+(t-S0)*SLOW_F)
+    LV=vt(L); dur=LV+3.4; yy=np.sort(fr[-1][0][:,1]); knapp=yy[-1]-yy[-2]<130; print(k,'seed',seed,'len',round(L,2),'winner',names[win],flush=True)
     bg=backdrop(cfg['bg']); snow=cfg.get('snow',False); cam=[]; y=0
     for P,V in fr:
         lead=np.sort(P[:,1]); tgt=lead[-1]*.7+lead[-2]*.3-1000; tgt=max(0,tgt); y+=(tgt-y)*.09; cam.append(y)
     ev=[(0,'boom',.8),(0,'whoosh',.8)]; last=-1
     for t in hits:
-        if t-last>.08: ev.append((t,'clack',.8)); last=t
-    ev+=[(L-2.5+i*.5,'tick',1.2) for i in range(5) if L>3]+[(L,'fanfare',1),(L,'boom',.8)]
-    def beam(c,x0,y0,x1,y1,col,w=28):
+        if vt(t)-last>.08: ev.append((vt(t),'clack',.8)); last=vt(t)
+    ev+=[(S0-1.5+i*.5,'tick',1.2) for i in range(3)]+[(S0,'whoosh',1),(S0+.1,'boom',.7)]+[(S0+.45+i*.5,'tick',1.4) for i in range(int((LV-S0-.5)/.5))]+[(LV,'fanfare',1),(LV,'boom',.9)]
+    def beam(c,x0,y0,x1,y1,col,w=28,glut=0):
         c.set_line_cap(C.LINE_CAP_ROUND)
+        if glut>0: # Leuchtschein in der Farbe der Kugel
+            for ww,a in ((w+62,.10),(w+36,.20),(w+16,.34)):
+                c.move_to(x0,y0); c.line_to(x1,y1); c.set_source_rgba(*col,a*glut); c.set_line_width(ww); c.stroke()
         for dx,dy,ww,cl,a in ((12,26,w+6,(0,0,0),.40),(0,8,w,mix(col,(0,0,0),.55),1),(0,0,w,col,1),(-2,-6,w*.28,mix(col,WHITE,.65),1)):
             c.move_to(x0+dx,y0+dy); c.line_to(x1+dx,y1+dy); c.set_source_rgba(*cl,a); c.set_line_width(ww); c.stroke()
+    def licht(an,tag,s_,aus):
+        """Farbe und Helligkeit: unberuehrt stumpf, beim Aufprall grell, danach bleibt die Farbe der Kugel"""
+        if tag not in an: return aus,0
+        to,i=an[tag]; q=max(0,1-(s_-to)/.55); col=F[names[i]][1]
+        return mix(mix(aus,col,.72),mix(col,WHITE,.35),q),.22+.78*q
     def draw(c,t):
-        f=min(len(fr)-1,int(t*FPS)); P,V=fr[f]; cy=cam[f]
+        s_=st_(t); x_=min(len(fr)-1,s_*FPS); f=int(x_); g_=min(len(fr)-1,f+1); u_=x_-f
+        P=fr[f][0]*(1-u_)+fr[g_][0]*u_; V=fr[f][1]; cy=cam[f]*(1-u_)+cam[g_]*u_
+        an={}
+        for to,tag,i in lights:
+            if to>s_: break
+            an[tag]=(to,i)
         c.set_source_surface(bg,0,0); c.paint()
-        c.rectangle(TX0-16,0,TX1-TX0+32,H); c.set_source_rgba(.02,.04,.11,.66); c.fill()
+        zq=ease((t-S0)/.6) if t>=S0 else 0
+        if t>=LV: zq*=max(0,1-ease((t-LV)/.4))
+        c.save()
+        if zq: zx,zy=W/2,FIN-cy; c.translate(zx,zy); c.scale(1+.14*zq,1+.14*zq); c.translate(-zx,-zy)
+        c.rectangle(TX0-16,-200,TX1-TX0+32,H+400); c.set_source_rgba(.02,.04,.11,.72); c.fill()
         for i in range(-1,8):
-            yy=i*320-(cy*.5)%320; c.move_to(TX0,yy); c.line_to(W/2,yy+130); c.line_to(TX1,yy); c.set_source_rgba(.45,.62,1,.07); c.set_line_width(46); c.stroke()
+            yy_=i*320-(cy*.5)%320; c.move_to(TX0,yy_); c.line_to(W/2,yy_+130); c.line_to(TX1,yy_); c.set_source_rgba(.45,.62,1,.07); c.set_line_width(46); c.stroke()
         ambient(c,t,snow)
         for x in (TX0-16,TX1+16):
-            for ww,cl in ((30,(.35,.24,.07)),(18,GOLD),(5,(1,.95,.75))): c.move_to(x,0); c.line_to(x,H); c.set_source_rgb(*cl); c.set_line_width(ww); c.stroke()
-        c.save(); c.translate(0,-cy); vis=lambda y,m=260: cy-m<y<cy+H+m
-        for x0,y0,x1,y1 in segs:
-            if vis(y0): beam(c,x0,y0,x1,y1,(.85,.90,1))
-        for x,y in pegs:
-            if vis(y): sprite(c,soft(80,(0,0,0),.7),x+8,y+16); c.new_path(); c.arc(x,y,18,0,7); g=C.RadialGradient(x-6,y-7,2,x,y,19); g.add_color_stop_rgb(0,1,1,.92); g.add_color_stop_rgb(1,.85,.60,.12); c.set_source(g); c.fill()
-        for (x,y,ln,w,ph) in spin:
+            for ww,cl in ((30,(.35,.24,.07)),(18,GOLD),(5,(1,.95,.75))): c.move_to(x,-200); c.line_to(x,H+200); c.set_source_rgb(*cl); c.set_line_width(ww); c.stroke()
+        c.translate(0,-cy); vis=lambda y,m=360: cy-m<y<cy+H+m
+        for j,(x0,y0,x1,y1) in enumerate(segs):
+            if vis(y0):
+                col,gl=licht(an,('s',j),s_,(.30,.38,.58)); beam(c,x0,y0,x1,y1,col,glut=gl)
+        for j,(x,y) in enumerate(pegs):
+            if not vis(y): continue
+            col,gl=licht(an,('p',j),s_,(.34,.42,.62)); q=max(0,1-(s_-an[('p',j)][0])/.3) if ('p',j) in an else 0; rp=18*(1+.45*q)
+            sprite(c,soft(80,(0,0,0),.7),x+8,y+16)
+            if gl: sprite(c,soft(170,col,1),x,y,.6+.5*q,gl)
+            c.new_path(); c.arc(x,y,rp,0,7); g=C.RadialGradient(x-6,y-7,2,x,y,rp+1); g.add_color_stop_rgb(0,*mix(col,WHITE,.9)); g.add_color_stop_rgb(1,*col); c.set_source(g); c.fill()
+            if q: c.new_path(); c.arc(x,y,rp+10+46*(1-q),0,7); c.set_source_rgba(*mix(col,WHITE,.4),q); c.set_line_width(6*q+1); c.stroke()
+        for j,(x,y,ln,w,ph) in enumerate(spin):
             if vis(y):
-                a=ph+w*t
-                for q in (0,math.pi/2): beam(c,x-math.cos(a+q)*ln,y-math.sin(a+q)*ln,x+math.cos(a+q)*ln,y+math.sin(a+q)*ln,(.95,.33,.25))
+                a=ph+w*s_; col,gl=licht(an,('r',j),s_,(.30,.38,.58))
+                for q in (0,math.pi/2): beam(c,x-math.cos(a+q)*ln,y-math.sin(a+q)*ln,x+math.cos(a+q)*ln,y+math.sin(a+q)*ln,col,glut=gl)
                 c.new_path(); c.arc(x,y,30,0,7); c.set_source_rgb(*GOLD); c.fill()
         if vis(FIN):
+            if zq: sprite(c,soft(1000,GOLD,.6),W/2,FIN,1,zq*(.6+.4*math.sin(t*10)))
             for i in range(20):
                 for j in range(2): c.rectangle(TX0+i*47,FIN+j*40,47,40); c.set_source_rgb(*(GOLD if (i+j)%2 else (.08,.08,.12))); c.fill()
             text(c,'FINISH',W/2,FIN+180,100,GOLD,outline=12)
@@ -389,7 +415,7 @@ def race(k,cfg,stills=False):
         order=sorted(range(len(names)),key=lambda i:P[i,1])
         for i in order:
             for q in (9,6,3):
-                if f>=q: p=fr[f-q][0][i]; c.new_path(); c.arc(p[0],p[1],r*(1-q*.05),0,7); c.set_source_rgba(*F[names[i]][1],.11); c.fill()
+                if f>=q: p=fr[f-q][0][i]; c.new_path(); c.arc(p[0],p[1],r*(1-q*.05),0,7); c.set_source_rgba(*F[names[i]][1],.16); c.fill()
         sprite(c,soft(230,GOLD,.8),P[lead,0],P[lead,1])
         for i in order: draw_ball(c,names[i],P[i,0],P[i,1],r,*V[i])
         for i in order: label(c,F[names[i]][0],P[i,0],P[i,1]+r+24,28)
@@ -401,9 +427,11 @@ def race(k,cfg,stills=False):
         for i in sorted(range(len(names)),key=lambda i:prog[i]): draw_ball(c,names[i],120+840*prog[i],353,25,shadow=False)
         if t<1.4:
             p=back(t/.25); a=max(0,min(1,(1.4-t)/.25)); c.save(); c.translate(W/2,1150); c.scale(p or .01,p or .01); rr(c,-390,-66,780,132,66); c.set_source_rgba(*GOLD,a); c.fill(); text(c,'PICK ONE NOW!',0,22,62,(.05,.06,.14),False,a); c.restore()
-        if t>=L: burst(c,W/2,1100,F[names[win]][1],t-L,2,70,1.3)
-        winner(c,names[win],t-L-.25,'WINS THE RACE!','Who should race next?')
-    output(k,dur,draw,ev,cfg['music'],stills and [0.2,3,L*.55,L-.4,L+2])
+        if S0+.15<=t<LV:
+            p=back((t-S0-.15)/.3); c.save(); c.translate(W/2,470); c.scale(max(.01,p),max(.01,p)); text(c,'PHOTO FINISH!' if knapp else 'FINAL METERS!',0,0,76,GOLD,maxw=940,outline=14); c.restore()
+        if t>=LV: burst(c,W/2,1100,F[names[win]][1],t-LV,2,70,1.3)
+        winner(c,names[win],t-LV-.25,'WINS THE RACE!','Who should race next?')
+    output(k,dur,draw,ev,cfg['music'],stills and [0.2,3,S0*.55,S0-.4,S0+1.2,LV+2])
 # ---------- 3) Landkampf: Kugeln erobern das Feld
 NX,NY,CS=16,18,60; GX,GY=(W-NX*CS)//2,385
 def sim_land(names,seed,T=19.0):
@@ -558,6 +586,7 @@ CFG=dict(
  a2=(arena,dict(names=['genghis','caesar','napoleon','elizabeth','cleopatra','columbus','davinci','shakespeare'],seed=11,title='Rulers Arena',sub='Who survives the gap?',bg='wikinger',music=A('2 Arena','B'))),
  l2=(land,dict(names=['mozart','beethoven','davinci','shakespeare'],seed=13,title='Genius War',sub='Who takes the most land?',bg='ballon',music=A('4 Landkampf','B'))),
  p2=(race,dict(names=['caesar','cleopatra','napoleon','davinci','genghis','elizabeth','mozart','vangogh','beethoven','shakespeare'],seed=17,title='Race Through Time',sub='Only first place counts',bg='wasserfall',music=A('3 Hindernislauf','B'))),
+ p3=(race,dict(names=['caesar','napoleon','cleopatra','genghis','mozart','shakespeare','elizabeth','columbus','vangogh','davinci'],seed=29,title='Light It Up!',sub='First to the finish wins',bg='vulkan',music=A('3 Hindernislauf','A'))),
  a3=(arena,dict(names=ALL10,seed=19,title="New Year's Arena",sub='Who makes it to 2027?',bg='stadt',music=A('2 Arena','A'))),
  l4=(land,dict(names=['napoleon','genghis','beethoven','elizabeth'],seed=31,title='Napoleon vs Genghis Khan',sub='Who takes the map?',bg='karte',music=A('4 Landkampf','B'))),
  l3=(land,dict(names=['columbus','elizabeth','davinci','vangogh'],seed=23,title='Fight for 2027',sub='First map of the new year',bg='wueste',music=A('4 Landkampf','A'))),
