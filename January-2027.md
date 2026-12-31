@@ -5,8 +5,8 @@
 - Jan 01 · ready · UK vs Romania · produced Dec 29 · review Jan 8 · review Dec 25
 - Jan 02 · ready · Montréal vs Venice · produced Dec 30 · review Jan 9 · review Dec 26
 - Jan 03 · ready · Cuba rotation · produced Dec 30 · review Jan 10
-- Jan 04 · open · longitude sweep
-- Jan 05 · open · border zoom
+- Jan 04 · ready · Madrid vs Edinburgh · produced Dec 31 · review Jan 11
+- Jan 05 · ready · Iberian border puzzle · produced Dec 31 · review Jan 12
 - Jan 06 · open · area threshold
 - Jan 07 · open · north or south
 - Jan 08 · open · coastline mystery

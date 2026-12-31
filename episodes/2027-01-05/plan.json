@@ -1,0 +1,24 @@
+{
+  "MapLies": {
+    "title": "Two countries, one outline — can you split them? 🧩 #shorts",
+    "description": "Which pair did you pick before the border appeared?\n\nNew map lie every day. Subscribe so you never trust a map again. Map data: Natural Earth\n#MapLies #BorderQuiz #Geography",
+    "tags": [
+      "MapLies",
+      "BorderQuiz",
+      "Geography"
+    ],
+    "references": [
+      "https://www.naturalearthdata.com/",
+      "https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/"
+    ],
+    "status": "ready",
+    "credits": 0,
+    "timeVienna": "21:00",
+    "dateVienna": "2027-01-05",
+    "productionDateVienna": "2026-12-31",
+    "audio": "Original locally synthesized instrumental beat and game cues. No narration.",
+    "test": "Conceal the shared border until the split",
+    "review": "2027-01-12",
+    "facts": "Mainland Spain and Portugal in Iberia. Natural Earth simplified outlines in common Lambert azimuthal equal-area projection."
+  }
+}

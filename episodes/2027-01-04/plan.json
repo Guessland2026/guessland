@@ -1,0 +1,24 @@
+{
+  "MapLies": {
+    "title": "Madrid or Edinburgh — which is farther west? 🧭 #shorts",
+    "description": "Which city did you pick before the meridian moved?\n\nNew map lie every day. Subscribe so you never trust a map again. Map data: Natural Earth\n#MapLies #LongitudeQuiz #Geography",
+    "tags": [
+      "MapLies",
+      "LongitudeQuiz",
+      "Geography"
+    ],
+    "references": [
+      "https://www.naturalearthdata.com/",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_populated_places_simple.geojson"
+    ],
+    "status": "ready",
+    "credits": 0,
+    "timeVienna": "21:00",
+    "dateVienna": "2027-01-04",
+    "productionDateVienna": "2026-12-31",
+    "audio": "Original locally synthesized instrumental beat and game cues. No narration.",
+    "test": "Horizontal longitude sweep instead of vertical latitude",
+    "review": "2027-01-11",
+    "facts": "Natural Earth city reference longitudes Madrid 3.685297 W and Edinburgh 3.219091 W. Difference 0.466206 degrees."
+  }
+}
