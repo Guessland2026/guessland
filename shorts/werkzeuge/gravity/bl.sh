@@ -1,0 +1,1 @@
+export NODE_PATH=$(npm root -g); n=$1; shift; rm -f st_${n}_*.jpg; SKAL=${SK:-.5} node shot.cjs $n s "$@" && montage $(for t in "$@"; do echo st_${n}_$t.jpg; done) -resize 330x -tile 6x -geometry +4+4 bl_$n.jpg

@@ -62,6 +62,7 @@ Aufruf `python3 v4.py k1 f1 n4` (mit `-s` nur Standbilder), Ergebnis in `/home/c
 Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Reel mit Sprecherstimme.
 
 ## Verlauf
+- 1.1.2027 nachts: Neuer Kanal „Gravity Check“ (früher Old Man Videos) vorbereitet, alles in shorts/gravity/PLAN.md. Noch nicht verbunden, darum nicht in der Warteschlange. Dabei kostenlose Sprecherstimme gefunden: Kokoro (werkzeuge/gravity/say.py), unbegrenzt nutzbar, auch für andere Kanäle; ElevenLabs-Guthaben ist bis Mitte Jänner leer.
 - 1.1.2027 abends (Auftrag Adrian „setze um“): neues Werkzeug `swap.py`, Format „Two flags are SWAPPED“ (fehlendes Land + falsche Flagge verbunden), 3 Folgen je 20,9 s, rund -14 LUFS: Südamerika 5.1., Europa 7.1., Afrika 9.1., jeweils 20:00. Runde 3 ist immer ein fast gleiches Flaggenpaar. Schwerpunkt und Einstiegsregel oben ergänzt. Keine Termine auf YouTube geändert: Tageslimit (10) war verbraucht, die Reels tauscht die laufende Fortsetzung.
 - 1.1.2027 (Umbau Guessland): f4 auf 2.1. und t1 auf 4.1., jeweils 16:00, vorgezogen; die Reels von dort auf Sonntag 7.2. und 14.2. verschoben. Frei und beim Wochenlauf zu füllen: 18.1. 12:00 und 18:00 (dazu 17.1. 12:00 und 18:00). Erster Tausch wirkt: f3 kam am 31.12. um 16:00 in 17 Stunden auf 1.576 Aufrufe, das Reel am Tag davor auf 9.
 - 31.12.2026 (Umbau Guessland): f3 auf 31.12. und c3 auf 1.1., jeweils 16:00, vorgezogen; die Reels von dort auf Sonntag 24.1. und 31.1. verschoben. Frei und beim Wochenlauf zu füllen: 17.1. 12:00 und 18:00.

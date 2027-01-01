@@ -1,0 +1,16 @@
+import {T,szene,mat,kugel,kasten,zyl,mesh,planet,txt,pille,ort,stern,los,zeig,ton,sm,cl,back,mix,x,W} from './g.js';
+// 100 m Fall ohne Luft, echte Zeit: t=sqrt(2h/g)
+const L=[['Sun',274,['#ffb31a','#ff7a00','#ffe27a','#ff5a00'],2,0xff8a00],['Jupiter',24.79,['#d9a877','#b5764a','#f0d9b8','#8e5a3c','#e8c49a'],1,0xe3a368],['Earth',9.81,['#1d62c9','#2f9e4f','#3fae5a','#d8e6ee'],2,0x2f7bff],['Mars',3.71,['#c8502a','#8f3417','#e07a4a'],0,0xff4a22],['Moon',1.62,['#b9bcc4','#7d818c','#e2e4ea'],0,0xe9ebf2]];
+const s=szene('#050716','#1b2358',.5);s.add(stern());const HH=8,T0=1.15,bx=i=>(i-2)*1.72;
+const B=L.map(([n,g,c,a,f],i)=>{const t=Math.sqrt(200/g),X=bx(i),p=planet(.72,c,a,i+2);p.position.set(X,-.72,0);s.add(p);if(!i){p.material.emissive=new T.Color(0xff8a1a);p.material.emissiveMap=p.material.map;p.material.emissiveIntensity=.9}const k=kugel(.52,mat(f,.18,.05),[X,HH,0]);s.add(k);
+ const tr=mesh(new T.CylinderGeometry(.42,.02,1,24,1,true),new T.MeshBasicMaterial({color:f,transparent:true,opacity:.3,depthWrite:false,side:2}));tr.castShadow=tr.receiveShadow=false;s.add(tr);const r=mesh(new T.TorusGeometry(.5,.07,10,48),new T.MeshBasicMaterial({color:f,transparent:true}));r.castShadow=false;r.rotation.x=Math.PI/2;r.position.set(X,.1,0);s.add(r);
+ const rohr=zyl(.68,.68,HH+.6,new T.MeshBasicMaterial({color:0x9fc0ff,transparent:true,opacity:.055,depthWrite:false,side:2}),[X,HH/2+.3,0]);rohr.castShadow=rohr.receiveShadow=false;s.add(rohr);ton(T0+t,i==4?'boom':'pop',.9);if(i<4)ton(T0+t,'impact',.35);return{n,t,k,tr,r,X,p,f}});
+const platte=kasten(8.9,.16,1.3,mat(0xffd500,.35),[0,HH-.62,0]);s.add(platte);ton(0,'whoosh',.7);ton(T0,'whoosh',1);for(const a of[3,2,1])ton(T0+B[4].t-a,'tick',.8);
+const c=new T.PerspectiveCamera(36,1080/1920,.1,300),END=T0+B[4].t;
+los(END+2.9,t=>{const u=Math.max(0,t-T0);let wack=0;platte.position.x=-sm(0,.22,u)*16;platte.visible=u<.25;
+ for(const b of B){const q=cl(u/b.t),v=q*q,e=u-b.t;let y=HH-v*(HH-.5);if(e>0){y=.5+Math.max(0,Math.sin(cl(e/.5)*Math.PI))*.7*(b.n=='Moon'?1.5:1);if(e<.35)wack+=Math.sin(e*70)*.07*(1-e/.35)}b.k.position.y=y;b.k.rotation.x=u;const l=Math.min(2.6,(HH-y)*.4*(e<0?1:0));b.tr.visible=l>.05;b.tr.scale.y=l||.01;b.tr.position.set(b.X,y+l/2,0);b.r.visible=e>0&&e<.8;b.r.scale.setScalar(1+e*3);b.r.material.opacity=1-e/.8;b.p.rotation.y=t*.15}
+ const z=sm(0,1.1,t),z2=sm(END-.6,END+.5,t);c.position.set(0,mix(4.6,3.4,z)+wack,mix(24.6,26.4,z));c.lookAt(0,mix(4.4,3.4,z)+wack*.5,0);zeig(s,c);
+ const ende=t>END+.25;txt(ende?'The Moon took':t<T0+1?'PICK A PLANET':'Same ball. 100 meters.',540,205,t<T0+1?112:84,'#fff',{sc:t<.3?.85+.15*back(t/.3+.3):1});
+ if(ende)txt('11 SECONDS 🤯'.replace(' 🤯',''),540,320,128,'#ffd500',{sc:back((t-END-.25)/.3)});else if(t<T0+1)txt('Which ball lands first?',540,308,62,'#ffd500');else txt(Math.min(u,B[4].t).toFixed(1)+' s',540,318,120,'#ffd500');
+ B.forEach((b,i)=>{const[X,Y]=ort(new T.Vector3(b.X,-1.85,0),c);const ye=Y;txt(b.n,X,ye,46,'#fff',{max:190});const e=u-b.t;if(e>0){txt(b.t.toFixed(1)+'s',X,ye+66,58,'#'+new T.Color(b.f).getHexString(),{sc:back(e/.25)})}});
+ if(ende)pille('Where would YOU drop it?',540,430,44,{sc:back((t-END-.9)/.3)});if(t>1.1)txt('100 m drop, no air, real gravity, real time',540,1745,32,'#cfd8ff',{rand:.1,a:.75})});
