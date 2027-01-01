@@ -1,13 +1,13 @@
 import sys,json,subprocess,os,glob; sys.path[:0]=['/home/claude/prod','/home/claude/tts']; os.chdir('/home/claude/prod')
-import numpy as np,soundfile as sf,librosa; from lib import SR; import v2; from say import say
+import numpy as np,soundfile as sf,librosa; from lib import SR; import v2
 n,mus,start,out=sys.argv[1:5]; V=os.environ.get('VOICE','am_michael'); G='/home/claude/grav/'; D,ev=json.load(open(G+n+'_ev.json')); N=int(D*SR)
 f=sorted(glob.glob('/home/claude/gm/Guessland-Musik/GL Musik '+mus[0]+'*'+mus[1]+'.mp3'))[0]; y=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-ss',start,'-i',f,'-ac','2','-ar',str(SR),'-f','f32le','-'],capture_output=True).stdout,'f4').reshape(-1,2).T
 mu=np.zeros((2,N)); m=min(N,y.shape[1]); mu[:,:m]=y[:,:m]; mu=mu/np.sqrt((mu**2).mean()+1e-9)*.09
-vo=np.zeros(N); sp=[]; e=0
-for t,s in json.load(open(G+'stimme.json')).get(n,[]):
-    a,r=say(s,V); a=librosa.resample(a,orig_sr=r,target_sr=SR); a=a/np.sqrt((a**2).mean())*.13; t=max(t,e+.12); j=int(t*SR); d=len(a)/SR
-    if t+d>D-.05: print('ZU LANG',n,s,round(t+d-D,2))
-    a=a[:max(0,N-j)]; vo[j:j+len(a)]+=a; sp.append((t,t+d)); e=t+d; print(round(t,2),round(e,2),s)
+a,r=sf.read(G+n+'_vo.wav'); a=librosa.resample(a,orig_sr=r,target_sr=SR)[:N]; vo=np.zeros(N); vo[:len(a)]=a
+sp=[]
+for q in json.load(open(G+f'cap_{n}.json')):
+    if sp and q[0]-sp[-1][1]<.12: sp[-1][1]=q[1]
+    else: sp.append([q[0],q[1]])
 g=np.ones(N); tt=np.arange(N)/SR; luck=[]; prev=0
 for a,b in sp+[(D,D)]:   # Musik nie unter der Stimme: nur in Luecken ab 0.5 s
     if a-prev<.5: g[int(prev*SR):int(a*SR)]=0

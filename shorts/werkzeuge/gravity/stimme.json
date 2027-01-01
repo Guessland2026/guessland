@@ -1,4 +1,122 @@
-{"drop":[[0.05,"Pick a planet!"],[1.15,"Same ball, one hundred meters."],[2.95,"The Sun? Already down."],[4.45,"Jupiter: under three seconds."],[6.3,"Earth: four and a half."],[8.6,"Mars takes seven."],[10.1,"And the Moon? Still falling."],[12.45,"Eleven seconds! Where would you drop it?"]],
-"jump":[[0.05,"Same jump, different gravity."],[1.9,"Jupiter? You barely leave the ground."],[4.1,"Earth: half a meter."],[6.0,"On Mars, more than a meter."],[8.5,"On the Moon, three meters!"],[11.5,"On Pluto, you fly almost eight meters high, and stay up for ten seconds."],[16.65,"And on a comet?"],[18.0,"You never come back down."],[20.0,"Which one would you pick?"]],
-"domino":[[0.05,"Can a five millimeter domino topple one as tall as a skyscraper?"],[3.9,"Each one is one and a half times bigger."],[7.1,"Number fifteen is almost your size."],[10.2,"Number twenty five, almost the Statue of Liberty."],[13.5,"And number twenty nine is taller than the Empire State roof!"]],
-"paper":[[0.05,"Fold a paper forty two times. How high does it get?"],[4.6,"Ten folds: ten centimeters."],[7.0,"Seventeen: taller than a house."],[9.8,"Twenty seven: higher than Mount Everest."],[14.3,"And forty two folds? You just passed the Moon!"]]}
+{
+ "drop": [
+  [
+   0.05,
+   "Pick a planet. Which ball lands first?"
+  ],
+  [
+   2.0,
+   "The Sun? Under one second."
+  ],
+  [
+   3.95,
+   "Jupiter, two point eight."
+  ],
+  [
+   5.7,
+   "Earth, four and a half."
+  ],
+  [
+   8.45,
+   "Mars takes seven."
+  ],
+  [
+   9.9,
+   "But the Moon? It is still falling."
+  ],
+  [
+   12.3,
+   "Eleven seconds! Which one did you pick?"
+  ]
+ ],
+ "jump": [
+  [
+   0.05,
+   "Jump on this comet, and you never come back down."
+  ],
+  [
+   2.95,
+   "Jupiter? You barely leave the ground."
+  ],
+  [
+   5.9,
+   "On Earth, half a meter."
+  ],
+  [
+   8.3,
+   "On Mars, more than a meter."
+  ],
+  [
+   11.1,
+   "On the Moon, three meters!"
+  ],
+  [
+   14.15,
+   "On Pluto, you fly almost eight meters high, and stay up for ten seconds."
+  ],
+  [
+   19.35,
+   "But on the comet?"
+  ],
+  [
+   20.7,
+   "One jump, and you are gone forever."
+  ],
+  [
+   22.7,
+   "So, where would you jump?"
+  ]
+ ],
+ "domino": [
+  [
+   0.05,
+   "This tiny domino can topple one taller than a skyscraper."
+  ],
+  [
+   3.0,
+   "Each one is one and a half times bigger."
+  ],
+  [
+   5.2,
+   "Number ten is taller than your phone."
+  ],
+  [
+   7.35,
+   "Number sixteen is bigger than you."
+  ],
+  [
+   9.95,
+   "Number twenty five? Almost the Statue of Liberty."
+  ],
+  [
+   13.2,
+   "And number twenty nine is taller than the Empire State roof!"
+  ]
+ ],
+ "paper": [
+  [
+   0.05,
+   "Fold this paper forty two times, and you leave the planet."
+  ],
+  [
+   3.6,
+   "Ten folds, and it is ten centimeters."
+  ],
+  [
+   6.8,
+   "Seventeen folds: taller than a house."
+  ],
+  [
+   9.7,
+   "Twenty seven: higher than Mount Everest."
+  ],
+  [
+   12.5,
+   "Now you are in deep space."
+  ],
+  [
+   14.4,
+   "And forty two folds? You just passed the Moon!"
+  ]
+ ]
+}
