@@ -43,6 +43,9 @@ Jeden Sonntag neu geschrieben (nur dieser Abschnitt). Schon hochgeladene Videos 
 - **16:00 Uhr an den anderen Tagen:** Rätsel zum Mitsuchen, abwechselnd fehlendes Land (`m`, `h`), falsche Flagge und Farbe tauschen (`f`, `c`), Karte lügt (`g`). Neue Videos zuerst in diesen Formaten bauen, jede Folge mit eigenem Thema. Schon hochgeladene Reels verschiebt eine eigene Fortsetzung schrittweise (höchstens 4 YouTube-Änderungen pro Tag, das Tageslimit teilt sich mit Block Hits). Dadurch freie Plätze ab Mitte Jänner beim Wochenlauf füllen.
 - Quizvideos mit `werkzeuge/v3.py`: Zoom, Missing, Bigger. Quizbild mindestens 4 Sekunden vor der Lösung. Nie zwei gleiche Formate direkt hintereinander.
 - What if: 20:00 Uhr, 50 bis 58 Sekunden.
+- **Schwerpunkt seit 1.1.2027 (Adrian: weiter optimieren und umsetzen, Claude entscheidet):** Suchrätsel auf der Karte sind der Motor. Aufrufe je Video: fehlendes Land 2.087 bis 3.703, falsche Flagge bis 2.311, Zoom/Grenze bis 2.109, Kanalmitte rund 1.020. Neue Videos zu etwa zwei Dritteln aus diesen Formaten bauen. Beim Tausch der Reels um 16:00 zuerst `m`, dann `f` und `z` vorziehen, `g` und `k` nur, wenn sonst zwei gleiche Formate aufeinanderfolgen.
+- **Engpass ist der Einstieg, nicht die Länge:** Nur rund die Hälfte der Aufrufe zählt als „engaged“, wer bleibt, sieht aber 80 bis 94 Prozent. Neue Folgen im ersten Bild verbessern (sofort Bewegung, Fehler oder Lücke schon sichtbar, höchstens 5 Wörter), nicht länger machen.
+- **Abos:** nur etwa 1 Abo je 2.000 Aufrufe. Wiederkehrende Figur (Waschbär) und gleiche Reihennamen nutzen, am Ende immer nach der Punktzahl fragen.
 
 ## Werkzeug `werkzeuge/v4.py` (seit 22.12.2026, alle Kanäle im gleichen Look)
 Aufruf `python3 v4.py k1 f1 n4` (mit `-s` nur Standbilder), Ergebnis in `/home/claude/prod/v4`. Neue Folgen: in v4.py den passenden Datensatz ergänzen.
@@ -59,6 +62,7 @@ Aufruf `python3 v4.py k1 f1 n4` (mit `-s` nur Standbilder), Ergebnis in `/home/c
 Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Reel mit Sprecherstimme.
 
 ## Verlauf
+- 1.1.2027 abends (Auftrag Adrian „setze um“): neues Werkzeug `swap.py`, Format „Two flags are SWAPPED“ (fehlendes Land + falsche Flagge verbunden), 3 Folgen je 20,9 s, rund -14 LUFS: Südamerika 5.1., Europa 7.1., Afrika 9.1., jeweils 20:00. Runde 3 ist immer ein fast gleiches Flaggenpaar. Schwerpunkt und Einstiegsregel oben ergänzt. Keine Termine auf YouTube geändert: Tageslimit (10) war verbraucht, die Reels tauscht die laufende Fortsetzung.
 - 1.1.2027 (Umbau Guessland): f4 auf 2.1. und t1 auf 4.1., jeweils 16:00, vorgezogen; die Reels von dort auf Sonntag 7.2. und 14.2. verschoben. Frei und beim Wochenlauf zu füllen: 18.1. 12:00 und 18:00 (dazu 17.1. 12:00 und 18:00). Erster Tausch wirkt: f3 kam am 31.12. um 16:00 in 17 Stunden auf 1.576 Aufrufe, das Reel am Tag davor auf 9.
 - 31.12.2026 (Umbau Guessland): f3 auf 31.12. und c3 auf 1.1., jeweils 16:00, vorgezogen; die Reels von dort auf Sonntag 24.1. und 31.1. verschoben. Frei und beim Wochenlauf zu füllen: 17.1. 12:00 und 18:00.
 - 30.12.2026 (Umbau Guessland): Sprecher-Reels von täglich auf sonntags reduziert, der Platz um 16:00 geht an Rätsel zum Mitsuchen. Auslöser: „One country vanished“ 3.404 Aufrufe nach gut einem Tag, Reels höchstens 128.
@@ -102,6 +106,7 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 | Welche ZWEI lebten zur gleichen Zeit? (v9.py pair1–3) | History Royale | 2.1. | 9.1., spätestens 16.1. | 3 Videos gebaut (2.1., 4.1., 6.1.) |
 | Flagge drehen (v9.py t1) | Guessland | 4.1. | 11.1. | 1 Video, noch 2 bauen (andere Flaggen) |
 | The country thief (thief.py th1, th2) | Guessland | 2.1. | 9.1., spätestens 16.1. | 2 Videos gebaut (Afrika 2.1., Asien 4.1., jeweils 20:00), noch 1 bauen (andere Region) |
+| Two flags are SWAPPED (swap.py sw1–sw3) | Guessland | 5.1. | 12.1., spätestens 19.1. | 3 Videos gebaut (Südamerika 5.1., Europa 7.1., Afrika 9.1., jeweils 20:00) |
 | Stop the counter (siehe „Wochenentscheidung“) | Map Lies | offen | 7 Tage nach Start | noch nicht gebaut |
 | Who is still alive? (siehe „Wochenentscheidung“) | History Royale | offen | 7 Tage nach Start | noch nicht gebaut |
 
