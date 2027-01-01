@@ -7,8 +7,8 @@
 - Jan 03 · ready · Cuba rotation · produced Dec 30 · review Jan 10
 - Jan 04 · ready · Madrid vs Edinburgh · produced Dec 31 · review Jan 11
 - Jan 05 · ready · Iberian border puzzle · produced Dec 31 · review Jan 12
-- Jan 06 · open · area threshold
-- Jan 07 · open · north or south
+- Jan 06 · ready · Uruguay vs Belgium · produced Jan 1 · review Jan 13
+- Jan 07 · ready · Korea · produced Jan 1 · review Jan 14
 - Jan 08 · open · coastline mystery
 - Jan 09 · open · longitude sweep
 - Jan 10 · open · border zoom

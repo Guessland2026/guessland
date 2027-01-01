@@ -1,0 +1,25 @@
+{
+  "MapLies": {
+    "title": "Is Uruguay six times the size of Belgium? 🌍 #shorts",
+    "description": "Did you expect the sixth circle to fill completely?\n\nNew map lie every day. Subscribe so you never trust a map again. Map data: Natural Earth\n#MapLies #CountrySize #Geography",
+    "tags": [
+      "MapLies",
+      "CountrySize",
+      "Geography"
+    ],
+    "references": [
+      "https://www.naturalearthdata.com/",
+      "https://api.worldbank.org/v2/country/BEL/indicator/AG.SRF.TOTL.K2?format=json&date=2022",
+      "https://api.worldbank.org/v2/country/URY/indicator/AG.SRF.TOTL.K2?format=json&date=2022"
+    ],
+    "status": "ready",
+    "credits": 0,
+    "timeVienna": "21:00",
+    "dateVienna": "2027-01-06",
+    "productionDateVienna": "2027-01-01",
+    "audio": "Original locally synthesized instrumental beat and game cues. No narration.",
+    "test": "Fractional circle counter instead of bars",
+    "review": "2027-01-13",
+    "facts": "World Bank 2022 Uruguay 176220 km² Belgium 30689 km². Six times Belgium minus Uruguay equals 7914 km²."
+  }
+}

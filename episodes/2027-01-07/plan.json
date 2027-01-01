@@ -1,0 +1,24 @@
+{
+  "MapLies": {
+    "title": "One country or two? Trust your eyes 🧩 #shorts",
+    "description": "How many countries did you see before time ran out?\n\nNew map lie every day. Subscribe so you never trust a map again. Map data: Natural Earth\n#MapLies #BorderQuiz #Geography",
+    "tags": [
+      "MapLies",
+      "BorderQuiz",
+      "Geography"
+    ],
+    "references": [
+      "https://www.naturalearthdata.com/",
+      "https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/"
+    ],
+    "status": "ready",
+    "credits": 0,
+    "timeVienna": "21:00",
+    "dateVienna": "2027-01-07",
+    "productionDateVienna": "2027-01-01",
+    "audio": "Original locally synthesized instrumental beat and game cues. No narration.",
+    "test": "Flat binary silhouette mask before the split",
+    "review": "2027-01-14",
+    "facts": "Mainland outlines of North and South Korea. Natural Earth generalized borders."
+  }
+}
