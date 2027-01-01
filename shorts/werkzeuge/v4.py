@@ -99,34 +99,59 @@ def flagquiz(k,st):
 # ---------- Map Lies: passt hinein
 E1=['France','Spain','Germany','Japan','Italy','United Kingdom','Poland','Greece','Portugal','Austria','Ireland']; KL=['Croatia','Czechia','Switzerland','Netherlands','Belgium','Denmark']
 FIT=dict(sa=('Saudi Arabia','Saudi Arabia','sa',E1),ir=('Iran','Iran','ir',E1+KL),ly=('Libya','Libya','ly',E1+KL),mn=('Mongolia','Mongolia','mn',E1+KL),pe=('Peru','Peru','pe',E1+KL),za=('South Africa','South Africa','za',E1[2:]+KL),ng=('Nigeria','Nigeria','ng',E1[2:]+KL),tr=('Turkey','Turkey','tr',E1[4:]+KL),et=('Ethiopia','Ethiopia','et',E1[2:]+KL),co=('Colombia','Colombia','co',E1[2:]+KL),aq=('Antarctica','Antarctica','aq',['Iran','Egypt','Turkey','France','Spain','Germany','Japan','Italy','United Kingdom','Poland','Romania','Greece','Portugal','Austria','Ireland','Croatia']))
+def teil(nm,g):
+    """Land als dickes 3D-Puzzleteil: Seitenkante, Flagge, heller Rand; dazu weicher Schatten und Maske fuer den Glanz"""
+    P=[np.array(p.exterior.coords) for p in geo.polys(g)]; a,b,c_,d=g.bounds; mw,mh=int(c_-a)+80,int(d-b)+90; P=[z-[a-40,b-35] for z in P]
+    big=max(P,key=lambda z:np.ptp(z[:,0])*np.ptp(z[:,1])); bb=(big[:,0].min(),big[:,1].min(),big[:,0].max(),big[:,1].max())
+    def neu(): s=C.ImageSurface(C.FORMAT_ARGB32,mw,mh); return s,C.Context(s)
+    def flagge(cc,dy,dunkel):
+        cc.save(); cc.translate(0,dy); allp(cc,P); cc.clip(); v2.fillflag(cc,ml.CC[nm],bb)
+        if dunkel: cc.set_source_rgba(.02,.03,.12,dunkel); cc.paint()
+        else:
+            gr=C.LinearGradient(*bb); gr.add_color_stop_rgba(0,1,1,1,.38); gr.add_color_stop_rgba(.45,1,1,1,0); gr.add_color_stop_rgba(1,0,0,.08,.34); cc.set_source(gr); cc.paint()
+        cc.restore()
+    s,cc=neu(); cc.set_line_join(C.LINE_JOIN_ROUND)
+    cc.save(); cc.translate(0,17); allp(cc,P); cc.set_source_rgb(.03,.05,.14); cc.set_line_width(6); cc.stroke(); cc.restore()
+    for dy in range(16,0,-2): flagge(cc,dy,.62-.014*(16-dy))
+    flagge(cc,0,0); allp(cc,P); cc.set_source_rgb(1,1,1); cc.set_line_width(4); cc.stroke(); s.flush()
+    sh,cs=neu(); allp(cs,P); cs.set_source_rgba(0,0,.04,1); cs.fill(); sh.flush()
+    al=np.frombuffer(bytes(sh.get_data()),np.uint8).reshape(mh,-1,4)[...,3]; al=(cv2.GaussianBlur(al,(0,0),9)*.72).astype(np.uint8)
+    rgba=np.zeros((mh,mw,4),np.uint8); rgba[...,3]=al[:,:mw]; sh=pil2surf(Image.fromarray(rgba,'RGBA'))
+    gl,cg=neu(); allp(cg,P); cg.set_source_rgb(1,1,1); cg.fill(); gl.flush()
+    return nm,s,a-40+mw/2,b-35+mh/2,sh,gl
 def fit(k,st):
     key,name,code,lst=FIT[k]; ml.V[k]=(key,name,code,lst,1); name,code,q,pl,_=ml.build(k); n=len(pl); print(k,n,[p[0] for p in pl],flush=True); assert n>=3
     g0,c0=geo.shape(ml.G[key],400); x0,y0,x1,y1=g0.bounds; S=min(1010/(x1-x0),930/(y1-y0)); ox=W/2-(x0+x1)/2*S; oy=900-(y0+y1)/2*S; ctr=((W/2-ox)/S,(H/2-oy)/S); A,B=raster(c0,ctr,W/S,W,H); w=W/S
     base=C.ImageSurface(C.FORMAT_ARGB32,W,H); c=C.Context(base); c.set_source_surface(surf(grade(cv2.GaussianBlur(A,(0,0),2.5),.42)),0,0); c.paint(); QQ=[np.array(p.exterior.coords) for p in geo.polys(q)]; shadow(QQ,0,0,34,.9,c,(1,.8,.3)); c.save(); allp(c,QQ); c.clip(); c.set_source_surface(surf(np.clip(A.astype('f4')*1.02,0,255).astype('u1')),0,0); c.paint(); c.set_source_rgba(.03,.10,.2,.28); c.paint(); c.restore(); allp(c,QQ); c.set_source_rgb(*GOLD); c.set_line_width(5); c.set_line_join(C.LINE_JOIN_ROUND); c.stroke()
-    items=[]; from shapely import maximum_inscribed_circle as mic
-    for nm,g in pl:
-        P=[np.array(p.exterior.coords) for p in geo.polys(g)]; a,b,c_,d=g.bounds; mw,mh=int(c_-a)+80,int(d-b)+90; s=C.ImageSurface(C.FORMAT_ARGB32,mw,mh); cc=C.Context(s); P=[z-[a-40,b-35] for z in P]
-        cc.save(); cc.translate(5,9); allp(cc,P); cc.set_source_rgba(0,0,.05,.5); cc.fill(); cc.restore()
-        big=max(P,key=lambda z:np.ptp(z[:,0])*np.ptp(z[:,1])); bb=(big[:,0].min(),big[:,1].min(),big[:,0].max(),big[:,1].max()); cc.save(); allp(cc,P); cc.clip(); v2.fillflag(cc,ml.CC[nm],bb); gr=C.LinearGradient(*bb); gr.add_color_stop_rgba(0,1,1,1,.25); gr.add_color_stop_rgba(.5,1,1,1,0); gr.add_color_stop_rgba(1,0,0,.05,.28); cc.set_source(gr); cc.paint(); cc.restore(); allp(cc,P); cc.set_source_rgb(1,1,1); cc.set_line_width(3.5); cc.set_line_join(C.LINE_JOIN_ROUND); cc.stroke(); s.flush(); items.append((nm,s,a-40+mw/2,b-35+mh/2))
+    items=[teil(nm,g) for nm,g in pl] # 3D-Puzzleteile (1.1.2027)
     voll=[sum(g.area for _,g in pl[:j])/q.area for j in range(n+1)] # Fuellstand (28.12.2026)
-    T_=3.2; step=min(1.3,12.5/n); Te=T_+n*step+.4; dur=Te+3.4; ev=[(0,'whoosh',.7),(T_-.3,'whoosh',.5)]+[(T_+i*step+.22,'pop',.8) for i in range(n)]+[(j*T_/3+.02,'tick',.9) for j in range(3)]+[(Te,'boom',.7),(Te+.05,'ding',.8)]
+    T_=.25; step=min(1.3,12.5/n); Te=T_+n*step+.4; dur=Te+3.4; ev=[(0,'whoosh',.7)]+[(T_+i*step+.22,'pop',.8) for i in range(n)]+[(Te,'boom',.7),(Te+.05,'ding',.8)] # erstes Land faellt sofort
     def frame(c,t):
-        c.set_source_surface(base,0,0); c.paint(); cnt=0; cur=None
+        cnt=0; cur=None; c.save()
+        zm=1+.06*ease(t/dur*1.2); c.translate(W/2,900); c.scale(zm,zm); c.translate(-W/2,-900) # langsame Kamerafahrt
         j_=int((t-T_)/step) if t>T_ else -1; q_=(t-T_-j_*step-.24)/.3 if j_>=0 else 9
         if 0<q_<1 and j_<n: c.translate(5*math.sin(q_*22)*(1-q_),7*math.sin(q_*17)*(1-q_)) # Aufprall wackelt
-        for i,(nm,s,x,y) in enumerate(items):
-            p=(t-T_-i*step)/.42
+        c.set_source_surface(base,0,0); c.paint()
+        for i,it in enumerate(items):
+            nm,s,x,y,sh,gl=it; p=(t-T_-i*step)/.42
             if p<=0: break
             z_=(t-T_-i*step-.24)/.5
             if 0<z_<1: # Druckwelle und Staub unter dem gelandeten Land
                 R_=max(s.get_width(),s.get_height())*(.35+.55*ease(z_)); c.new_path(); c.arc(x,y,R_,0,7); c.set_source_rgba(1,.86,.45,.85*(1-z_)); c.set_line_width(16*(1-z_)+2); c.stroke()
-            cur=i; cnt+=p>.6; e=back(p); sprite(c,s,x,y-(1-ease(p))*520,1+(1-ease(p))*.6,min(1,p*3))
+            cur=i; cnt+=p>.6; e=back(p); h=1-ease(p); al=min(1,p*3); sc=1+h*.6
+            sprite(c,sh,x+10+h*150,y+16+h*60,1+h*.35,al*(1-.6*h)) # Schatten wandert beim Landen unter das Teil
+            yy=y-h*520; sprite(c,s,x,yy,sc,al)
+            g_=(t-T_-i*step-.45)/.7
+            if t>Te: g_=(t-Te-.15-i*.12)/.8
+            if 0<g_<1: # Glanzstreifen ueber das Teil
+                w_,h_=gl.get_width(),gl.get_height(); gx=x-w_+2*w_*g_; G_=C.LinearGradient(gx-70,yy-40,gx+70,yy+40); G_.add_color_stop_rgba(0,1,1,1,0); G_.add_color_stop_rgba(.5,1,1,1,.8); G_.add_color_stop_rgba(1,1,1,1,0); c.set_source(G_); c.mask_surface(gl,x-w_/2,yy-h_/2)
+        c.restore()
         c.set_source(TOP); c.rectangle(0,0,W,560); c.fill(); short=name
-        if t<T_: ttl,sub,sc=f'Inside {short}?','How many countries fit? GUESS!',GOLD
+        if t<T_+step*1.8: ttl,sub,sc=f'Inside {short}?','How many countries fit? GUESS!',GOLD
         elif t<Te: ttl,sub,sc=f'Inside {short}?','True size, no stretching',GOLD
         else: ttl,sub,sc=f'{n} countries fit inside!','And there is still space left',GREEN
         head(c,ttl,sub,sc,False)
-        if t<T_: j=max(1,3-int(t/(T_/3))); soft(c,str(j),W/2,985,250*(1.15-.15*ease((t%(T_/3))*3)),GOLD); pill(c,f'{short} at true size',W/2,1470,50,flagcode=code,sc=back(t/.4))
+        if t<T_+.3: pill(c,f'{short} at true size',W/2,1470,50,flagcode=code,sc=back((t+.25)/.4))
         else:
             if t<Te:
                 f_=voll[max(0,cnt-1)]+(voll[cnt]-voll[max(0,cnt-1)])*ease((t-T_-max(0,cnt-1)*step-.25)/.4) if cnt else 0
@@ -135,7 +160,7 @@ def fit(k,st):
             if t<Te and cur is not None: pill(c,'+ '+items[cur][0],W/2-75+(tw(c,'+ '+items[cur][0],52)+52*2.45)/2,1480,52,flagcode=ml.CC[items[cur][0]])
         if t>Te: sparks(c,W/2,900,t-Te,3,60)
         if t>Te+.9: endcard(c,'ml',t-Te-.9,1690) if False else mark(c,'ml',1620)
-    go('fit_'+k,dur,frame,ev,Te,'4',st,[1,T_+step*3.3,Te-.1,dur-.8])
+    go('fit_'+k,dur,frame,ev,Te,'4',st,[.45,T_+step*3.3,Te-.1,dur-.8])
 def mark(c,ch,y):
     b=BR[ch]; gap=12; wa=tw(c,b['a'],46); wb=tw(c,b['b'],46); x=W/2-(wa+wb+gap)/2; text(c,b['a'],x,y,46,align=-1,outline=7); text(c,b['b'],x+wa+gap,y,46,b['c'],align=-1,outline=7)
 # ---------- Map Lies: Himmelsrichtung
