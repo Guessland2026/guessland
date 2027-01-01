@@ -80,6 +80,7 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 - 30.12.2026 (Grafik, v9b.py „Which TWO …?“, History Royale): Bei der Auflösung wachsen jetzt Lebenslinien auf einem Zeitstrahl und die gemeinsame Zeit leuchtet (23,4 s, -14 LUFS). Warteschlange unverändert: pair1 bis pair3 liegen schon privat bei YouTube. Gilt für neue Folgen ab pair4.
 - 31.12.2026 (Grafik, arena.py Hindernislauf, History Royale): Werkzeug repariert (die Strecke war zu lang, kein Lauf passte). Neu: Hindernisse leuchten beim Aufprall in der Kugelfarbe, Zielzeitlupe mit Kamerafahrt. Testvideo p3 gerendert (24,6 s, -14,9 LUFS). Warteschlange unverändert: alle History-Royale-Videos liegen schon bei YouTube (Titelprüfung inklusive privater). Gilt für neue Folgen.
 - 01.01.2027 (Grafik, v4.py „fit inside“, Map Lies): 3D-Puzzleteile mit wanderndem Schatten und Glanz, Kamerafahrt, erstes Land fällt sofort statt Countdown. Testvideo fit_et (13,1 s, -14,7 LUFS). Warteschlange unverändert: alle „fit inside“-Folgen liegen schon bei YouTube (Titelprüfung inklusive privater). Gilt für neue Folgen.
+- 01.01.2027 (What-if-Aufgabe): „What if“ ist pausiert, darum „The country thief“ gebaut: neues Werkzeug thief.py, 2 Folgen (je 21,6 s, rund -14 LUFS). Der Dieb ist ein gezeichneter Waschbär mit Sack. Licht aus, Land weg, je 4,35 s suchen, am Schluss fliegen alle drei Länder mit Flagge zurück. Schon gestohlen: Algerien, Kamerun, Ruanda, Mongolei, Myanmar, Nepal. Neue Folge: Eintrag in `TH` (Kameras, Länder, Schilder, Musik); Flächen müssen von Runde zu Runde kleiner werden, das prüft das Werkzeug.
 
 ## Jahreszeit (Wunsch vom 22.12.2026, gilt dauerhaft)
 - Die Kanäle sollen zur Jahreszeit passen. Zu jedem Anlass etwa eine Woche vorher passende Videos bauen und einplanen.
@@ -100,7 +101,7 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 | Größenvergleich „X fits inside Y“ (gross.py sz1–sz5, Wunsch vom 23.12.) | Map Lies | 2.1. | 9.1., spätestens 16.1. | 5 Videos gebaut: Sonne 2.1., Blauwal 3.1., Burj Khalifa 5.1., Planeten 17.1., Everest 18.1. |
 | Welche ZWEI lebten zur gleichen Zeit? (v9.py pair1–3) | History Royale | 2.1. | 9.1., spätestens 16.1. | 3 Videos gebaut (2.1., 4.1., 6.1.) |
 | Flagge drehen (v9.py t1) | Guessland | 4.1. | 11.1. | 1 Video, noch 2 bauen (andere Flaggen) |
-| The country thief (siehe „Wochenentscheidung“) | Guessland | offen | 7 Tage nach Start | noch nicht gebaut |
+| The country thief (thief.py th1, th2) | Guessland | 2.1. | 9.1., spätestens 16.1. | 2 Videos gebaut (Afrika 2.1., Asien 4.1., jeweils 20:00), noch 1 bauen (andere Region) |
 | Stop the counter (siehe „Wochenentscheidung“) | Map Lies | offen | 7 Tage nach Start | noch nicht gebaut |
 | Who is still alive? (siehe „Wochenentscheidung“) | History Royale | offen | 7 Tage nach Start | noch nicht gebaut |
 
