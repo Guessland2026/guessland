@@ -59,6 +59,7 @@ Aufruf `python3 v4.py k1 f1 n4` (mit `-s` nur Standbilder), Ergebnis in `/home/c
 Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Reel mit Sprecherstimme.
 
 ## Verlauf
+- 1.1.2027 (Umbau Guessland): f4 auf 2.1. und t1 auf 4.1., jeweils 16:00, vorgezogen; die Reels von dort auf Sonntag 7.2. und 14.2. verschoben. Frei und beim Wochenlauf zu füllen: 18.1. 12:00 und 18:00 (dazu 17.1. 12:00 und 18:00). Erster Tausch wirkt: f3 kam am 31.12. um 16:00 in 17 Stunden auf 1.576 Aufrufe, das Reel am Tag davor auf 9.
 - 31.12.2026 (Umbau Guessland): f3 auf 31.12. und c3 auf 1.1., jeweils 16:00, vorgezogen; die Reels von dort auf Sonntag 24.1. und 31.1. verschoben. Frei und beim Wochenlauf zu füllen: 17.1. 12:00 und 18:00.
 - 30.12.2026 (Umbau Guessland): Sprecher-Reels von täglich auf sonntags reduziert, der Platz um 16:00 geht an Rätsel zum Mitsuchen. Auslöser: „One country vanished“ 3.404 Aufrufe nach gut einem Tag, Reels höchstens 128.
 - 21.12.2026: Karten mit Auflösung halten 80 bis 107 Prozent, lange Rennen und Eroberungen 54 bis 63 Prozent. Folge: kürzere Kartenquizze, neue Reliefgrafik, neue Reihen „What if“, „How X really lived“, „24 hours in“.
@@ -95,10 +96,10 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 | Drei größte Länder weg (v5.py h, neu v9.py h) | Guessland | 24.12. | 7.1. | 3 Videos (24.12., 2.1., 5.1.), Zwischenstand 1.164 Aufrufe beim ersten |
 | Ja/Nein-Weltkarte, z. B. Linksverkehr (v5.py l, neu v9.py l) | Map Lies | 24.12. | 3.1., spätestens 7.1. | 3 Videos (Linksverkehr 24.12., Weihnachten im Sommer 24.12., Länder ohne Küste 1.1.) |
 | Du wachst hier auf, welches Jahr? (jahr.py, Vorlage jahr1.json) | History Royale | 24.12. | 31.12. | 2 Videos (1969, 79 n. Chr., 1888; 28.12.: 1903, 1666, 1783, `jahr2.json`), noch 1 bauen: braucht 3 gemalte Bilder (ChatGPT am Mac), in der Cloud am 28.12. nicht möglich |
-| Eine Flagge ist falsch (v6.py f, neu v9.py f) | Guessland | 25.12. | 5.1., spätestens 8.1. | 1 Video öffentlich, f3 am 31.12. (16:00), f2 am 3.1., f4 am 18.1.; ältere Folgen (Titel „fake“) mitzählen |
+| Eine Flagge ist falsch (v6.py f, neu v9.py f) | Guessland | 25.12. | 5.1., spätestens 8.1. | 1 Video öffentlich, f3 am 31.12. (16:00), f4 am 2.1. (16:00), f2 am 3.1.; ältere Folgen (Titel „fake“) mitzählen |
 | Größenvergleich „X fits inside Y“ (gross.py sz1–sz5, Wunsch vom 23.12.) | Map Lies | 2.1. | 9.1., spätestens 16.1. | 5 Videos gebaut: Sonne 2.1., Blauwal 3.1., Burj Khalifa 5.1., Planeten 17.1., Everest 18.1. |
 | Welche ZWEI lebten zur gleichen Zeit? (v9.py pair1–3) | History Royale | 2.1. | 9.1., spätestens 16.1. | 3 Videos gebaut (2.1., 4.1., 6.1.) |
-| Flagge drehen (v9.py t1) | Guessland | 18.1. | 25.1. | 1 Video, noch 2 bauen (andere Flaggen) |
+| Flagge drehen (v9.py t1) | Guessland | 4.1. | 11.1. | 1 Video, noch 2 bauen (andere Flaggen) |
 | The country thief (siehe „Wochenentscheidung“) | Guessland | offen | 7 Tage nach Start | noch nicht gebaut |
 | Stop the counter (siehe „Wochenentscheidung“) | Map Lies | offen | 7 Tage nach Start | noch nicht gebaut |
 | Who is still alive? (siehe „Wochenentscheidung“) | History Royale | offen | 7 Tage nach Start | noch nicht gebaut |
