@@ -1,9 +1,9 @@
 {
- "name": "Gravity Check",
+ "name": "GravityCheck3D",
  "frueher": "Old Man Videos",
- "channel_id": "",
- "handle": "",
- "eingerichtet": false,
+ "channel_id": "UC8IH-E8db7rfv-Ysdr127Ng",
+ "handle": "@gravitycheck3d",
+ "eingerichtet": true,
  "slots": [
   "13:00",
   "17:00",
@@ -25,7 +25,9 @@
     "physics",
     "gravity check",
     "3d simulation"
-   ]
+   ],
+   "video": "56MImXRxo6A",
+   "geplant": "2027-01-02T13:00:00+01:00"
   },
   {
    "video_url": "https://raw.githubusercontent.com/Guessland2026/guessland/b04607c24611c2522a1e269acb602ad8214ba669/shorts/gravity/domino.mp4",
@@ -40,7 +42,9 @@
     "science facts",
     "gravity check",
     "3d simulation"
-   ]
+   ],
+   "video": "IxnL0TGFo_w",
+   "geplant": "2027-01-02T17:00:00+01:00"
   },
   {
    "video_url": "https://raw.githubusercontent.com/Guessland2026/guessland/b04607c24611c2522a1e269acb602ad8214ba669/shorts/gravity/paper.mp4",
@@ -55,7 +59,9 @@
     "science facts",
     "gravity check",
     "3d simulation"
-   ]
+   ],
+   "video": "kARvkMzgD-U",
+   "geplant": "2027-01-02T20:00:00+01:00"
   },
   {
    "video_url": "https://raw.githubusercontent.com/Guessland2026/guessland/b04607c24611c2522a1e269acb602ad8214ba669/shorts/gravity/drop.mp4",
@@ -71,7 +77,9 @@
     "physics",
     "gravity check",
     "3d simulation"
-   ]
+   ],
+   "video": "9ZCy6FCVKWw",
+   "geplant": "2027-01-02T23:00:00+01:00"
   }
  ]
 }
