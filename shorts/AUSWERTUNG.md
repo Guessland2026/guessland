@@ -1,6 +1,6 @@
 # Tägliche Auswertung
 
-**Stand: 31.12.2026, 9:01 Uhr Wien** (Veränderung gegenüber 30.12., 9:01 Uhr)
+**Stand: 01.01.2027, 9:01 Uhr Wien** (Veränderung gegenüber 31.12., 9:01 Uhr)
 
 Gewertet: öffentliche Videos ab 24 Stunden Alter. Verglichen wird mit dem Median gleich alter Videos desselben Kanals (± 1,5 Tage). Stark ab 1,5-fach, schwach bis 0,5-fach. Angesehener Anteil fehlt für Videos jünger als etwa 2 Tage. Bei Videos unter 100 Aufrufen sagt er wenig.
 
@@ -8,13 +8,13 @@ Gewertet: öffentliche Videos ab 24 Stunden Alter. Verglichen wird mit dem Media
 
 | Kanal | Abos | Aufrufe gesamt | Veränderung | Median je Video (gewertet) |
 |---|---|---|---|---|
-| Guessland | 36 (+3) | 70.286 | +4.929 | 1.012 (77 Videos) |
-| Map Lies | 11 (+1) | 52.865 | +4.348 | 1.208 (41) |
-| History Royale | 4 (0) | 11.371 | +315 | 66 (37) |
-| Block Hits (früher Sparky) | 7 (+2) | 10.572 | +4.239 | 1.302 (7) |
+| Guessland | 41 (+5) | 80.199 | +9.913 | 1.018 (83 Videos) |
+| Map Lies | 11 (0) | 56.828 | +3.963 | 1.208 (45) |
+| History Royale | 5 (+1) | 11.411 | +40 | 66 (39) |
+| Block Hits (früher Sparky) | 9 (+2) | 14.984 | +4.412 | 1.340 (10) |
 
-**Guessland:** Alle drei gewerteten Videos mit fehlendem Land sind stark, das vierte hat nach 15 Stunden schon 1.416.
-**History Royale:** deutlich weniger als am Vortag (+1.644). Die vier neuesten Videos stehen bei 164, 363, 87 und 82, quer durch drei Formate, auch bei sonst starken. Das spricht eher für schwache Ausspielung als für das Format, darum wird deswegen nichts gestrichen. Morgen weiter beobachten.
+**Achtung, Kanalzähler hinken hinterher:** Die Summe der einzelnen öffentlichen Videos liegt überall höher (Guessland 82.125, Map Lies 57.552, History Royale 12.659, Block Hits 17.951). Die Tageswerte sind darum nur grob.
+**History Royale:** +40 heißt nicht „keine Aufrufe“. Allein „Legends obstacle course 7“ hat nach 21 Stunden 808, „New Year's Arena“ nach 15 Stunden 285. Die Ausspielung bleibt aber wechselhaft: Die Videos vom 29. und 30.12. stehen bei 427, 165, 140 und 113, quer durch vier Formate. Kein Format deswegen gestrichen.
 
 GOAT Vault gehört nicht zu den abgefragten Konten und fehlt daher hier.
 
@@ -22,23 +22,23 @@ GOAT Vault gehört nicht zu den abgefragten Konten und fehlt daher hier.
 
 | Video | Aufrufe | Alter | Vermuteter Grund |
 |---|---|---|---|
-| Map Lies: 7 countries fit inside Africa | 5.852 | 14,4 Tage | Vermutung: klare Zählfrage, wird mehrfach angesehen (106 %). Ausgelaufen |
-| Guessland: One country vanished. Can you name it? | 3.690 | 2,6 Tage | Vermutung: Ereignis statt Frage im Titel, man sucht sofort mit (95 % angesehen) |
-| Guessland: Your world map is lying to you | 2.587 | 12,9 Tage | Vermutung: überraschende Behauptung im Titel (92 % angesehen). Ausgelaufen |
+| Map Lies: 7 countries fit inside Africa | 5.853 | 15,4 Tage | Vermutung: klare Zählfrage, wird mehrfach angesehen (106 %). Ausgelaufen |
+| Guessland: One country vanished. Can you name it? | 3.701 | 3,6 Tage | Vermutung: Ereignis statt Frage im Titel, man sucht sofort mit (94 % angesehen). Ausgelaufen |
+| Guessland: A country is missing and level 3 is brutal | 2.801 | 1,6 Tage | Vermutung: fehlendes Land plus Ansage, dass Level 3 schwer wird (neu in den Top 3) |
 
-Knapp dahinter: Guessland „3 holes in the map“ 2.124, „Only the border is showing“ 2.089, „Which country is missing“ 2.076, Block Hits „BAILE INoLVIDABLE“ 2.069.
+Knapp dahinter: Guessland „Your world map is lying to you“ 2.588, „3 holes in the map“ 2.157, „Only the border is showing“ 2.108, Block Hits „BAILE INoLVIDABLE“ 2.100.
 
 ## Die 3 schwächsten
 
-Nur Guessland und Map Lies, weil bei History Royale viele ältere Videos kaum ausgespielt wurden.
+Nur Guessland und Map Lies, weil bei History Royale viele ältere Videos kaum ausgespielt wurden. Ohne das doppelt veröffentlichte Zoom-Video (17).
 
 | Video | Aufrufe | Alter | Vermuteter Grund |
 |---|---|---|---|
-| Guessland: Who said it? (Sprecher-Reel) | 16 | 8,7 Tage | Vermutung: kaum ausgespielt; Zitate passen wenig zum Länderquiz |
-| Guessland: 3 markets, 3 countries (Sprecher-Reel) | 18 | 1,7 Tage | Vermutung: wie alle Sprecher-Reels kaum ausgespielt (neu) |
-| Guessland: What if we keep polluting like this? | 19 | 4,5 Tage | Vermutung: ernstes Thema ohne Aufgabe zum Mitraten (27 % angesehen) |
+| Guessland: 793, 218 BC, 1492 (Sprecher-Reel) | 9 | 1,7 Tage | Vermutung: wie alle Sprecher-Reels kaum ausgespielt; Jahreszahlen passen wenig zum Länderquiz (neu) |
+| Guessland: Who said it? (Sprecher-Reel) | 16 | 9,7 Tage | Vermutung: kaum ausgespielt; Zitate passen wenig zum Länderquiz |
+| Guessland: What if we keep polluting like this? | 21 | 5,5 Tage | Vermutung: ernstes Thema ohne Aufgabe zum Mitraten (25 % angesehen) |
 
-Bei Map Lies am schwächsten: „Australia vs USA“ 25 und „A whole country fits inside South Africa“ 179 (43 % angesehen).
+Gleichauf mit 21: „A giant straw goat for Christmas?“. Bei Map Lies am schwächsten: „Australia vs USA“ 25, „A whole country fits inside South Africa“ 179 und „Closest to the equator“ 291.
 
 ## Formate
 
@@ -46,48 +46,48 @@ Bei Map Lies am schwächsten: „Australia vs USA“ 25 und „A whole country f
 
 | Kanal | Format | Videos | Median Aufrufe | Zum Median | Angesehen | Urteil |
 |---|---|---|---|---|---|---|
-| Guessland | Missing m | 3 | 2.124 | 3,91 | 90 % (2) | **mehr davon** (neu: 3.690, 2.124 und 2.076, alle 3 stark) |
-| Guessland | Falsche Flagge (Suchbild) | 3 | 1.292 | 1,28 | 92 % | **mehr davon** |
-| Guessland | Zoom z | 3 | 1.161 | 1,23 | 80 % (1) | weiter testen, Tendenz gut (2.089, 1.161, 947) |
-| Guessland | Arena und Turnier | 11 | 1.170 | 1,19 | 75 % | weiter testen, zuverlässig |
-| Guessland | Größe / Karte lügt (g) | 5 | 1.092 | 1,08 | 86 % (4) | weiter testen (2.587 bis 414) |
-| Guessland | Hindernislauf | 7 | 1.048 | 1,33 | 66 % | weiter testen |
-| Guessland | Eroberung | 6 | 1.060 | 1,22 | 59 % | weiter testen (Aufrufe gut, weniger angesehen) |
-| Guessland | Emoji-Rätsel | 6 | 957 | 0,97 | 71 % | weiter testen |
-| Guessland | Ball im Umriss | 5 | 290 | 0,52 | 60 % | **weniger** (2 von 5 klar schwach) |
-| Guessland | What if | 3 | 25 | 0,04 | 34 % | **weglassen** (alle 3 klar schwach, das vierte steht nach 13 Stunden bei 12) |
-| Guessland | Weihnachtsfrage | 3 | 108 | 0,26 | 56 % | **weglassen** (Anlass vorbei) |
-| Guessland | Sprecher-Reel | 11 | 42 | 0,05 | 57 % (10) | klar schwach, nur notiert (Wunschformat) |
-| Guessland | Change ONE color | 2 | 1.414 | 4,21 | 68 % | noch offen, vielversprechend |
-| Guessland | Drei größte Länder weg (h) | 1 | 1.167 | 4,02 | 79 % | noch offen, vielversprechend |
-| Guessland | Hauptstadt (5 Hauptstädte) | 1 | 1.010 | 1,05 | 53 % | noch offen |
-| Guessland | Rennen (Napoleon) | 1 | 1.293 | 0,97 | 53 % | noch offen |
-| Guessland | Stadt in 0,1 / 2 Sekunden | 2 | 1.095 | 0,88 | 66 % | noch offen |
+| Guessland | Missing m | 4 | 2.479 | 3,13 | 87 % (3) | **mehr davon** (alle 4 stark: 3.701, 2.801, 2.157, 2.087) |
+| Guessland | Zoom z | 4 | 1.612 | 1,59 | 84 % (3) | **mehr davon** (neu: 2.108, 2.058, 1.165, 985) |
+| Guessland | Falsche Flagge (Suchbild) | 3 | 1.292 | 1,27 | 92 % | **mehr davon** (das vierte 1.576 nach 17 Stunden) |
+| Guessland | Größe / Karte lügt (g) | 6 | 1.215 | 1,24 | 84 % (5) | weiter testen, Tendenz gut (2.588 bis 418) |
+| Guessland | Hindernislauf | 7 | 1.053 | 1,22 | 65 % | weiter testen |
+| Guessland | Eroberung | 6 | 1.061 | 1,20 | 59 % | weiter testen (Aufrufe gut, weniger angesehen) |
+| Guessland | Arena und Turnier | 11 | 1.170 | 1,11 | 75 % | weiter testen, zuverlässig |
+| Guessland | Emoji-Rätsel | 6 | 957 | 0,99 | 71 % | weiter testen |
+| Guessland | Eine Berührung | 3 | 476 | 0,55 | 67 % (2) | **weniger** (neu: 572, 476, 61; nur 1 von 3 klar schwach) |
+| Guessland | Ball im Umriss | 5 | 290 | 0,55 | 60 % | **weniger** (2 von 5 klar schwach) |
+| Guessland | What if | 4 | 40 | 0,05 | 34 % (3) | **weglassen** (alle 4 klar schwach) |
+| Guessland | Weihnachtsfrage | 3 | 109 | 0,27 | 56 % | **weglassen** (Anlass vorbei) |
+| Guessland | Sprecher-Reel | 12 | 46 | 0,05 | 59 % (11) | klar schwach (alle 12), nur notiert (Wunschformat) |
+| Guessland | Change ONE color | 2 | 1.418 | 3,53 | 68 % | noch offen, vielversprechend (drittes heute 16:00) |
+| Guessland | Drei größte Länder weg (h) | 1 | 1.168 | 3,43 | 79 % | noch offen, vielversprechend |
+| Guessland | Hauptstadt (5 Hauptstädte) | 1 | 1.010 | 1,04 | 53 % | noch offen |
+| Guessland | Rennen (Napoleon) | 1 | 1.293 | 0,99 | 53 % | noch offen |
+| Guessland | Stadt in 0,1 / 2 Sekunden | 2 | 1.095 | 0,92 | 66 % | noch offen |
 | Guessland | Musikrennen | 1 | 1.030 | 0,80 | 74 % | noch offen |
-| Guessland | Eine Berührung | 2 | 262 | 0,27 | 64 % | noch offen, Tendenz schwach (467 und 57, das dritte 332 nach 21 Stunden) |
-| Guessland | Umriss erkennen | 1 | 144 | 0,26 | 65 % | noch offen, Tendenz schwach |
-| Map Lies | fit inside | 13 | 1.298 | 1,11 | 76 % (11) | **mehr davon** (1 von 13 schwach: Südafrika, ohne Zahl im Titel) |
-| Map Lies | True size, Größenvergleich (s) | 21 | 1.101 | 0,99 | 77 % (19) | weiter testen (2 von 21 schwach) |
+| Guessland | Umriss erkennen | 1 | 145 | 0,34 | 65 % | noch offen, Tendenz schwach |
+| Map Lies | fit inside | 13 | 1.298 | 1,10 | 75 % | **mehr davon** (1 von 13 schwach: Südafrika, ohne Zahl im Titel) |
+| Map Lies | True size, Größenvergleich (s) | 23 | 1.101 | 1,00 | 76 % (21) | weiter testen (2 von 23 schwach; „Saudi Arabia on top of France“ stark mit 1.588) |
 | Map Lies | Kartenfrage | 3 | 1.208 | 1,00 | 64 % | weiter testen |
-| Map Lies | Farther north/west | 4 | 1.086 | 0,99 | 67 % | weiter testen („Tokyo or Los Angeles“ 1.349 nach 21 Stunden) |
-| History Royale | Eroberung | 8 | 670 | 3,61 | 62 % (7) | **mehr davon** (vier um 1.000 oder darüber; die zwei neuesten nur 363 und 87) |
-| History Royale | Arena | 6 | 284 | 1,53 | 69 % (5) | weiter testen, Tendenz gut („Last legend standing“ 1.024) |
-| History Royale | Hindernislauf | 7 | 76 | 0,98 | 58 % (5) | weiter testen (1.037 und 995 vom 27.12., ältere kaum ausgespielt) |
-| History Royale | Quiz (Zeitstrahl) | 5 | 62 | 1,63 | 75 % | weiter testen („Was Van Gogh alive …“ 704) |
+| Map Lies | Farther north/west | 6 | 1.087 | 0,99 | 67 % (4) | weiter testen („Tokyo or Los Angeles“ 1.373; Äquator-Frage mit 3 Städten nur 291) |
+| History Royale | Eroberung | 9 | 427 | 1,91 | 62 % (8) | **mehr davon** (vier um 1.000 oder darüber; die zwei neuesten nur 427 und 140) |
+| History Royale | Quiz (Zeitstrahl) | 5 | 62 | 1,24 | 75 % | weiter testen (nur „Was Van Gogh alive …“ mit 706 läuft) |
+| History Royale | Arena | 6 | 285 | 1,20 | 68 % | weiter testen („Last legend standing“ 1.026) |
+| History Royale | Hindernislauf | 8 | 95 | 0,86 | 58 % (5) | weiter testen (1.039 und 996 vom 27.12., das neueste 808 nach 21 Stunden) |
 | History Royale | Geschichte erzählt | 5 | 5 | außer Wertung | 42 % (4) | weiter testen, alle aus der Zeit ohne Ausspielung |
-| History Royale | How X lived | 3 | 17 | 0,10 | 55 % | **weglassen** (wie bisher) |
-| History Royale | Welches Jahr? | 2 | 10 | 0,02 | 47 % | noch offen, Tendenz klar schwach (2 und 17) |
-| History Royale | 24 hours in … | 1 | 164 | 0,35 | fehlt noch | noch offen, Tendenz schwach |
+| History Royale | How X lived | 3 | 20 | 0,13 | 55 % | **weglassen** (wie bisher) |
+| History Royale | Welches Jahr? | 2 | 11 | 0,04 | 45 % | noch offen, Tendenz klar schwach (19 und 3) |
+| History Royale | 24 hours in … | 1 | 165 | 0,56 | 101 % | noch offen |
 
 Die Verhältnisse der Guessland-Videos vom 24. bis 29.12. und aller History-Royale-Videos wirken hoch, weil viele gleich alte Videos sehr schwach sind. Dort zählen eher die Aufrufe.
 
-**Unter 24 Stunden, noch nicht gewertet:** Guessland: „A country is missing and level 3 is brutal“ 1.416 nach 15 Stunden, „UK or Vietnam“ 905 nach 9, „Sweden was easy“ 761 nach 3, „USA vs Canada vs Australia“ (Berührung) 332 nach 21, „What if Africa …“ 12 nach 13, Sprecher-Reel „793, 218 BC, 1492“ 4 nach 17. Map Lies: „Tokyo or Los Angeles“ 1.349 nach 21, „Africa's biggest country“ 979 nach 15, „Closest to the equator“ 237 nach 12, „Saudi Arabia“ 221 nach 3. History Royale: „Napoleon vs Shakespeare …“ 87 nach 21, „Race Through Time“ 82 nach 15.
+**Unter 24 Stunden, noch nicht gewertet:** Guessland: „Which country did I delete“ 2.039 nach 21 Stunden, „one flag here is WRONG“ 1.576 nach 17, „Germany or Zambia“ 1.303 nach 15, „This border belongs to …“ 514 nach 9, „Find the missing country“ 390 nach 3. Map Lies: „7 countries fit inside Mexico“ 1.150 nach 21, „8 countries fit inside Algeria“ 894 nach 15, „Sydney or Auckland“ 444 nach 12, „Peru vs France“ 92 nach 3. History Royale: „Legends obstacle course 7“ 808 nach 21, „New Year's Arena“ 285 nach 15.
 Noch ohne gewertetes Video: Hauptstadt k, Flagge f, Which is older, Who am I.
 
-**Uhrzeit (Wien, ohne Sprecher-Reels):** Guessland 12:00 (1,20), 18:00 (1,13), 6:00 (1,05) und 0:00 (1,00) nah beieinander. 15:00 (2,17, 5 Videos) und 20:00 (0,04, 3 Videos) spiegeln eher das Format. Map Lies 6:00 und 18:00 je 1,00, 12:00 1,07 (5 Videos), 21:00 nur 0,85 (7 Videos). Ob das an der Uhrzeit oder an der Machart liegt, ist offen, weil um 21:00 eine eigene Videoreihe läuft.
-**Titel:** „One country vanished“ (Ereignis, 3.690) bleibt klar vor „3 holes in the map“ (2.124) und „Which country is missing“ (2.076). „What if“, „How … REALLY lived“ und „What YEAR is it?“ ziehen nicht.
+**Uhrzeit (Wien, ohne Sprecher-Reels):** Guessland 18:00 (1,19), 12:00 (1,10), 0:00 (1,03) und 6:00 (1,00) nah beieinander. 15:00 (1,72, 5 Videos) und 20:00 (0,05, 4 Videos, alle „What if“) spiegeln eher das Format. Map Lies 12:00 1,15 (6 Videos), 6:00 und 18:00 je 1,00, 21:00 nur 0,82 (8 Videos). Ob das an der Uhrzeit oder an der Machart liegt, ist offen, weil um 21:00 eine eigene Videoreihe läuft.
+**Titel:** Beim fehlenden Land ziehen Ereignis („One country vanished“, 3.701) und Ansage („level 3 is brutal“, 2.801) besser als die reine Frage („Which country is missing“, 2.087). „What if“, „How … REALLY lived“ und „What YEAR is it?“ ziehen nicht.
 
-**Instagram:** Map Lies „Rome or New York: which is farther north?“ 1.355 in knapp einem Tag, das bisher beste der letzten Tage dort (sonst 114 bis 158). Guessland „How fast can you name this country?“ 393, Sprecher-Reels 40 und 77. History Royale „Last legend standing“ 148 und „The Death Drop“ 141, „24 hours in Ancient Rome“ nur 1.
+**Instagram (seit 30.12.):** Map Lies „Rome or New York“ 1.356 bleibt das beste, „Tokyo or Los Angeles“ nur 134. Guessland „How fast can you name this country?“ 498, „Germany or Zambia“ 408 nach gut 14 Stunden, „What if Africa …“ 213, Sprecher-Reel 60. History Royale „Last legend standing“ 148, „Who rules the world?“ 133, „New Year's Arena“ 108.
 
 ## Block Hits
 
@@ -95,38 +95,43 @@ Gezählt werden nur die Song-Videos („If … was a 3D cartoon“), nicht die a
 
 | Song | Künstler | Duett | Start (Wien) | Aufrufe | Alter | Likes |
 |---|---|---|---|---|---|---|
-| BAILE INoLVIDABLE | Bad Bunny | nein | 28.12., 21:00 | 2.069 | 60 Stunden | 20 |
-| DÁKITI | Bad Bunny & Jhayco | ja | 29.12., 18:00 | 1.705 | 39 Stunden | 17 |
-| Locked Out of Heaven | Bruno Mars | nein | 30.12., 1:00 | 1.330 | 32 Stunden | 8 |
-| Headlines | Drake | nein | 27.12., 20:00 | 1.302 | 85 Stunden | 19 |
-| Stronger | Kanye West | nein | 28.12., 18:00 | 1.299 | 63 Stunden | 12 |
-| California Love | 2Pac | nein | 29.12., 1:00 | 1.278 | 56 Stunden | 16 |
-| Chicago Freestyle | Drake & Giveon | ja | 29.12., 21:00 | 1.063 | 36 Stunden | 13 |
-| DtMF | Bad Bunny | nein | 30.12., 21:00 | 1.198 | 12 Stunden (noch nicht gewertet) | 15 |
-| Homecoming | Kanye West | nein | 31.12., 1:00 | 1.002 | 8 Stunden (noch nicht gewertet) | 12 |
-| Started From the Bottom | Drake | nein | 30.12., 18:00 | 998 | 15 Stunden (noch nicht gewertet) | 9 |
+| BAILE INoLVIDABLE | Bad Bunny | nein | 28.12., 21:00 | 2.100 | 84 Stunden | 20 |
+| DÁKITI | Bad Bunny & Jhayco | ja | 29.12., 18:00 | 1.798 | 63 Stunden | 19 |
+| Locked Out of Heaven | Bruno Mars | nein | 30.12., 1:00 | 1.481 | 56 Stunden | 9 |
+| DtMF | Bad Bunny | nein | 30.12., 21:00 | 1.357 | 36 Stunden | 21 |
+| Homecoming | Kanye West | nein | 31.12., 1:00 | 1.351 | 32 Stunden | 17 |
+| California Love | 2Pac | nein | 29.12., 1:00 | 1.329 | 80 Stunden | 16 |
+| Stronger | Kanye West | nein | 28.12., 18:00 | 1.307 | 87 Stunden | 12 |
+| Headlines | Drake | nein | 27.12., 20:00 | 1.306 | 109 Stunden | 19 |
+| Chicago Freestyle | Drake & Giveon | ja | 29.12., 21:00 | 1.283 | 60 Stunden | 14 |
+| Started From the Bottom | Drake | nein | 30.12., 18:00 | 1.009 | 39 Stunden | 13 |
+| One Dance | Drake | nein | 31.12., 18:00 | 1.308 | 15 Stunden (noch nicht gewertet) | 9 |
+| MIA | Bad Bunny & Drake | ja | 1.1., 1:00 | 1.257 | 8 Stunden (noch nicht gewertet) | 7 |
+| 24K Magic | Bruno Mars | nein | 31.12., 21:00 | 1.065 | 12 Stunden (noch nicht gewertet) | 12 |
 
-- Bester Song: „BAILE INoLVIDABLE“ (1,59-fach, erstmals „stark“).
-- Bester Künstler: noch offen (erst 2 gewertete Videos je Künstler). Tendenz Bad Bunny mit den zwei höchsten Werten; „DtMF“ zählt ab morgen als drittes.
-- Beste Uhrzeit, Duett oder nicht: noch offen (höchstens 2 gewertete Videos je Gruppe).
-- Angesehener Anteil (nur ab 100 ausgewerteten Aufrufen): „Headlines“ 61 %, „Stronger“ 56 %, „BAILE INoLVIDABLE“ 54 %, „California Love“ 45 %.
-- Empfehlung für die nächsten Songs: noch offen, Reihenfolge lassen. Täglich ein Bad-Bunny-Video passt zur Tendenz.
+- Bester Song: „BAILE INoLVIDABLE“ (1,58-fach, als einziger „stark“).
+- Bester Künstler: Bad Bunny (3 Videos, Median 1.798, 1,33-fach). Drake 3 Videos, Median 1.283, 0,95-fach. Kanye West, Bruno Mars und 2Pac noch offen (höchstens 2).
+- Beste Uhrzeit: kein Unterschied erkennbar (18:00 0,98-fach, 21:00 1,00, 1:00 1,00, je 3 Videos).
+- Duett oder nicht: noch offen (2 gewertete Duette: 1.798 und 1.283).
+- Angesehener Anteil (nur ab 100 ausgewerteten Aufrufen): „Chicago Freestyle“ 77 %, „Headlines“ 61 %, „DÁKITI“ 58 %, „Stronger“ 56 %, „BAILE INoLVIDABLE“ 55 %, „Locked Out of Heaven“ 46 %, „California Love“ 43 %.
+- Empfehlung für die nächsten Songs: weiter täglich ein Bad-Bunny-Video, Uhrzeit egal. Bei Drake bekannte Mitsing-Songs wie „One Dance“ vor Aufstiegsgeschichten wie „Started From the Bottom“ (Vermutung, erst ein Tag Daten).
 
 ## Regeln für die nächsten Videos
 
-1. Guessland: fehlendes Land ist jetzt das stärkste Format. Mehr davon, mit einem Ereignis im Titel („One country vanished“), dazu falsche Flagge, Farbe tauschen und Zoom. Keine neuen „What if“, wenige Ball-Videos, vorerst keine neuen „One touch and you switch“.
-2. Map Lies: „fit inside“ bleibt vorn, immer mit der Zahl im Titel („8 countries fit inside …“). Etwa jedes zweite Video, erstes Land fällt sofort. Nicht zwei direkt hintereinander.
-3. History Royale: Eroberung und Arena bevorzugen, dazu Hindernislauf und Zeitvergleiche wie „Was Van Gogh alive when …“. Keine neuen „How X lived“, vorerst keine weiteren „What YEAR is it?“.
+1. Guessland: fehlendes Land, Zoom, falsche Flagge und Farbe tauschen zuerst. Im Titel ein Ereignis oder „level 3 is brutal“, keine bloße Frage. Keine neuen „What if“, wenige Ball- und „One touch“-Videos.
+2. Map Lies: „fit inside“ bleibt vorn, immer mit der Zahl im Titel („8 countries fit inside …“). Bei „farther north“ zwei bekannte Städte gegeneinander, nicht drei.
+3. History Royale: Eroberung, Arena und Hindernislauf bevorzugen, davon möglichst täglich eines. Ab heute stehen dort fast nur Quizfolgen an, deren Zahlen die nächsten Tage genau ansehen. Keine neuen „How X lived“, vorerst kein „What YEAR is it?“.
 
 ## Angewendet
 
-- Keine Tausche in der Warteschlange. Einziger offener Eintrag eines „weglassen“-Formats ist „What if you walked around the whole equator?“ (1.1., 20:00): inzwischen auf YouTube, darum nicht angefasst.
-- Upload-Stand (nach Titeln): Von den künftigen Einträgen bei Guessland, Map Lies und History Royale fehlen auf YouTube nur drei, alle Map Lies um 21:00: „UK vs Romania“ (1.1.), „Montréal or Venice“ (2.1.) und „Rotated island quiz“ (3.1.).
-- Sprecher-Reel um 16:00: hier nichts geändert. PLAN.md nennt seit 30.12. nur noch sonntags, der Auftrag dieser Auswertung noch täglich.
-- Doppelte Videos, nichts geändert: „How fast can you name this country?“ (Guessland) ist zweimal öffentlich, 947 und 4 Aufrufe; gewertet wird nur das erste. Doppelt privat: „Can you beat level 3 of the zoom quiz?“ (Guessland, 1.1.). Öffentlich und zusätzlich privat: „Saudi Arabia on top of France“ (Map Lies), „Caesar vs Cleopatra …“ und „Legends obstacle course 3“ (History Royale).
+- Keine Tausche in der Warteschlange. Einziger geplanter Eintrag eines „weglassen“-Formats ist „What if you walked around the whole equator?“ (heute, 20:00): schon auf YouTube, darum nicht angefasst.
+- Upload-Stand (nach Titeln): Von den künftigen Einträgen bei Guessland, Map Lies und History Royale fehlen auf YouTube nur vier, alle Map Lies um 21:00: „Montréal or Venice“ (2.1.), „Rotated island quiz“ (3.1.), „Madrid or Edinburgh“ (4.1.) und „2 countries hide in this one shape“ (5.1.).
+- Sprecher-Reel um 16:00: hier nichts geändert. PLAN.md nennt seit 30.12. nur noch sonntags, der Auftrag dieser Auswertung noch täglich. In der Warteschlange hatte der 31.12. keines und auch heute steht keines, das nächste kommt am 2.1.
+- Doppelte Videos, nichts geändert: „How fast can you name this country?“ (Guessland) ist zweimal öffentlich, 985 und 17 Aufrufe; gewertet wird nur das erste. Doppelt privat: „Can you beat level 3 of the zoom quiz?“ (Guessland, heute 12:00), könnte also doppelt erscheinen. Öffentlich und zusätzlich privat: „Saudi Arabia on top of France“ (Map Lies), „Caesar vs Cleopatra …“ und „Legends obstacle course 3“ (History Royale).
 
 ## Verlauf
 
+- 01.01.2027: Guessland +9.913 (Zähler holt vermutlich nach), Map Lies +3.963, History Royale +40 (Zähler hinkt, neue Videos 808 und 285), Block Hits +4.412 (13 Songs online). „Zoom z“ neu auf „mehr davon“, „Eine Berührung“ auf „weniger“, Bad Bunny bester Künstler. 0 Tausche. Über 10.000 Aufrufe: keines. YouTube-Daten erst nach 9:00 Uhr (Windsor-Tageskontingent).
 - 31.12.2026: Guessland +4.929, Map Lies +4.348, History Royale +315 (neue Videos schwach ausgespielt), Block Hits +4.239 (zehn Songs online). „Missing m“ neu auf „mehr davon“ (alle 3 stark). 0 Tausche. Über 10.000 Aufrufe: keines. YouTube-Daten vollständig erst nach 9:00 Uhr (Windsor-Tageskontingent).
 - 30.12.2026: Guessland +6.815, Map Lies +3.594, History Royale +1.644, Block Hits +4.237 (sieben Songs online). „One country vanished“ neu auf Platz 2 (3.510), „What if“ neu auf „weglassen“. 0 Tausche. Über 10.000 Aufrufe: keines. YouTube-Daten erst nach 9:00 Uhr (Windsor-Tageskontingent).
 - 29.12.2026: Guessland +4.257, Map Lies +4.048, History Royale +1.777, Block Hits +1.226 (vier Songs online). Missing m startet sehr stark (1.864 und 2.022), Ball von „weglassen“ auf „weniger“ korrigiert. 0 Tausche, alles Geplante schon hochgeladen. Über 10.000 Aufrufe: keines. YouTube-Daten erst nach 9:00 Uhr (Windsor-Tageskontingent).
