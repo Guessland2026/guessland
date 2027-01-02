@@ -111,26 +111,31 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 | Stop the counter (siehe „Wochenentscheidung“) | Map Lies | offen | 7 Tage nach Start | noch nicht gebaut |
 | Who is still alive? (siehe „Wochenentscheidung“) | History Royale | offen | 7 Tage nach Start | noch nicht gebaut |
 | Sinnlose Duelle „Can X defend Y?“ | History Royale | offen | 7 Tage nach Start | 3 Ideen, noch nicht gebaut |
-| „Nobody asked for this“: beliebter Song, komplett random, stumm gebaut, Song am Handy | Guessland, Map Lies, History Royale, GravityCheck3D | offen | 7 Tage nach Start | 4 Ideen, noch nicht gebaut |
+| „You're so cooked“, Hype-Song, Song am Handy | Guessland, Map Lies, History Royale, GravityCheck3D | offen | 7 Tage nach Start | Runde 1 mit 4 Ideen, noch nicht gebaut |
 | Mit Stimme: Erklärvideos (stimme/plan.json) | Guessland | 6.1. | 13.1., spätestens 20.1. | 3 geplant (6.1., 8.1., 10.1., jeweils 20:00) |
 | Mit Stimme: „Your map hides this“ (stimme/plan.json) | Map Lies | 8.1. | 15.1., spätestens 22.1. | 3 geplant (8.1., 10.1., 12.1., jeweils 20:00) |
 | Mit Stimme: Erklärvideos (stimme/plan.json) | History Royale | 5.1. | 12.1., spätestens 19.1. | 3 geplant (5.1., 7.1., 9.1., jeweils 20:00) |
 
-### Videos mit sehr beliebten Songs testen (Auftrag von Adrian, 2.1.2027: Videos, bei denen ein sehr beliebter Song wie „Voyage voyage“ läuft und das Bild genau dazu passt)
-- **Ablauf wie bei Block Hits:** Claude baut das Video stumm, Adrian legt am Handy in der YouTube-App über „Sound hinzufügen“ den Originalsong darüber und lädt es privat hoch. Nie den Originalsong in eine Datei, ins Repo oder in die Warteschlange legen: außerhalb der YouTube-Musikauswahl drohen Ansprüche und Sperren. Nicht über die normalen Upload-Aufgaben hochladen.
-- **Erst 4 Probevideos, je Kanal eines** (Guessland, Map Lies, History Royale, GravityCheck3D; 15 bis 29 Sekunden, ohne Stimme, Schnitte auf den Takt), danach Urteil nach den Regeln oben. **Adrian, 2.1.2027: Die Videos müssen komplett random sein** (Brainrot: absurd, todernst inszeniert, alle 1 bis 2 Sekunden eine neue unerwartete Wendung, keine Erklärung, kein Quiz). Nur das Grundthema des Kanals bleibt erkennbar.
-- **Immer dieselbe Hook und derselbe Aufbau (Adrian, 2.1.2027), auf allen Kanälen gleich:** Sekunde 0 bis 1,5: die Hauptfigur starrt regungslos in die Kamera, schneller Zoom ins Gesicht, oben weiß „NOBODY ASKED“, darunter groß und gelb „FOR THIS“. Dann auf den ersten Taktschlag bricht der Unsinn los und wird mit jedem Schnitt übertriebener. Letzte Sekunde: dieselbe Figur starrt wieder in die Kamera wie am Anfang, damit das Video nahtlos von vorne läuft. Titel immer „Nobody asked for <Unsinn> <Emoji> #shorts“.
-  1. Guessland, „Voyage voyage“ (Desireless): eine Kuh mit Sonnenbrille fliegt auf einem Staubsauger um die Welt und landet an immer unpassenderen Orten.
-  2. History Royale, „Viva la Vida“ (Coldplay): Napoleon wird im Supermarkt zum Kaiser des Klopapiers gekrönt und verliert sein Reich an eine Gans.
-  3. Map Lies, „Around the World“ (Daft Punk): der Stiefel Italien steht auf, kickt Sizilien um die Erde, andere Länder machen mit.
-  4. GravityCheck3D, „Blue (Da Ba Dee)“ (Eiffel 65): Testpilot Newt tanzt mit einem Kühlschrank auf dem Mond, eine riesige Badeente geht auf.
-- Vor dem Bauen prüfen, ob der Song gerade wirklich viel genutzt wird. Adrian bestätigt beim Hochladen, dass er in der App auswählbar ist, sonst Ersatzsong. Kein Songtext im Bild, im Titel oder in der Beschreibung.
-- Adrian immer den Song-Ausschnitt in Minuten und Sekunden schreiben. Diese Videos zählen nicht zu den täglich nötigen Videos, damit nichts ausfällt, wenn er nicht dazukommt.
+### Hype-Videos mit beliebtem Song (Auftrag von Adrian, 2.1.2027: komplett random, immer dieselbe Hook, immer mit dem Hype mitgehen; Guessland, Map Lies, History Royale, GravityCheck3D)
+- **Hype-Regel:** Vor jeder Runde nachsehen, welcher Song und welches Meme gerade laufen: charts.youtube.com/charts/TopShortsSongs/us/daily und /global/daily (offizielle Liste der in Shorts meistgenutzten Songs), tokchart.com, dazu 2 bis 3 aktuelle Videos mit dem Song Bild für Bild ansehen. Song und Erzählmuster gehören zusammen. Läuft ein Trend aus, sofort wechseln.
+- **Ein Song pro Runde für alle vier Kanäle**, damit Adrian wenig Arbeit hat. Die Geschichten sind auf jedem Kanal andere, kein Video zweimal.
+- **Stand 2.1.2027:** passendster Hype ist „Voyage Voyage (Electro Edit)“ von Desireless, DJ Allan Back, DJ WS (erschienen 20.11.2026; TikTok rund 292.100 Videos, 16.400 neue am 31.12., tokchart.com) mit dem Meme „You're so geeked …“: kurze 3D-Zeichentrick-Geschichten in Du-Form. In den beiden YouTube-Listen (31.12.) ist der Song nicht unter den ersten 50. Kandidaten für die nächsten Runden: My Ordinary Life (Sped Up, Platz 1 USA), No Scrubs (Platz 5 USA), Circle Bug Dance (Hardtekk, Platz 7 USA), Boom Clap (Platz 9 weltweit).
+- **Aufbau der Vorbilder** (ein Beispiel von @Geekedzeke, 48 Sekunden, 22.808 Aufrufe nach 2 Tagen, 12 Standbilder): runde 3D-Spielzeugfigur mit halb geschlossenen Augen, ernster Erzähler in Du-Form, Untertitel mit 1 bis 2 Wörtern, ein Satz als Running Gag, jede Szene macht es schlimmer, Wechsel zwischen Gesicht ganz nah und Totale, überraschender Schluss.
+- **Besser machen:** 22 bis 32 Sekunden, Bild 1 zeigt schon den absurdesten Moment, die Geschichte folgt EINEM Missverständnis, Schluss springt nahtlos zum Anfang, jede Figur gehört fest zu ihrem Kanal und kommt wieder.
+- **Feste Hook, überall gleich:** Erzähler „You're so cooked that …“, oben weiß „YOU'RE SO“, darunter groß und gelb „COOKED“, Gesicht der Figur ganz nah mit müden Augen. „Cooked“ heißt hier übermüdet und völlig durch den Wind. **Keine Drogen, kein Alkohol, kein „geeked“, keine Schimpfwörter.** Titel: „You're so cooked that … <Emoji> #shorts“.
+- **Ton:** Kokoro-Stimme trocken und ernst, in der Datei nur die Stimme. Adrian legt den Song leise darunter (einzige Ausnahme von „nie Musik unter der Stimme“).
+- **Runde 1:**
+  1. Guessland, der Waschbär: will nach Australien und landet in Austria. Running Gag „G'day mate.“ Alle zeigen ihm Kühe, er sucht den Beutel. Schluss: eine Kuh hüpft.
+  2. Map Lies, der Stiefel Italien: geht spazieren und vergisst Sizilien. Running Gag „Did I forget something?“ Schluss: Sizilien kommt allein nach Hause und ist sauer.
+  3. History Royale, Napoleon: hält die Tiefkühlabteilung für Russland und erobert sie. Running Gag „I have a plan.“ Schluss: verliert gegen die Selbstbedienungskasse.
+  4. GravityCheck3D, Newt: fliegt zum Mond, weil der Kühlschrank leer ist. Running Gag „It's made of cheese.“ Schluss: der Mond hat eine Bissspur.
+- **Ablauf:** Claude baut das Video mit Stimme, ohne Song. Adrian fügt den Song am Handy in der YouTube-App hinzu und lädt es hoch. Nie den Originalsong in eine Datei, ins Repo oder in die Warteschlange legen. Höchstens 60 Sekunden. Kein Songtext. Diese Videos zählen nicht zu den täglich nötigen.
+- **Übersicht:** Dateiname „<Nummer> <Kanal>.mp4“, dieselben Nummern wie auf Adrians Seite „Song-Uploads“ (Artifact). Die Seite nach jeder Runde aktualisieren.
 
 ### Sinnlose Duelle im Brainrot-Stil (Auftrag von Adrian, 2.1.2027, Kanal History Royale)
 - **Prinzip:** völlig absurde Frage, todernst erzählt wie eine epische Schlacht. Hook immer „Can <Figur> defend <Unsinn>?“ bzw. „Can <Figur> beat <Unsinn>?“. Groß und dramatisch inszeniert, 2 bis 3 Runden, jede übertriebener, am Ende ein unerwarteter Sieger. 12 bis 20 Sekunden.
 - **Erste 3 Folgen:** 1. Can Napoleon defend 3,000 rabbits? · 2. Can Julius Caesar save THIS penalty? (Schütze ist ein Katapult) · 3. Can Genghis Khan beat a self-checkout?
-- Ernste Kokoro-Stimme ohne Musik darunter, oder stumm gebaut mit beliebtem Song (dann wie im Abschnitt „Videos mit sehr beliebten Songs“). Als klaren Spaß erkennbar, keine erfundenen Zahlen als Fakten.
+- Ernste Kokoro-Stimme ohne Musik darunter, oder stumm gebaut mit beliebtem Song (dann wie im Abschnitt „Hype-Videos mit beliebtem Song“). Als klaren Spaß erkennbar, keine erfundenen Zahlen als Fakten.
 - **Nicht verwenden:** Hitler und andere Verantwortliche für Massenmorde der jüngeren Geschichte, Opfer, Kriege der Gegenwart, lebende Personen (auch keine Fußballer), fremde Brainrot-Figuren. Eigene Figuren und gemeinfreie Porträts.
 - Zählt als Testformat: 3 Folgen, Urteil nach den Regeln oben. Höchstens 2 pro Woche, damit der Kanal nicht zu Wegwerf-Inhalten wird.
 
