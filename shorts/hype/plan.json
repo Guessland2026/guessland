@@ -1,5 +1,5 @@
 {
- "hinweis": "Hype-Videos, Regeln in shorts/PLAN.md „Hype-Videos mit beliebtem Song“. 2 pro Tag und Kanal. Adrian lädt am Handy mit Song privat hoch, Titel „Hype <nr>“. status: offen, gebaut, geplant. Ab Nummer 21: Langfassungen (50 bis 57 Sekunden), 21 bis 36 ersetzen 1 bis 16. status „ersetzt“: nie hochladen oder einplanen. Neue eigene Videos ab Nummer 37. PLUTO-REIHE (Feld reihe „pluto“, ab Nr. 41, nur GravityCheck3D): 3 pro Tag ZUSÄTZLICH zu den 2 anderen Hype-Videos, die Grenze von 2 pro Tag gilt für sie nicht. Plätze slots.pluto. Nächste freie Nummer: 47 (37 bis 40 frei lassen). status „umbau“: wird gerade neu gebaut, nicht einplanen.",
+ "hinweis": "Hype-Videos, Regeln in shorts/PLAN.md „Hype-Videos mit beliebtem Song“. 2 pro Tag und Kanal. Adrian lädt am Handy mit Song privat hoch, Titel „Hype <nr>“. status: offen, gebaut, geplant. Ab Nummer 21: Langfassungen (50 bis 57 Sekunden), 21 bis 36 ersetzen 1 bis 16. status „ersetzt“: nie hochladen oder einplanen. Neue eigene Videos ab Nummer 37. PLUTO-REIHE (Feld reihe „pluto“, ab Nr. 41, nur GravityCheck3D): 3 pro Tag ZUSÄTZLICH zu den 2 anderen Hype-Videos, die Grenze von 2 pro Tag gilt für sie nicht. Plätze slots.pluto. Nächste freie Nummer: 47 (37 bis 40 frei lassen). status „umbau“: wird gerade neu gebaut, nicht einplanen. UPLOAD-TITEL (Adrian, 2.1.2027): Adrian zählt je Kanal 1, 2, 3 …; der Titel beim privaten Hochladen steht in „upload_titel“ und gilt nur zusammen mit dem Kanal (Hype 1 auf Guessland = Nr. 21). Neue Videos: je Kanal fortlaufend weiterzählen, in daten.json als „kurz“. Zuordnen immer über Kanal + upload_titel, nie über nr. „Hype 1“ bis „Hype 16“ der ersetzten Kurzfassungen (unter 35 Sekunden) nie einplanen: Länge prüfen.",
  "slots": {
   "guessland": [
    "14:00",
@@ -395,7 +395,8 @@
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/369a71bb3efb5b8fe6a7793e66d05e6c94b33719/shorts/hype/21_guessland.mp4",
    "status": "gebaut",
    "video": "",
-   "kurzfassung": 1
+   "kurzfassung": 1,
+   "upload_titel": "Hype 1"
   },
   {
    "nr": 22,
@@ -417,7 +418,8 @@
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/ec5824d83e42c116f6428b133fe54de402e683d4/shorts/hype/22_maplies.mp4",
    "status": "gebaut",
    "video": "",
-   "kurzfassung": 2
+   "kurzfassung": 2,
+   "upload_titel": "Hype 1"
   },
   {
    "nr": 23,
@@ -439,7 +441,8 @@
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/91636f6b9ec4403d5f1090fbdd14552156117924/shorts/hype/23_historyroyale.mp4",
    "status": "gebaut",
    "video": "",
-   "kurzfassung": 3
+   "kurzfassung": 3,
+   "upload_titel": "Hype 1"
   },
   {
    "nr": 24,
@@ -461,7 +464,8 @@
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/eb7399e0be41d4cd95946a2f5b2b8b219dd3d633/shorts/hype/24_gravity.mp4",
    "status": "gebaut",
    "video": "",
-   "kurzfassung": 4
+   "kurzfassung": 4,
+   "upload_titel": "Hype 1"
   },
   {
    "nr": 25,
@@ -484,7 +488,8 @@
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/a9866cd3b782940be44f3170841a6e13d2a4762d/shorts/hype/25_guessland.mp4",
    "status": "gebaut",
    "video": "",
-   "kurzfassung": 5
+   "kurzfassung": 5,
+   "upload_titel": "Hype 2"
   },
   {
    "nr": 26,
@@ -507,7 +512,8 @@
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/03bc0f6313f0b55123aeb317f36ecc66f26a9f4d/shorts/hype/26_maplies.mp4",
    "status": "gebaut",
    "video": "",
-   "kurzfassung": 6
+   "kurzfassung": 6,
+   "upload_titel": "Hype 2"
   },
   {
    "nr": 27,
@@ -529,7 +535,8 @@
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/d5b5a9c2aec93a60788a1c93b33d5614fa94fad8/shorts/hype/27_historyroyale.mp4",
    "status": "gebaut",
    "video": "",
-   "kurzfassung": 7
+   "kurzfassung": 7,
+   "upload_titel": "Hype 2"
   },
   {
    "nr": 28,
@@ -551,7 +558,8 @@
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/bad8f878943a6dc8c24cfa3460d0ff984c6deb11/shorts/hype/28_gravity.mp4",
    "status": "gebaut",
    "video": "",
-   "kurzfassung": 8
+   "kurzfassung": 8,
+   "upload_titel": "Hype 2"
   },
   {
    "nr": 29,
@@ -575,7 +583,8 @@
    "datei": "",
    "status": "offen",
    "video": "",
-   "kurzfassung": 9
+   "kurzfassung": 9,
+   "upload_titel": "Hype 3"
   },
   {
    "nr": 30,
@@ -598,7 +607,8 @@
    "datei": "",
    "status": "offen",
    "video": "",
-   "kurzfassung": 10
+   "kurzfassung": 10,
+   "upload_titel": "Hype 3"
   },
   {
    "nr": 31,
@@ -620,7 +630,8 @@
    "datei": "",
    "status": "offen",
    "video": "",
-   "kurzfassung": 11
+   "kurzfassung": 11,
+   "upload_titel": "Hype 3"
   },
   {
    "nr": 32,
@@ -643,7 +654,8 @@
    "datei": "",
    "status": "offen",
    "video": "",
-   "kurzfassung": 12
+   "kurzfassung": 12,
+   "upload_titel": "Hype 4"
   },
   {
    "nr": 33,
@@ -667,7 +679,8 @@
    "datei": "",
    "status": "offen",
    "video": "",
-   "kurzfassung": 13
+   "kurzfassung": 13,
+   "upload_titel": "Hype 4"
   },
   {
    "nr": 34,
@@ -690,7 +703,8 @@
    "datei": "",
    "status": "offen",
    "video": "",
-   "kurzfassung": 14
+   "kurzfassung": 14,
+   "upload_titel": "Hype 4"
   },
   {
    "nr": 35,
@@ -713,7 +727,8 @@
    "datei": "",
    "status": "offen",
    "video": "",
-   "kurzfassung": 15
+   "kurzfassung": 15,
+   "upload_titel": "Hype 4"
   },
   {
    "nr": 36,
@@ -737,7 +752,8 @@
    "datei": "",
    "status": "offen",
    "video": "",
-   "kurzfassung": 16
+   "kurzfassung": 16,
+   "upload_titel": "Hype 5"
   },
   {
    "nr": 41,
@@ -762,7 +778,8 @@
    ],
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/56fca8a53f5f009d2411e063faf5a6330f37ac04/shorts/hype/41_gravity.mp4",
    "status": "gebaut",
-   "video": ""
+   "video": "",
+   "upload_titel": "Hype 41"
   },
   {
    "nr": 42,
@@ -787,7 +804,8 @@
    ],
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/0b1811a6f489a9037f707b105d4d9cbf8b9bbe36/shorts/hype/42_gravity.mp4",
    "status": "gebaut",
-   "video": ""
+   "video": "",
+   "upload_titel": "Hype 42"
   },
   {
    "nr": 43,
@@ -812,7 +830,8 @@
    ],
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/47d1ddfea6a997c8c350b453fe8484339da1477b/shorts/hype/43_gravity.mp4",
    "status": "gebaut",
-   "video": ""
+   "video": "",
+   "upload_titel": "Hype 43"
   },
   {
    "nr": 44,
@@ -837,7 +856,8 @@
    ],
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/f4fd963ce484facbdba415a01b2fabc66565d67d/shorts/hype/44_gravity.mp4",
    "status": "gebaut",
-   "video": ""
+   "video": "",
+   "upload_titel": "Hype 44"
   },
   {
    "nr": 45,
@@ -912,7 +932,8 @@
    ],
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/030bfe26838acbcb9f33dd3622f3fe1cac5730f1/shorts/hype/47_gravity.mp4",
    "status": "gebaut",
-   "video": ""
+   "video": "",
+   "upload_titel": "Hype 3"
   }
  ]
 }
