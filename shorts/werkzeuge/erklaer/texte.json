@@ -1,0 +1,1010 @@
+{
+ "zehn_tage": {
+  "kanal": "hr",
+  "fps": 24,
+  "S": [
+   {
+    "id": "hook",
+    "z": [
+     [
+      "N",
+      "Ten days in history *never* happened."
+     ]
+    ]
+   },
+   {
+    "id": "bett",
+    "z": [
+     [
+      "N",
+      "In Rome, people went to bed on October *4,* 1582."
+     ]
+    ]
+   },
+   {
+    "id": "wach",
+    "z": [
+     [
+      "N",
+      "They woke up on October *15.*"
+     ]
+    ]
+   },
+   {
+    "id": "nein",
+    "z": [
+     [
+      "N",
+      "Nobody had *overslept.*"
+     ]
+    ]
+   },
+   {
+    "id": "sonne",
+    "z": [
+     [
+      "N",
+      "The old calendar was a tiny bit too long. Over the centuries, it drifted *ten days.*"
+     ]
+    ]
+   },
+   {
+    "id": "papst",
+    "z": [
+     [
+      "N",
+      "So Pope Gregory the Thirteenth *deleted* ten days."
+     ]
+    ]
+   },
+   {
+    "id": "grenze",
+    "z": [
+     [
+      "N",
+      "But not every country agreed."
+     ],
+     [
+      "N",
+      "Cross a border, and you went ten days *back in time.*"
+     ]
+    ]
+   },
+   {
+    "id": "ende",
+    "z": [
+     [
+      "N",
+      "So what happened in Rome, on October 10?"
+     ],
+     [
+      "N",
+      "*Nothing.*",
+      {
+       "pause": 0.35
+      }
+     ]
+    ],
+    "nach": 0.9
+   }
+  ]
+ },
+ "namibia_arm": {
+  "kanal": "gl",
+  "fps": 30,
+  "S": [
+   {
+    "id": "hook",
+    "z": [
+     [
+      "N",
+      "Why does this country have an *arm?*"
+     ]
+    ]
+   },
+   {
+    "id": "name",
+    "z": [
+     [
+      "N",
+      "This is *Namibia.*"
+     ],
+     [
+      "N",
+      "And that strip is about *450* kilometers long."
+     ]
+    ]
+   },
+   {
+    "id": "plan",
+    "z": [
+     [
+      "N",
+      "In 1890, it was a German colony."
+     ],
+     [
+      "N",
+      "And Germany wanted a river route to the *other side* of Africa."
+     ]
+    ]
+   },
+   {
+    "id": "deal",
+    "z": [
+     [
+      "N",
+      "So it made a deal with Britain, and got this strip."
+     ],
+     [
+      "N",
+      "All the way to the *Zambezi* River."
+     ]
+    ]
+   },
+   {
+    "id": "schiff",
+    "z": [
+     [
+      "N",
+      "Ships go in here, and come out in the Indian *Ocean.* Right?"
+     ]
+    ]
+   },
+   {
+    "id": "fall",
+    "z": [
+     [
+      "N",
+      "One problem."
+     ],
+     [
+      "N",
+      "Just downstream is *this.*"
+     ],
+     [
+      "N",
+      "Victoria *Falls.*",
+      {
+       "pause": 0.3
+      }
+     ]
+    ]
+   },
+   {
+    "id": "ende",
+    "z": [
+     [
+      "N",
+      "The river route never worked."
+     ],
+     [
+      "N",
+      "But the *arm* is still there."
+     ]
+    ],
+    "nach": 0.9
+   }
+  ]
+ },
+ "tanzplage": {
+  "kanal": "hr",
+  "fps": 24,
+  "S": [
+   {
+    "id": "hook",
+    "z": [
+     [
+      "N",
+      "In 1518, a city could *not* stop dancing."
+     ]
+    ]
+   },
+   {
+    "id": "frau",
+    "z": [
+     [
+      "N",
+      "It began in Strasbourg, with *one* woman in the street."
+     ],
+     [
+      "N",
+      "No music. She just danced. For *days.*"
+     ]
+    ]
+   },
+   {
+    "id": "mehr",
+    "z": [
+     [
+      "N",
+      "Then dozens joined her."
+     ],
+     [
+      "N",
+      "Some reports say, up to *four hundred.*"
+     ]
+    ]
+   },
+   {
+    "id": "idee",
+    "z": [
+     [
+      "N",
+      "The city had an idea. Let them dance it *out.*"
+     ]
+    ]
+   },
+   {
+    "id": "buehne",
+    "z": [
+     [
+      "N",
+      "They built a stage, and hired a *band.*"
+     ]
+    ]
+   },
+   {
+    "id": "schlimm",
+    "z": [
+     [
+      "N",
+      "It got *worse.*",
+      {
+       "pause": 0.1
+      }
+     ]
+    ]
+   },
+   {
+    "id": "leer",
+    "z": [
+     [
+      "N",
+      "Weeks later, it stopped."
+     ]
+    ]
+   },
+   {
+    "id": "ende",
+    "z": [
+     [
+      "N",
+      "And the reason? Historians *still* argue about it."
+     ]
+    ],
+    "nach": 0.9
+   }
+  ]
+ },
+ "kanada_linie": {
+  "kanal": "gl",
+  "fps": 30,
+  "S": [
+   {
+    "id": "hook",
+    "z": [
+     [
+      "N",
+      "*Half* of Canada lives below this line."
+     ]
+    ]
+   },
+   {
+    "id": "oben",
+    "z": [
+     [
+      "N",
+      "Look how much country is left *above* it."
+     ]
+    ]
+   },
+   {
+    "id": "grenze",
+    "z": [
+     [
+      "N",
+      "The famous straight border is up *here.*"
+     ],
+     [
+      "N",
+      "And most Canadians live *south* of it."
+     ]
+    ]
+   },
+   {
+    "id": "streifen",
+    "z": [
+     [
+      "N",
+      "About half live in one narrow strip."
+     ],
+     [
+      "N",
+      "From *Windsor,* to *Quebec City.*"
+     ]
+    ]
+   },
+   {
+    "id": "warum",
+    "z": [
+     [
+      "N",
+      "Why there? The Great Lakes, good farmland, and a river that leads to the *sea.*"
+     ]
+    ]
+   },
+   {
+    "id": "rest",
+    "z": [
+     [
+      "N",
+      "And the rest of Canada? Mostly forest, rock, ice, and a *lot* of space."
+     ]
+    ]
+   },
+   {
+    "id": "ende",
+    "z": [
+     [
+      "N",
+      "All of that, for the other *half.*"
+     ]
+    ],
+    "nach": 0.9
+   }
+  ]
+ },
+ "vasa": {
+  "kanal": "hr",
+  "fps": 24,
+  "S": [
+   {
+    "id": "hook",
+    "z": [
+     [
+      "N",
+      "This warship sank *before* it left the harbour."
+     ]
+    ]
+   },
+   {
+    "id": "stolz",
+    "z": [
+     [
+      "N",
+      "Stockholm, 1628."
+     ],
+     [
+      "N",
+      "The *Vasa,* the pride of Sweden. *64* bronze guns."
+     ]
+    ]
+   },
+   {
+    "id": "volk",
+    "z": [
+     [
+      "N",
+      "*Thousands* came to watch her very first trip."
+     ]
+    ]
+   },
+   {
+    "id": "wind",
+    "z": [
+     [
+      "N",
+      "Then, a gust of wind. She *leaned* over."
+     ]
+    ]
+   },
+   {
+    "id": "luken",
+    "z": [
+     [
+      "N",
+      "And water poured in, through the open *gun ports.*"
+     ]
+    ]
+   },
+   {
+    "id": "meter",
+    "z": [
+     [
+      "N",
+      "She had sailed about *thirteen hundred* meters."
+     ]
+    ]
+   },
+   {
+    "id": "schnitt",
+    "z": [
+     [
+      "N",
+      "Too narrow. And far too *heavy* on top."
+     ]
+    ]
+   },
+   {
+    "id": "ende",
+    "z": [
+     [
+      "N",
+      "333 years later, they pulled her *up.*"
+     ],
+     [
+      "N",
+      "And you can still visit her *today.*"
+     ]
+    ],
+    "nach": 0.9
+   }
+  ]
+ },
+ "aegypten_leer": {
+  "kanal": "gl",
+  "fps": 30,
+  "S": [
+   {
+    "id": "hook",
+    "z": [
+     [
+      "N",
+      "Almost everyone in Egypt lives right *here.*"
+     ]
+    ]
+   },
+   {
+    "id": "leute",
+    "z": [
+     [
+      "N",
+      "About *97* percent of the people, along one river and its delta."
+     ]
+    ]
+   },
+   {
+    "id": "wueste",
+    "z": [
+     [
+      "N",
+      "That is less than *five* percent of the land."
+     ],
+     [
+      "N",
+      "Everything else is mostly *desert.*"
+     ]
+    ]
+   },
+   {
+    "id": "nacht",
+    "z": [
+     [
+      "N",
+      "At night, you can see it from *space.*"
+     ],
+     [
+      "N",
+      "A glowing *flower* in the dark."
+     ]
+    ]
+   },
+   {
+    "id": "aus",
+    "z": [
+     [
+      "N",
+      "Turn off the river..."
+     ],
+     [
+      "N",
+      "and the map goes *black.*",
+      {
+       "pause": 0.25
+      }
+     ]
+    ]
+   },
+   {
+    "id": "ende",
+    "z": [
+     [
+      "N",
+      "One river carries a whole *country.*",
+      {
+       "pause": 0.3
+      }
+     ]
+    ],
+    "nach": 1.0
+   }
+  ]
+ },
+ "detroit_sueden": {
+  "kanal": "ml",
+  "fps": 30,
+  "S": [
+   {
+    "id": "hook",
+    "z": [
+     [
+      "N",
+      "Go *south* from here, and you reach *Canada.*"
+     ]
+    ]
+   },
+   {
+    "id": "stadt",
+    "z": [
+     [
+      "N",
+      "No, that is not a mistake. This is *Detroit.*"
+     ]
+    ]
+   },
+   {
+    "id": "norden",
+    "z": [
+     [
+      "N",
+      "Canada is supposed to be up *there,* right?"
+     ]
+    ]
+   },
+   {
+    "id": "grenze",
+    "z": [
+     [
+      "N",
+      "But watch the border."
+     ],
+     [
+      "N",
+      "It bends, follows the river, and slips *underneath* the city."
+     ]
+    ]
+   },
+   {
+    "id": "windsor",
+    "z": [
+     [
+      "N",
+      "So straight south, across the water, is *Windsor.* In Canada."
+     ]
+    ]
+   },
+   {
+    "id": "ende",
+    "z": [
+     [
+      "N",
+      "Your head draws a straight line."
+     ],
+     [
+      "N",
+      "The real border *never* did."
+     ]
+    ],
+    "nach": 0.9
+   }
+  ]
+ },
+ "maine_afrika": {
+  "kanal": "ml",
+  "fps": 30,
+  "S": [
+   {
+    "id": "hook",
+    "z": [
+     [
+      "N",
+      "Which US state is closest to *Africa?*"
+     ]
+    ]
+   },
+   {
+    "id": "florida",
+    "z": [
+     [
+      "N",
+      "*Florida?*"
+     ],
+     [
+      "N",
+      "Nope.",
+      {
+       "pause": 0.25
+      }
+     ]
+    ]
+   },
+   {
+    "id": "nc",
+    "z": [
+     [
+      "N",
+      "*North Carolina?* Closer, but no."
+     ]
+    ]
+   },
+   {
+    "id": "raten",
+    "z": [
+     [
+      "N",
+      "Pick one. *Now.*"
+     ]
+    ],
+    "nach": 1.9
+   },
+   {
+    "id": "maine",
+    "z": [
+     [
+      "N",
+      "The answer is all the way up here."
+     ],
+     [
+      "N",
+      "*Maine.*",
+      {
+       "pause": 0.3
+      }
+     ]
+    ]
+   },
+   {
+    "id": "linie",
+    "z": [
+     [
+      "N",
+      "From its eastern tip to Morocco, it is about *5,076* kilometers.",
+      {
+       "sprich": "From its eastern tip to Morocco, it is about five thousand and seventy six kilometers."
+      }
+     ],
+     [
+      "N",
+      "Florida is more than a *thousand* kilometers farther away."
+     ]
+    ]
+   },
+   {
+    "id": "ende",
+    "z": [
+     [
+      "N",
+      "Why does it feel wrong? Because the coast does not run straight down."
+     ],
+     [
+      "N",
+      "It leans far out to the *east.*"
+     ]
+    ],
+    "nach": 0.9
+   }
+  ]
+ },
+ "reno_la": {
+  "kanal": "ml",
+  "fps": 30,
+  "S": [
+   {
+    "id": "hook",
+    "z": [
+     [
+      "N",
+      "Los Angeles is on the west coast."
+     ],
+     [
+      "N",
+      "This *desert* city is farther *west.*"
+     ]
+    ]
+   },
+   {
+    "id": "reno",
+    "z": [
+     [
+      "N",
+      "It is *Reno,* in Nevada."
+     ]
+    ]
+   },
+   {
+    "id": "berge",
+    "z": [
+     [
+      "N",
+      "From the coast, you have to cross the mountains to get there. So it has to be *east,* right?"
+     ]
+    ],
+    "nach": 0.5
+   },
+   {
+    "id": "linie",
+    "z": [
+     [
+      "N",
+      "Now draw a line, straight up from Los Angeles."
+     ],
+     [
+      "N",
+      "Reno is on the *left.*",
+      {
+       "pause": 0.35
+      }
+     ]
+    ]
+   },
+   {
+    "id": "schief",
+    "z": [
+     [
+      "N",
+      "California does not stand up straight."
+     ],
+     [
+      "N",
+      "It *leans,* like a slice of pizza, sliding off a plate."
+     ]
+    ]
+   },
+   {
+    "id": "ende",
+    "z": [
+     [
+      "N",
+      "So next time, don't trust the map in your *head.*"
+     ]
+    ],
+    "nach": 0.9
+   }
+  ]
+ },
+ "duell_hasen": {
+  "kanal": "hr",
+  "fps": 24,
+  "S": [
+   {
+    "id": "hook",
+    "z": [
+     [
+      "N",
+      "Can Napoleon defend *three thousand* rabbits?"
+     ]
+    ]
+   },
+   {
+    "id": "eins",
+    "z": [
+     [
+      "N",
+      "Round one. *One* rabbit. Napoleon is confident."
+     ]
+    ]
+   },
+   {
+    "id": "zwei",
+    "z": [
+     [
+      "N",
+      "Round two. *Three hundred* rabbits."
+     ]
+    ]
+   },
+   {
+    "id": "drei",
+    "z": [
+     [
+      "N",
+      "Round three. *All* of them."
+     ]
+    ]
+   },
+   {
+    "id": "hilfe",
+    "z": [
+     [
+      "N",
+      "He calls the cavalry. The cavalry is *also* rabbits."
+     ]
+    ]
+   },
+   {
+    "id": "sieg",
+    "z": [
+     [
+      "N",
+      "Winner. *This* one."
+     ]
+    ]
+   },
+   {
+    "id": "ende",
+    "z": [
+     [
+      "N",
+      "And the strange part? One old memoir says it really *happened.*"
+     ]
+    ],
+    "nach": 0.9
+   }
+  ]
+ },
+ "duell_elfmeter": {
+  "kanal": "hr",
+  "fps": 24,
+  "S": [
+   {
+    "id": "hook",
+    "z": [
+     [
+      "N",
+      "Can Julius Caesar save *this* penalty?"
+     ]
+    ]
+   },
+   {
+    "id": "eins",
+    "z": [
+     [
+      "N",
+      "Round one. He orders the ball to *stop.*"
+     ],
+     [
+      "N",
+      "It *stops.*",
+      {
+       "pause": 0.45
+      }
+     ]
+    ]
+   },
+   {
+    "id": "zwei",
+    "z": [
+     [
+      "N",
+      "Round two. The striker is now a *catapult.*"
+     ]
+    ],
+    "nach": 0.7
+   },
+   {
+    "id": "drei",
+    "z": [
+     [
+      "N",
+      "Round three. Caesar does what Romans do. He builds a *wall.*"
+     ]
+    ]
+   },
+   {
+    "id": "schuss",
+    "z": [
+     [
+      "N",
+      "*Saved!*",
+      {
+       "pause": 0.9
+      }
+     ]
+    ],
+    "nach": 0.3
+   },
+   {
+    "id": "fall",
+    "z": [
+     [
+      "N",
+      "And then the wall falls over."
+     ],
+     [
+      "N",
+      "*Goal.*",
+      {
+       "pause": 0.5
+      }
+     ]
+    ]
+   },
+   {
+    "id": "ende",
+    "z": [
+     [
+      "N",
+      "Winner. The *catapult.* It has no idea."
+     ]
+    ],
+    "nach": 0.9
+   }
+  ]
+ },
+ "duell_kasse": {
+  "kanal": "hr",
+  "fps": 24,
+  "S": [
+   {
+    "id": "hook",
+    "z": [
+     [
+      "N",
+      "Can Genghis Khan beat a *self-checkout?*"
+     ]
+    ]
+   },
+   {
+    "id": "milch",
+    "z": [
+     [
+      "N",
+      "He has conquered an empire. Now, he needs *milk.*"
+     ]
+    ]
+   },
+   {
+    "id": "eins",
+    "z": [
+     [
+      "N",
+      "Round one."
+     ],
+     [
+      "M",
+      "Unexpected item in the bagging area."
+     ]
+    ]
+   },
+   {
+    "id": "pferd",
+    "z": [
+     [
+      "N",
+      "It is his *horse.*"
+     ]
+    ]
+   },
+   {
+    "id": "zwei",
+    "z": [
+     [
+      "N",
+      "Round two. He demands *surrender.*"
+     ],
+     [
+      "M",
+      "Do you have a loyalty card?"
+     ]
+    ]
+   },
+   {
+    "id": "drei",
+    "z": [
+     [
+      "N",
+      "Round three. He brings the whole *army.*"
+     ],
+     [
+      "M",
+      "Please wait for assistance."
+     ]
+    ]
+   },
+   {
+    "id": "ende",
+    "z": [
+     [
+      "N",
+      "They have been waiting since *Tuesday.*"
+     ],
+     [
+      "N",
+      "Winner. The *machine.*"
+     ]
+    ],
+    "nach": 0.9
+   }
+  ]
+ }
+}

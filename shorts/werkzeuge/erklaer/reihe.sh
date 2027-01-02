@@ -1,0 +1,2 @@
+# arbeitet /home/claude/sreihe.txt ab, ein Film nach dem anderen (zwei Laeufer = hoechstens 2 gleichzeitig)
+cd /home/claude; touch sreihe.txt serledigt.txt; while [ ! -f sstop ]; do n=$(flock slock bash -c 'n=$(grep -vxFf serledigt.txt sreihe.txt | head -1); [ -n "$n" ] && echo $n >> serledigt.txt; echo $n'); [ -z "$n" ] && { sleep 4; continue; }; (cd s_$n && bash bau.sh $n && cp $n.mp4 /home/claude/erk/) >> sreihe.log 2>&1; done
