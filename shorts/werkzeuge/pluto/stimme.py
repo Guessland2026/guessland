@@ -6,6 +6,8 @@ import librosa
 from scipy.signal import butter,sosfilt
 from kokoro_onnx import Kokoro
 K=Kokoro('/home/claude/tts/k.onnx','/home/claude/tts/v.bin');R=24000;FPS=24
+from klang import klang
+STIMME_D=(K.get_voice_style('am_onyx')*.5+K.get_voice_style('am_michael')*.5).astype('f4')  # Adrians Wahl 2.1.2027, immer diese
 LAUT={'Neuer':'Noyer','Merckx':'Mairks','Pierluigi':'Pierlooeegee','Kipchoge':'Kipchogay'}
 # Lautschrift nach dem Umwandeln ersetzen (falsch gelesene Namen)
 PHON={'ʃˈækwɪl':'ʃəkˈiːl','sˈɪmoʊn':'sɪmˈoʊn','hˈæneɪwəld':'hˈɑːnəvˌɑːlt','nˈeɪdəl':'nədˈɑːl'}
@@ -14,6 +16,12 @@ V={'N':('bm_george',1.13,-.6),'P':('am_michael',1.10,-.3),'R':('am_puck',.92,-2.
 def sag(w,s,wut,laut=None):   # laut = Lautschrift, wenn Kokoro etwas falsch liest
 
     v,t,h=V[w]; 
+    if w=='P':
+        for q,r in LAUT.items(): s=s.replace(q,r)
+        laut=K.tokenizer.phonemize(s,'en-us')
+        for q,r in PHON.items(): laut=laut.replace(q,r)
+        a,_=K.create(laut,voice=STIMME_D,speed=1.08+[0,.02,.05,.09][wut],lang='en-us',is_phonemes=True)
+        i=np.where(np.abs(a)>.01)[0]; return np.clip(klang(a[max(0,i[0]-200):i[-1]+1500])*(1+.06*wut),-.98,.98)
     if w in 'NP': t+=[0,.03,.07,.1][wut]; h+=[0,.5,1.5,2.4][wut]
     if w=='P':
         for q,r in LAUT.items(): s=s.replace(q,r)
