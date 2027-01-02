@@ -9,8 +9,8 @@
 - Jan 05 · ready · Iberian border puzzle · produced Dec 31 · review Jan 12
 - Jan 06 · ready · Uruguay vs Belgium · produced Jan 1 · review Jan 13
 - Jan 07 · ready · Korea · produced Jan 1 · review Jan 14
-- Jan 08 · open · coastline mystery
-- Jan 09 · open · longitude sweep
+- Jan 08 · ready · Sri Lanka mirror · produced Jan 2 · review Jan 15
+- Jan 09 · ready · Oslo vs Stockholm · produced Jan 2 · review Jan 16
 - Jan 10 · open · border zoom
 - Jan 11 · open · area threshold
 - Jan 12 · open · north or south

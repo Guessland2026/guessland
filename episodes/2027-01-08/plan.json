@@ -1,0 +1,24 @@
+{
+  "MapLies": {
+    "title": "Which Sri Lanka outline is real? 🪞 #shorts",
+    "description": "Did you pick A or B before the rings appeared?\n\nNew map lie every day. Subscribe so you never trust a map again. Map data: Natural Earth\n#MapLies #IslandQuiz #Geography",
+    "tags": [
+      "MapLies",
+      "IslandQuiz",
+      "Geography"
+    ],
+    "references": [
+      "https://www.naturalearthdata.com/",
+      "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_countries.geojson"
+    ],
+    "status": "ready",
+    "credits": 0,
+    "timeVienna": "21:00",
+    "dateVienna": "2027-01-08",
+    "productionDateVienna": "2027-01-02",
+    "audio": "Original locally synthesized instrumental beat and game cues. No narration.",
+    "test": "Reflected coastline instead of rotation",
+    "review": "2027-01-15",
+    "facts": "Sri Lanka main island, north up. A reflected horizontally, B original. Natural Earth northern tip 79.982324 E, 9.812695 N, west of the island bounding box midpoint."
+  }
+}
