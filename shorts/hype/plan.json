@@ -1,5 +1,5 @@
 {
- "hinweis": "Hype-Videos, Regeln in shorts/PLAN.md „Hype-Videos mit beliebtem Song“. 2 pro Tag und Kanal. Adrian lädt am Handy mit Song privat hoch, Titel „Hype <nr>“. status: offen, gebaut, geplant. Ab Nummer 21: Langfassungen (50 bis 57 Sekunden), 21 bis 36 ersetzen 1 bis 16. status „ersetzt“: nie hochladen oder einplanen. Neue eigene Videos ab Nummer 37. PLUTO-REIHE (Feld reihe „pluto“, ab Nr. 41, nur GravityCheck3D): 3 pro Tag ZUSÄTZLICH zu den 2 anderen Hype-Videos, die Grenze von 2 pro Tag gilt für sie nicht. Plätze slots.pluto. Nächste freie Nummer: 47 (37 bis 40 frei lassen).",
+ "hinweis": "Hype-Videos, Regeln in shorts/PLAN.md „Hype-Videos mit beliebtem Song“. 2 pro Tag und Kanal. Adrian lädt am Handy mit Song privat hoch, Titel „Hype <nr>“. status: offen, gebaut, geplant. Ab Nummer 21: Langfassungen (50 bis 57 Sekunden), 21 bis 36 ersetzen 1 bis 16. status „ersetzt“: nie hochladen oder einplanen. Neue eigene Videos ab Nummer 37. PLUTO-REIHE (Feld reihe „pluto“, ab Nr. 41, nur GravityCheck3D): 3 pro Tag ZUSÄTZLICH zu den 2 anderen Hype-Videos, die Grenze von 2 pro Tag gilt für sie nicht. Plätze slots.pluto. Nächste freie Nummer: 47 (37 bis 40 frei lassen). status „umbau“: wird gerade neu gebaut, nicht einplanen.",
  "slots": {
   "guessland": [
    "14:00",
@@ -761,7 +761,7 @@
     "cristiano ronaldo"
    ],
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/56fca8a53f5f009d2411e063faf5a6330f37ac04/shorts/hype/41_gravity.mp4",
-   "status": "gebaut",
+   "status": "umbau",
    "video": ""
   },
   {
@@ -786,7 +786,7 @@
     "tony hawk"
    ],
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/0b1811a6f489a9037f707b105d4d9cbf8b9bbe36/shorts/hype/42_gravity.mp4",
-   "status": "gebaut",
+   "status": "umbau",
    "video": ""
   },
   {
@@ -811,7 +811,7 @@
     "michael schumacher"
    ],
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/47d1ddfea6a997c8c350b453fe8484339da1477b/shorts/hype/43_gravity.mp4",
-   "status": "gebaut",
+   "status": "umbau",
    "video": ""
   },
   {
@@ -836,7 +836,7 @@
     "tiger woods"
    ],
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/f4fd963ce484facbdba415a01b2fabc66565d67d/shorts/hype/44_gravity.mp4",
-   "status": "gebaut",
+   "status": "umbau",
    "video": ""
   },
   {
@@ -861,7 +861,7 @@
     "wedding"
    ],
    "datei": "",
-   "status": "offen",
+   "status": "umbau",
    "video": ""
   },
   {
@@ -886,7 +886,7 @@
     "magnus carlsen"
    ],
    "datei": "",
-   "status": "offen",
+   "status": "umbau",
    "video": ""
   }
  ]
