@@ -1,5 +1,5 @@
 # bau.sh <nr>: Bilder rechnen, Ton mischen, Video bauen -> f<nr>.mp4
-export NODE_PATH=$(npm root -g); n=$1; export SKAL=${SK:-.8}
+export NODE_PATH=$(npm root -g); n=$1; export SKAL=${SK:-.9} MSA=${MSAA:-0}
 node shot.cjs f$n e && python3 ton.py $n || exit 1
 node shot.cjs f$n r 0 1 > log_$n 2>&1 || { echo FEHLER $n; tail -3 log_$n; exit 1; }
 D=$(python3 -c "import json;print(json.load(open('zeit_$n.json'))['D'])")

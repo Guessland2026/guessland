@@ -1,0 +1,1 @@
+const t=require('topojson-client'),u=require('world-atlas/countries-10m.json');const o={};for(const f of t.feature(u,u.objects.countries).features)if(['Ecuador','Luxembourg'].includes(f.properties.name))o[f.properties.name]=f.geometry;require('fs').writeFileSync('ec.json',JSON.stringify(o));console.log(Object.keys(o))

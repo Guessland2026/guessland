@@ -30,3 +30,10 @@ Regeln: shorts/PLAN.md „Hype-Videos mit beliebtem Song". Baut 1080x1920, 24 Bi
 - **Rendern:** `bash los.sh n` friert den Stand ein und stellt den Film an, `reihe.sh` und `reihe2.sh` arbeiten die Reihe ab (ein Film nutzt genau einen Prozessorkern, darum zwei gleichzeitig; rund 15 bis 25 Minuten je Film).
 - `bash chk.sh f9` findet Tippfehler in Sekunden. Louisiana: `node us.cjs; python3 formen2.py` (braucht us-atlas).
 - Schilder nicht auf Höhe des Untertitels stellen (Bild y 1340 bis 1460), sonst `uy` bis höchstens 1565: tiefer verdeckt YouTube den Untertitel mit Titel und Kanalname. Köpfe unter y 330 halten, dort liegt das Messgerät.
+
+## Langfassungen (Nr. 21 bis 28, rund 52 Sekunden)
+- `python3 mach.py 21` baut f21.js aus der Kurzfassung f1.js und `teile/vor21.js` (neue Kulissen, Figuren, Toene) und `teile/sz21.js` (neue Szenen, gleichnamige ersetzen die alten). Kopfzeilen in sz: `// ERSETZT` (alte Toene weglassen), `// TAUSCH alt => neu`. Nie f21.js von Hand aendern. Fuer 29 bis 36: Zahl in mach.py passt (`k=n-20`), der Film muss mit `h.film(Z,{` beginnen.
+- `lang.js`: Kaenguru, Opernbuehne, 3D-Buchstaben, Kessel, Pilotenmuetze, Flugzeug, Laden mit Namen, Kaese, Maus, Traenen, Warnschild, `aufKugel(lon,lat)`.
+- Rendern seit 2.1.2027 mit `MSA=0` und eigenem FXAA-Schritt in h.js bei 0,9 Groesse: gleiche Schaerfe, halbe Zeit (rund 2 s je Bild, zwei Filme gleichzeitig).
+- Vorschau: `SKAL=.5 MSA=0 K=6 B=300 bash b.sh f21 m .15,.5,.88`.
+- Veroeffentlichen: `python3 raus.py 21 daten.json` aendert nur datei und status.
