@@ -118,7 +118,8 @@
     "https://www.sciencealert.com/which-us-state-is-closest-to-africa",
     "Großkreis selbst gerechnet: Maine 5.077 km, Hatteras 6.005 km, Florida (Palm Beach) rund 6.570 km"
    ],
-   "status": "offen"
+   "status": "gebaut",
+   "datei": "shorts/stimme/maine_afrika.mp4"
   },
   {
    "kanal": "maplies",
@@ -133,6 +134,16 @@
     "eigene Koordinaten: Los Angeles 118,24 W, Reno 119,81 W"
    ],
    "status": "offen"
+  },
+  {
+   "kanal": "historyroyale",
+   "publish_at": "2027-01-08T20:00:00+01:00",
+   "name": "duell_elfmeter",
+   "title": "Can Julius Caesar save THIS penalty? ⚽ #shorts",
+   "hook": "",
+   "status": "gebaut",
+   "art": "Sinnloses Duell",
+   "datei": "shorts/stimme/duell_elfmeter.mp4"
   }
  ]
 }
