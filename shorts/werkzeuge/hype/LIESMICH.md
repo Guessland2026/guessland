@@ -29,4 +29,4 @@ Regeln: shorts/PLAN.md „Hype-Videos mit beliebtem Song". Baut 1080x1920, 24 Bi
 - Texte für 9 bis 16 stehen in `texte2.py` (schreibt texte.json). Andere Aussprache: `laut`. „Hole in one“ klang sonst wie „Hell in one“.
 - **Rendern:** `bash los.sh n` friert den Stand ein und stellt den Film an, `reihe.sh` und `reihe2.sh` arbeiten die Reihe ab (ein Film nutzt genau einen Prozessorkern, darum zwei gleichzeitig; rund 15 bis 25 Minuten je Film).
 - `bash chk.sh f9` findet Tippfehler in Sekunden. Louisiana: `node us.cjs; python3 formen2.py` (braucht us-atlas).
-- Schilder nicht auf Höhe des Untertitels stellen (Bild y 1340 bis 1460), sonst `uy:1700`. Köpfe unter y 330 halten, dort liegt das Messgerät.
+- Schilder nicht auf Höhe des Untertitels stellen (Bild y 1340 bis 1460), sonst `uy` bis höchstens 1565: tiefer verdeckt YouTube den Untertitel mit Titel und Kanalname. Köpfe unter y 330 halten, dort liegt das Messgerät.
