@@ -111,17 +111,19 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 | Stop the counter (siehe „Wochenentscheidung“) | Map Lies | offen | 7 Tage nach Start | noch nicht gebaut |
 | Who is still alive? (siehe „Wochenentscheidung“) | History Royale | offen | 7 Tage nach Start | noch nicht gebaut |
 | Sinnlose Duelle „Can X defend Y?“ | History Royale | offen | 7 Tage nach Start | 3 Ideen, noch nicht gebaut |
-| Beliebter Song, stumm gebaut, Song am Handy | Guessland, History Royale, Map Lies | offen | 7 Tage nach Start | 3 Ideen, noch nicht gebaut |
+| „Nobody asked for this“: beliebter Song, komplett random, stumm gebaut, Song am Handy | Guessland, Map Lies, History Royale, GravityCheck3D | offen | 7 Tage nach Start | 4 Ideen, noch nicht gebaut |
 | Mit Stimme: Erklärvideos (stimme/plan.json) | Guessland | 6.1. | 13.1., spätestens 20.1. | 3 geplant (6.1., 8.1., 10.1., jeweils 20:00) |
 | Mit Stimme: „Your map hides this“ (stimme/plan.json) | Map Lies | 8.1. | 15.1., spätestens 22.1. | 3 geplant (8.1., 10.1., 12.1., jeweils 20:00) |
 | Mit Stimme: Erklärvideos (stimme/plan.json) | History Royale | 5.1. | 12.1., spätestens 19.1. | 3 geplant (5.1., 7.1., 9.1., jeweils 20:00) |
 
 ### Videos mit sehr beliebten Songs testen (Auftrag von Adrian, 2.1.2027: Videos, bei denen ein sehr beliebter Song wie „Voyage voyage“ läuft und das Bild genau dazu passt)
 - **Ablauf wie bei Block Hits:** Claude baut das Video stumm, Adrian legt am Handy in der YouTube-App über „Sound hinzufügen“ den Originalsong darüber und lädt es privat hoch. Nie den Originalsong in eine Datei, ins Repo oder in die Warteschlange legen: außerhalb der YouTube-Musikauswahl drohen Ansprüche und Sperren. Nicht über die normalen Upload-Aufgaben hochladen.
-- **Erst 3 Probevideos, je Kanal eines** (20 bis 29 Sekunden, ohne Stimme, Schnitte auf den Takt), danach Urteil nach den Regeln oben:
-  1. Guessland, „Voyage voyage“ (Desireless): Flug einmal um die Welt über die Reliefkarte, bei jedem Takt ein berühmter Ort, die Länder raten die Zuschauer mit.
-  2. History Royale, „Viva la Vida“ (Coldplay): Aufstieg und Fall eines Herrschers, zum Beispiel Napoleon, von der Krone bis zur einsamen Insel.
-  3. Map Lies, „Around the World“ (Daft Punk): Länder gleiten um die Erdkugel und zeigen ihre wahre Größe.
+- **Erst 4 Probevideos, je Kanal eines** (Guessland, Map Lies, History Royale, GravityCheck3D; 15 bis 29 Sekunden, ohne Stimme, Schnitte auf den Takt), danach Urteil nach den Regeln oben. **Adrian, 2.1.2027: Die Videos müssen komplett random sein** (Brainrot: absurd, todernst inszeniert, alle 1 bis 2 Sekunden eine neue unerwartete Wendung, keine Erklärung, kein Quiz). Nur das Grundthema des Kanals bleibt erkennbar.
+- **Immer dieselbe Hook und derselbe Aufbau (Adrian, 2.1.2027), auf allen Kanälen gleich:** Sekunde 0 bis 1,5: die Hauptfigur starrt regungslos in die Kamera, schneller Zoom ins Gesicht, oben weiß „NOBODY ASKED“, darunter groß und gelb „FOR THIS“. Dann auf den ersten Taktschlag bricht der Unsinn los und wird mit jedem Schnitt übertriebener. Letzte Sekunde: dieselbe Figur starrt wieder in die Kamera wie am Anfang, damit das Video nahtlos von vorne läuft. Titel immer „Nobody asked for <Unsinn> <Emoji> #shorts“.
+  1. Guessland, „Voyage voyage“ (Desireless): eine Kuh mit Sonnenbrille fliegt auf einem Staubsauger um die Welt und landet an immer unpassenderen Orten.
+  2. History Royale, „Viva la Vida“ (Coldplay): Napoleon wird im Supermarkt zum Kaiser des Klopapiers gekrönt und verliert sein Reich an eine Gans.
+  3. Map Lies, „Around the World“ (Daft Punk): der Stiefel Italien steht auf, kickt Sizilien um die Erde, andere Länder machen mit.
+  4. GravityCheck3D, „Blue (Da Ba Dee)“ (Eiffel 65): Testpilot Newt tanzt mit einem Kühlschrank auf dem Mond, eine riesige Badeente geht auf.
 - Vor dem Bauen prüfen, ob der Song gerade wirklich viel genutzt wird. Adrian bestätigt beim Hochladen, dass er in der App auswählbar ist, sonst Ersatzsong. Kein Songtext im Bild, im Titel oder in der Beschreibung.
 - Adrian immer den Song-Ausschnitt in Minuten und Sekunden schreiben. Diese Videos zählen nicht zu den täglich nötigen Videos, damit nichts ausfällt, wenn er nicht dazukommt.
 
