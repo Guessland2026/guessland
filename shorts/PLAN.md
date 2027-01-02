@@ -110,6 +110,20 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 | Two flags are SWAPPED (swap.py sw1–sw3) | Guessland | 5.1. | 12.1., spätestens 19.1. | 3 Videos gebaut (Südamerika 5.1., Europa 7.1., Afrika 9.1., jeweils 20:00) |
 | Stop the counter (siehe „Wochenentscheidung“) | Map Lies | offen | 7 Tage nach Start | noch nicht gebaut |
 | Who is still alive? (siehe „Wochenentscheidung“) | History Royale | offen | 7 Tage nach Start | noch nicht gebaut |
+| Mit Stimme: „3 clues, 1 country“ (siehe „Sprecherstimme testen“) | Guessland | offen | 7 Tage nach Start | noch nicht gebaut |
+| Mit Stimme: „Your map hides this“ (siehe „Sprecherstimme testen“) | Map Lies | offen | 7 Tage nach Start | noch nicht gebaut |
+| Mit Stimme: „Wait, THAT is older?“ (siehe „Sprecherstimme testen“) | History Royale | offen | 7 Tage nach Start | noch nicht gebaut |
+
+### Sprecherstimme testen (Auftrag von Adrian, 2.1.2027: die kostenlose Stimme auch auf den anderen Kanälen mit neuen Videoideen ausprobieren)
+- **Je Kanal 3 Folgen** für Guessland, Map Lies und History Royale, beim nächsten Bau-Lauf beginnen, 1 bis 2 je Kanal und Lauf. Sie zählen zum Drittel Testvideos und bekommen gute Plätze. Urteil nach den Regeln oben, zuerst nach angesehenem Anteil, dann nach Aufrufen.
+- **Kein Widerspruch zu den Sprecher-Reels:** Die alten Guessland-Reels mit Stimme liefen schwach (Median rund 50 bei einer Kanalmitte von rund 1.000). Offen ist, ob es an der Stimme oder am Format lag. Darum hier keine Reels nachbauen, sondern neue Ideen mit Bewegung ab Sekunde 0 und Auflösung ganz am Schluss. „Keine neuen Reels bauen“ bleibt gültig.
+- **Technik:** nur Kokoro (kostenlos), nie ElevenLabs-Guthaben. Werkzeug und Einrichtung: werkzeuge/gravity/say.py und stimme.py, Hinweise in gravity/PLAN.md unter „Werkzeug“. stimme.py nutzt fest `am_michael`; das ist die Stimme von GravityCheck3D, für die anderen Kanäle je eine eigene feste Kokoro-Stimme wählen (Vorschlag: History Royale britisch `bm_george`). Vorher eine Probe auf Aussprache von Ländern und Namen prüfen.
+- **Aufbau:** 15 bis 28 Sekunden, Hook-Satz höchstens 12 Wörter, kurze Sätze genau auf den Bildmoment, Wort-Untertitel mit 1 bis 3 Wörtern, Musik nie unter der Stimme, in der Beschreibung „AI voice“. Look des jeweiligen Kanals bleibt.
+- **Guessland, „3 clues, 1 country“:** Kamera fliegt über die Reliefkarte, die Stimme gibt drei Hinweise von schwer bis leicht, bei jedem fallen Länder aus der Auswahl weg. Hook: „Three clues. Most people need all of them.“ Mindestens 4 Sekunden Ratezeit vor der Lösung.
+- **Map Lies, „Your map hides this“:** eine verblüffende Kartentatsache, als Route gezeigt. Erste Folge: von Detroit genau nach Süden, und man landet in Kanada.
+- **History Royale, „Wait, THAT is older?“:** zwei Dinge, die zeitlich niemand richtig einordnet, Lebenslinien als Beweis. Erste Folge: Lehre in Oxford gegen Gründung von Tenochtitlan. Nicht dieselben Paare wie in „Which is older“.
+- Alle Fakten vor dem Bauen auf einer geöffneten guten Quelle prüfen.
+- **Nicht dabei:** Block Hits (dort läuft der Originalsong) und GOAT Vault (fester Kanal-Song, keine auswertbaren Zahlen). Klappt der Test, GOAT Vault neu überlegen.
 
 ## Sportkanal „GOAT Vault" (seit 23.12.2026, früher „The Streets Will Never Forget")
 - Wunsch von Adrian: beliebter Sport aller Art, 1 Video pro Tag um 18:00 Wien, Warteschlange `sport`. Claude betreut den Kanal allein.

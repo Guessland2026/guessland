@@ -42,6 +42,7 @@ Vor jedem Lauf lesen, zusammen mit PLAN.md. Alles auf Englisch, 9:16. **Alle Rei
 - **History Royale:** gemalte Bilder im selben Ölgemälde-Stil, Kerzenlicht, schwebender Goldstaub, Uhr oder goldenes Schild.
 
 ## Sprecherstimme
+- **Seit 2.1.2027:** Kostenlose Stimme Kokoro vorhanden. Für die Testvideos in PLAN.md „Sprecherstimme testen“ nur diese verwenden. Die ElevenLabs-Regeln darunter gelten weiter für die bestehenden Reihen.
 - Stimme: ElevenLabs voice_id `Seca2SXp7hIZ3wdrjhWc`, Modell `eleven_v4`, generations_count 1, Zeilen mit [long pause] trennen. Kosten vorher mit estimate_only prüfen. **Nichts kaufen, kein Mehrverbrauch:** nur wenn `character_limit - character_count` mindestens 1,2-mal so groß ist wie die Schätzung (Guthaben kommt am 16.1.2027 wieder; danach höchstens etwa 2 Folgen-Stimmen pro Lauf, die Guessland-Reels haben Vorrang). Sonst Folge nur mit Musik und Text.
 - Unter der Stimme läuft NIE Musik. `v2.STIMME=(mp3,[(von,bis,platz)])`, Musik nur in den Lücken: `v2.LUECKENMUSIK=True`. Wortzeiten liefert creative_get_flow_run_status.
 
