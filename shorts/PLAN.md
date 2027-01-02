@@ -110,6 +110,7 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 | Two flags are SWAPPED (swap.py sw1–sw3) | Guessland | 5.1. | 12.1., spätestens 19.1. | 3 Videos gebaut (Südamerika 5.1., Europa 7.1., Afrika 9.1., jeweils 20:00) |
 | Stop the counter (siehe „Wochenentscheidung“) | Map Lies | offen | 7 Tage nach Start | noch nicht gebaut |
 | Who is still alive? (siehe „Wochenentscheidung“) | History Royale | offen | 7 Tage nach Start | noch nicht gebaut |
+| Sinnlose Duelle „Can X defend Y?“ | History Royale | offen | 7 Tage nach Start | 3 Ideen, noch nicht gebaut |
 | Beliebter Song, stumm gebaut, Song am Handy | Guessland, History Royale, Map Lies | offen | 7 Tage nach Start | 3 Ideen, noch nicht gebaut |
 | Mit Stimme: Erklärvideos (stimme/plan.json) | Guessland | 6.1. | 13.1., spätestens 20.1. | 3 geplant (6.1., 8.1., 10.1., jeweils 20:00) |
 | Mit Stimme: „Your map hides this“ (stimme/plan.json) | Map Lies | 8.1. | 15.1., spätestens 22.1. | 3 geplant (8.1., 10.1., 12.1., jeweils 20:00) |
@@ -123,6 +124,13 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
   3. Map Lies, „Around the World“ (Daft Punk): Länder gleiten um die Erdkugel und zeigen ihre wahre Größe.
 - Vor dem Bauen prüfen, ob der Song gerade wirklich viel genutzt wird. Adrian bestätigt beim Hochladen, dass er in der App auswählbar ist, sonst Ersatzsong. Kein Songtext im Bild, im Titel oder in der Beschreibung.
 - Adrian immer den Song-Ausschnitt in Minuten und Sekunden schreiben. Diese Videos zählen nicht zu den täglich nötigen Videos, damit nichts ausfällt, wenn er nicht dazukommt.
+
+### Sinnlose Duelle im Brainrot-Stil (Auftrag von Adrian, 2.1.2027, Kanal History Royale)
+- **Prinzip:** völlig absurde Frage, todernst erzählt wie eine epische Schlacht. Hook immer „Can <Figur> defend <Unsinn>?“ bzw. „Can <Figur> beat <Unsinn>?“. Groß und dramatisch inszeniert, 2 bis 3 Runden, jede übertriebener, am Ende ein unerwarteter Sieger. 12 bis 20 Sekunden.
+- **Erste 3 Folgen:** 1. Can Napoleon defend 3,000 rabbits? · 2. Can Julius Caesar save THIS penalty? (Schütze ist ein Katapult) · 3. Can Genghis Khan beat a self-checkout?
+- Ernste Kokoro-Stimme ohne Musik darunter, oder stumm gebaut mit beliebtem Song (dann wie im Abschnitt „Videos mit sehr beliebten Songs“). Als klaren Spaß erkennbar, keine erfundenen Zahlen als Fakten.
+- **Nicht verwenden:** Hitler und andere Verantwortliche für Massenmorde der jüngeren Geschichte, Opfer, Kriege der Gegenwart, lebende Personen (auch keine Fußballer), fremde Brainrot-Figuren. Eigene Figuren und gemeinfreie Porträts.
+- Zählt als Testformat: 3 Folgen, Urteil nach den Regeln oben. Höchstens 2 pro Woche, damit der Kanal nicht zu Wegwerf-Inhalten wird.
 
 ### Sprecherstimme testen (Auftrag von Adrian, 2.1.2027: die kostenlose Stimme auch auf den anderen Kanälen mit neuen Videoideen ausprobieren)
 - **Je Kanal 3 Folgen** für Guessland, Map Lies und History Royale, beim nächsten Bau-Lauf beginnen, 1 bis 2 je Kanal und Lauf. Sie zählen zum Drittel Testvideos und bekommen gute Plätze. Urteil nach den Regeln oben, zuerst nach angesehenem Anteil, dann nach Aufrufen.
