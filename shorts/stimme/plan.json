@@ -174,6 +174,90 @@
    "art": "Sinnloses Duell",
    "datei": "shorts/stimme/duell_kasse.mp4",
    "erzaehlung": "Can Genghis Khan beat a self-checkout? He has conquered an empire. Now, he needs milk. Round one. Unexpected item in the bagging area. It is his horse. Round two. He demands surrender. Do you have a loyalty card? Round three. He brings the whole army. Please wait for assistance. They have been waiting since Tuesday. Winner. The machine."
+  },
+  {
+   "kanal": "guessland",
+   "publish_at": "2027-01-11T20:00:00+01:00",
+   "name": "warmer_fluss",
+   "title": "Why is this river HOT in the middle of winter? ♨️ #shorts",
+   "hook": "Why is this river hot, in the middle of winter?",
+   "erzaehlung": "Why is this river hot, in the middle of winter? Snow all around, and people swimming. The secret is underground. Rain sinks deep into the rock. The deeper it goes, the hotter the Earth gets. Near a volcano, much hotter. The water heats up, and finds a crack. Up it comes. And the river is warm, all year.",
+   "szenen": "Verschneites Tal (Island, Reykjadalur) mit dampfendem Bach; Schnitt durch den Boden, Regentropfen sinkt, Thermometer steigt mit der Tiefe; Magma darunter; Wasser steigt durch Spalte; zurück zum dampfenden Bach. Temperatur-Zunahme pro km Tiefe vor dem Bau prüfen.",
+   "quellen": [],
+   "status": "offen",
+   "hinweis": "Entwurf von Claude (2.1.2027). Alle Fakten vor dem Bau auf einer geöffneten guten Quelle prüfen, Quellen eintragen."
+  },
+  {
+   "kanal": "guessland",
+   "publish_at": "2027-01-12T20:00:00+01:00",
+   "name": "hurrikan_aequator",
+   "title": "Hurricanes almost NEVER form on the equator. Why? 🌀 #shorts",
+   "hook": "Hurricanes almost never form on the equator.",
+   "erzaehlung": "Hurricanes almost never form on the equator. But it's the hottest ocean on Earth! A hurricane needs warm sea water, and warm, wet air that rises. That part is easy here. But it also needs a spin. And the spin comes from Earth turning. On the equator, that push is zero. No spin, no hurricane. Move a bit north or south, and the spin kicks in.",
+   "szenen": "Globus mit leuchtendem Äquatorband, Sturmsymbole erscheinen nördlich und südlich, nie auf der Linie; warme Meeroberfläche, aufsteigende Luft; Drehpfeil der Erde, Corioliskraft als Pfeil, am Äquator null; Wirbel startet bei etwa 5 Grad. Mindesttemperatur (rund 26 °C) und Abstand vom Äquator vor dem Bau prüfen.",
+   "quellen": [],
+   "status": "offen",
+   "hinweis": "Entwurf von Claude (2.1.2027). Alle Fakten vor dem Bau auf einer geöffneten guten Quelle prüfen, Quellen eintragen."
+  },
+  {
+   "kanal": "guessland",
+   "publish_at": "2027-01-13T20:00:00+01:00",
+   "name": "wuesten_linie",
+   "title": "Why are the world's big deserts on the SAME two lines? 🏜️ #shorts",
+   "hook": "The world's big deserts sit on the same two lines.",
+   "erzaehlung": "The world's big deserts sit on the same two lines. Sahara, Arabia, Kalahari, Australia. Why there? At the equator, hot air rises, and drops its rain. The jungle gets it all. Then that dry air travels north and south. And comes down again, right here. Dry air falling means almost no clouds. Almost no rain. A desert.",
+   "szenen": "Weltkarte, Wüsten leuchten gelb, zwei Linien (ca. 30 Grad N und S) fahren ein; Seitenansicht: Luft steigt am Äquator, Regen, strömt polwärts, sinkt ab; Wolken verschwinden; zurück zur Karte. Hadley-Zelle und Breitengrade vor dem Bau prüfen.",
+   "quellen": [],
+   "status": "offen",
+   "hinweis": "Entwurf von Claude (2.1.2027). Alle Fakten vor dem Bau auf einer geöffneten guten Quelle prüfen, Quellen eintragen."
+  },
+  {
+   "kanal": "guessland",
+   "publish_at": "2027-01-14T20:00:00+01:00",
+   "name": "salziges_meer",
+   "title": "Why is the sea salty, but rivers are not? 🌊 #shorts",
+   "hook": "Rivers are fresh. So why is the sea salty?",
+   "erzaehlung": "Rivers are fresh. So why is the sea salty? Rain is a tiny bit acidic. It eats at rocks, and picks up minerals. Rivers carry them to the sea. Then the sun heats the sea. Water evaporates. The salt stays behind. For millions of years. Drop by drop, the sea got salty. And it is still happening today.",
+   "szenen": "Fluss mit Süßwasser-Anzeige, Meer mit Salz-Anzeige; Regen auf Fels, Körnchen lösen sich; Fluss trägt sie ins Meer; Sonne, Wasser steigt als Dampf auf, Salz bleibt; Zeitraffer; Salzgehalt (rund 3,5 %) vor dem Bau prüfen.",
+   "quellen": [],
+   "status": "offen",
+   "hinweis": "Entwurf von Claude (2.1.2027). Alle Fakten vor dem Bau auf einer geöffneten guten Quelle prüfen, Quellen eintragen."
+  },
+  {
+   "kanal": "guessland",
+   "publish_at": "2027-01-15T20:00:00+01:00",
+   "name": "mitternachtssonne",
+   "title": "In this country the sun does NOT set for weeks ☀️ #shorts",
+   "hook": "In this place, the sun does not set for weeks.",
+   "erzaehlung": "In this place, the sun does not set for weeks. It's midnight, and it's bright. Why? Earth is tilted. In summer, the north leans toward the Sun. Up here, the Sun just circles the sky. It never goes down. But in winter, the north leans away. And for weeks, it never comes up at all.",
+   "szenen": "Norwegen oder Spitzbergen, Uhr zeigt 00:00, Sonne tief am Himmel; Erde mit Achsneigung um die Sonne; Polarkreis leuchtet; Sonne kreist am Himmel; Winter: Dunkelheit. Achsneigung (rund 23,4 Grad) und Dauer je Ort vor dem Bau prüfen.",
+   "quellen": [],
+   "status": "offen",
+   "hinweis": "Entwurf von Claude (2.1.2027). Alle Fakten vor dem Bau auf einer geöffneten guten Quelle prüfen, Quellen eintragen."
+  },
+  {
+   "kanal": "guessland",
+   "publish_at": "2027-01-16T20:00:00+01:00",
+   "name": "geysir",
+   "title": "Why does the ground SHOOT water into the sky? 💦 #shorts",
+   "hook": "The ground here shoots water into the sky.",
+   "erzaehlung": "The ground here shoots water into the sky. Like a clock. Below it, there's a narrow pipe full of water. Deep down, hot rock heats it. Way past boiling. But the water on top presses down, and keeps it from boiling. Until a little spills out. The pressure drops. Everything turns to steam at once. And boom.",
+   "szenen": "Geysir-Ausbruch in Sekunde 0 (Island Strokkur oder Yellowstone Old Faithful), dann Schnitt durch den Boden: enges Rohr, heißes Gestein, Druck-Anzeige, Überlaufen, Druck fällt, Dampf, Ausbruch; Ende wieder Ausbruch. Höhe und Takt vor dem Bau prüfen.",
+   "quellen": [],
+   "status": "offen",
+   "hinweis": "Entwurf von Claude (2.1.2027). Alle Fakten vor dem Bau auf einer geöffneten guten Quelle prüfen, Quellen eintragen."
+  },
+  {
+   "kanal": "guessland",
+   "publish_at": "2027-01-17T20:00:00+01:00",
+   "name": "totes_meer",
+   "title": "Why you CAN'T sink in this sea 🛟 #shorts",
+   "hook": "You can't sink in this sea. Even if you try.",
+   "erzaehlung": "You can't sink in this sea. Even if you try. The Dead Sea. Rivers flow in, but no river flows out. The only way out for the water, is up. The hot sun evaporates it. The salt stays. Now the water is so salty, it's heavier than you. So it pushes you up. You float, like a cork.",
+   "szenen": "Mensch liest Zeitung auf dem Wasser; Karte: Jordan fließt hinein, kein Abfluss; Sonne, Verdunstung, Salz bleibt; Dichte-Waage Wasser gegen Mensch; zurück zum Schwimmenden. Salzgehalt (rund 30 %) vor dem Bau prüfen.",
+   "quellen": [],
+   "status": "offen",
+   "hinweis": "Entwurf von Claude (2.1.2027). Alle Fakten vor dem Bau auf einer geöffneten guten Quelle prüfen, Quellen eintragen."
   }
  ],
  "stimmen": {
