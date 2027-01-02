@@ -67,7 +67,8 @@
    "erzaehlung": "This warship sank before it left the harbour. Stockholm, 1628. The Vasa was the pride of Sweden, with two decks of heavy bronze guns. Crowds came to watch her first trip. A light wind hit the sails. She leaned over. Water poured in through the open gun ports. She had sailed about thirteen hundred meters. Too narrow, too top-heavy. 333 years later, they pulled her up, and you can still visit her today.",
    "szenen": "Schiff legt ab, Zuschauer jubeln; Meterzähler bis 1300; Neigung, Wasser in den Luken; Querschnitt zeigt zu viel Gewicht oben; Hebung 1961.",
    "quellen": [
-    "https://www.vasamuseet.se/en/vasa-history/disaster", "https://www.vasamuseet.se/en/visit/exhibitions/brickwrecks/brickwrecks-english-text/vasa/first-the-worst"
+    "https://www.vasamuseet.se/en/vasa-history/disaster",
+    "https://www.vasamuseet.se/en/visit/exhibitions/brickwrecks/brickwrecks-english-text/vasa/first-the-worst"
    ],
    "status": "offen"
   },
@@ -83,6 +84,48 @@
     "https://www.cia.gov/the-world-factbook/about/archives/2022/countries/egypt",
     "https://science.nasa.gov/earth/earth-observatory/the-nile-deltas-disappearing-farmland-149183/",
     "https://artsandculture.google.com/asset/city-lights-illuminate-the-nile/PwEiB8ii8fHvEA"
+   ],
+   "status": "offen"
+  },
+  {
+   "kanal": "maplies",
+   "publish_at": "2027-01-08T20:00:00+01:00",
+   "name": "detroit_sueden",
+   "title": "Drive SOUTH from the USA... and land in Canada?! 🤯 #shorts",
+   "hook": "Go south from here, and you reach Canada.",
+   "erzaehlung": "Go south from here, and you reach Canada. No, that is not a mistake. This is Detroit. Canada is supposed to be up there, right? But watch the border. It bends, follows the river, and slips underneath the city. So straight south across the water is Windsor, Canada. Your head draws a straight line. The real border never did.",
+   "szenen": "Auto startet, Kompass zeigt nach Süden; Zuschauer erwartet Ohio; Grenze zeichnet sich als leuchtende Linie um Detroit; Ankunft in Windsor; Karte zoomt heraus.",
+   "quellen": [
+    "https://www.kottke.org/18/07/the-geography-of-the-us-is-weirder-than-you-think",
+    "eigene Koordinaten: Detroit 42,33 N, Windsor 42,31 N, fast gleiche Länge"
+   ],
+   "status": "offen"
+  },
+  {
+   "kanal": "maplies",
+   "publish_at": "2027-01-10T20:00:00+01:00",
+   "name": "maine_afrika",
+   "title": "Which US state is closest to AFRICA? Not Florida 🌍 #shorts",
+   "hook": "Which US state is closest to Africa?",
+   "erzaehlung": "Which US state is closest to Africa? Florida? Nope. North Carolina? Closer, but no. Pick one now. The answer is all the way up here: Maine. From its eastern tip to Morocco, it is about 5,076 kilometers. Florida is more than a thousand kilometers farther away. Why does it feel wrong? Because the coast does not run straight down. It leans far out to the east.",
+   "szenen": "Florida leuchtet und fällt weg, dann North Carolina; 4 Sekunden Ratezeit; Linie von Maine nach Marokko mit Kilometerzähler; Küste kippt sichtbar nach Osten.",
+   "quellen": [
+    "https://www.sciencealert.com/which-us-state-is-closest-to-africa",
+    "Großkreis selbst gerechnet: Maine 5.077 km, Hatteras 6.005 km, Florida (Palm Beach) rund 6.570 km"
+   ],
+   "status": "offen"
+  },
+  {
+   "kanal": "maplies",
+   "publish_at": "2027-01-12T20:00:00+01:00",
+   "name": "reno_la",
+   "title": "This DESERT city is farther west than Los Angeles 🏜️ #shorts",
+   "hook": "Los Angeles is on the west coast. This desert city is farther west.",
+   "erzaehlung": "Los Angeles is on the west coast. This desert city is farther west. It is Reno, in Nevada. You have to cross California's mountains to get there, so it has to be east, right? Now draw a line straight up from Los Angeles. Reno is on the left. California does not stand up straight. It leans, like a slice of pizza sliding off a plate.",
+   "szenen": "LA am Meer, Reno in der Wüste; Ratezeit A oder B; senkrechte Linie fährt von LA hoch; Reno liegt links; Kalifornien wird als schräge Form hervorgehoben.",
+   "quellen": [
+    "https://interestingfacts.com/?p=630",
+    "eigene Koordinaten: Los Angeles 118,24 W, Reno 119,81 W"
    ],
    "status": "offen"
   }

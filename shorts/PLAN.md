@@ -111,7 +111,7 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 | Stop the counter (siehe „Wochenentscheidung“) | Map Lies | offen | 7 Tage nach Start | noch nicht gebaut |
 | Who is still alive? (siehe „Wochenentscheidung“) | History Royale | offen | 7 Tage nach Start | noch nicht gebaut |
 | Mit Stimme: Erklärvideos (stimme/plan.json) | Guessland | 6.1. | 13.1., spätestens 20.1. | 3 geplant (6.1., 8.1., 10.1., jeweils 20:00) |
-| Mit Stimme: „Your map hides this“ (siehe „Sprecherstimme testen“) | Map Lies | offen | 7 Tage nach Start | noch nicht gebaut |
+| Mit Stimme: „Your map hides this“ (stimme/plan.json) | Map Lies | 8.1. | 15.1., spätestens 22.1. | 3 geplant (8.1., 10.1., 12.1., jeweils 20:00) |
 | Mit Stimme: Erklärvideos (stimme/plan.json) | History Royale | 5.1. | 12.1., spätestens 19.1. | 3 geplant (5.1., 7.1., 9.1., jeweils 20:00) |
 
 ### Sprecherstimme testen (Auftrag von Adrian, 2.1.2027: die kostenlose Stimme auch auf den anderen Kanälen mit neuen Videoideen ausprobieren)
@@ -120,7 +120,7 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 - **Technik:** nur Kokoro (kostenlos), nie ElevenLabs-Guthaben. Werkzeug und Einrichtung: werkzeuge/gravity/say.py und stimme.py, Hinweise in gravity/PLAN.md unter „Werkzeug“. stimme.py nutzt fest `am_michael`; das ist die Stimme von GravityCheck3D, für die anderen Kanäle je eine eigene feste Kokoro-Stimme wählen (Vorschlag: History Royale britisch `bm_george`). Vorher eine Probe auf Aussprache von Ländern und Namen prüfen.
 - **Aufbau:** 15 bis 28 Sekunden, Hook-Satz höchstens 12 Wörter, kurze Sätze genau auf den Bildmoment, Wort-Untertitel mit 1 bis 3 Wörtern, Musik nie unter der Stimme, in der Beschreibung „AI voice“. Look des jeweiligen Kanals bleibt.
 - **Guessland und History Royale: Erklärvideos (Adrian, 2.1.2027, ersetzt „3 clues, 1 country“ und „Wait, THAT is older?“):** je 3 Folgen mit Hook, Erzählung, Szenen, Quellen und Termin in shorts/stimme/plan.json. Oxford gegen Azteken gab es schon (28.12. oder früher), nicht wiederholen. Diese Plätze (20:00 Uhr) für die Erklärvideos frei halten. Der Wochenlauf (montags) baut alle Einträge mit status „offen“, früheste zuerst, sie zählen zu seinen höchstens 10 neuen Videos. Ist der Termin weniger als 24 Stunden entfernt, den nächsten freien Tag um 20:00 Uhr nehmen. Nach dem Bau status auf „gebaut“ setzen.
-- **Map Lies, „Your map hides this“:** eine verblüffende Kartentatsache, als Route gezeigt. Erste Folge: von Detroit genau nach Süden, und man landet in Kanada.
+- **Map Lies, „Your map hides this“:** verblüffende Kartentatsachen als gezeigte Route, 3 Folgen mit Erzählung und Terminen ebenfalls in shorts/stimme/plan.json.
 - Alle Fakten vor dem Bauen auf einer geöffneten guten Quelle prüfen.
 - **Nicht dabei:** Block Hits (dort läuft der Originalsong) und GOAT Vault (fester Kanal-Song, keine auswertbaren Zahlen). Klappt der Test, GOAT Vault neu überlegen.
 
