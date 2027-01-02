@@ -18,3 +18,6 @@ Regeln: shorts/PLAN.md „Hype-Videos mit beliebtem Song". Baut 1080x1920, 24 Bi
 - Oben bis y 330 liegt das Messgerät, unten ab y 1340 der Untertitel (`uy` je Szene verschiebt ihn). Schilder und Augen dort vermeiden.
 - Figur und Gary müssen in jeder Szene per `nur(szene, …)` in die Szene gehängt werden.
 - Nichts Längliches an Mund oder Nase (ein Eiszapfen sah aus wie eine Zigarette).
+- `neig` negativ = wütender Blick, positiv = traurig. Kokoro liest manches falsch: im Text `{"laut":"Lautschrift"}` angeben, mit `hoer.py` (sherpa-onnx) gegenprüfen.
+- Szene nachbessern: nur die betroffenen Bilder in fr_f<n>/ löschen und `bash bau.sh n` erneut starten, der Rest bleibt.
+- `python3 veroeff.py n daten.json` legt das Video ins Repo, trägt es in plan.json ein und ergänzt daten.json für die Seite (Titel, Texte und Termine der neuen Nummern dort vorher ergänzen).
