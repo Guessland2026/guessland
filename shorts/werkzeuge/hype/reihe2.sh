@@ -1,0 +1,2 @@
+# zweiter Arbeiter: nimmt den letzten Eintrag aus reihe.txt (nie mehr als 2 Filme gleichzeitig)
+cd /home/claude; while true; do n=$(grep -vxFf erledigt.txt reihe.txt | tail -1); e=$(grep -vxFf erledigt.txt reihe.txt | head -1); if [ -z "$n" ] || [ "$n" = "$e" ]; then sleep 7; continue; fi; grep -vx "$n" reihe.txt > r.tmp; cat r.tmp > reihe.txt; (cd r_$n && bash bau.sh $n && cp f$n.mp4 /home/claude/hype/) >> reihe.log 2>&1; echo $n >> erledigt.txt; done

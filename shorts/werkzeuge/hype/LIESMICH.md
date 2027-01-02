@@ -21,3 +21,12 @@ Regeln: shorts/PLAN.md „Hype-Videos mit beliebtem Song". Baut 1080x1920, 24 Bi
 - `neig` negativ = wütender Blick, positiv = traurig. Kokoro liest manches falsch: im Text `{"laut":"Lautschrift"}` angeben, mit `hoer.py` (sherpa-onnx) gegenprüfen.
 - Szene nachbessern: nur die betroffenen Bilder in fr_f<n>/ löschen und `bash bau.sh n` erneut starten, der Rest bleibt.
 - `python3 veroeff.py n daten.json` legt das Video ins Repo, trägt es in plan.json ein und ergänzt daten.json für die Seite (Titel, Texte und Termine der neuen Nummern dort vorher ergänzen).
+
+## Seit Teil 2 (Nr. 9 bis 16)
+- **Neue Filme mit `start.js` beginnen** (Vorlage f13.js, f15.js): `const S=await start(nr)` liefert Zeiten und `ton()`, dazu `hookkamera`, `ruhe`. Am Ende `h.film(Z,{…},{v2:true})`: schaltet Lichtstrahlen, Staub, farbige Untertitel und Panik-Zoom ein. Alte Filme ohne `v2` sehen aus wie vorher.
+- `neu.js`: Kamel, Land mit Gesicht (`landfigur`), Kevin (Schwarzes Loch) mit `linse()` (verbiegt das Bild), Planeten mit Gesicht, Wüste, Restaurant, Museum, Karussell samt Jahrmarkt, Minigolf, Raumstation, Bad, Turm von Pisa, Herzen, Münzen, Koffer, Schilder. Alles auf einen Blick: `bash b.sh probe s 0 1 2 … 13`.
+- Je Szene möglich: `uy` (Höhe des Untertitels), `keinUT`, `vor(u,t,S,kam)`, `nach(u,t,S,Z)`, `ruhig` (kein Panik-Zoom). `h.strahlen(szene,farbe,staerke,ort)`, `szene.staub=0` schaltet Staub aus.
+- Texte für 9 bis 16 stehen in `texte2.py` (schreibt texte.json). Andere Aussprache: `laut`. „Hole in one“ klang sonst wie „Hell in one“.
+- **Rendern:** `bash los.sh n` friert den Stand ein und stellt den Film an, `reihe.sh` und `reihe2.sh` arbeiten die Reihe ab (ein Film nutzt genau einen Prozessorkern, darum zwei gleichzeitig; rund 15 bis 25 Minuten je Film).
+- `bash chk.sh f9` findet Tippfehler in Sekunden. Louisiana: `node us.cjs; python3 formen2.py` (braucht us-atlas).
+- Schilder nicht auf Höhe des Untertitels stellen (Bild y 1340 bis 1460), sonst `uy:1700`. Köpfe unter y 330 halten, dort liegt das Messgerät.
