@@ -31,3 +31,19 @@ let CAP=[];try{const r=await fetch('/cap_'+window.NAME+'.json');if(r.ok)CAP=awai
 export const UT={y:1240};function ut(t){const c=CAP.findLast(c=>t>=c[0]&&t<c[1]);if(!c)return;const u=t-c[0];txt(c[2],540,typeof UT.y=='function'?UT.y(t):UT.y,92,c[3]?'#ffd500':'#fff',{sc:.82+.18*back(Math.min(1,u/.12)),max:960,rand:.2})}
 export function rand(a=.5){const g=x.createRadialGradient(540,900,620,540,960,1250);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,`rgba(2,4,16,${a})`);x.fillStyle=g;x.fillRect(0,0,W,H)}
 export const schnitt=(t,L)=>{let i=0;while(i<L.length-1&&t>=L[i+1])i++;return[i,t-L[i]]};
+
+// ---- seit 2.1.2027: Kino-Look, Satzzeiten, Staub, Tiefenleiste ----
+// SATZ = [[Anfang,Ende],...] aus zeit_<film>.json; satz(t) -> [Nummer, Sekunden im Satz, Anteil 0..1 bis zum naechsten Satz]
+export let SATZ=[];try{const r=await fetch('/zeit_'+window.NAME+'.json');if(r.ok)SATZ=await r.json()}catch(e){}
+export const satz=(t,D)=>{let i=0;while(i<SATZ.length-1&&t>=SATZ[i+1][0]-.12)i++;const a=i?SATZ[i][0]-.12:0,b=i<SATZ.length-1?SATZ[i+1][0]-.12:D;return[i,t-a,(t-a)/(b-a)]};
+// kino(): nach zeig() aufrufen. Helles leuchtet weich, etwas mehr Kontrast und Farbe.
+const kb=document.createElement('canvas');kb.width=270;kb.height=480;const kx=kb.getContext('2d');
+export function kino(st=.5,sat=1.14){x.save();x.filter=`contrast(1.07) saturate(${sat})`;x.drawImage(ren.domElement,0,0,W,H);x.filter='none';kx.globalCompositeOperation='source-over';kx.filter='brightness(.62) contrast(3.2) blur(7px)';kx.drawImage(ren.domElement,0,0,270,480);kx.filter='none';x.globalCompositeOperation='screen';x.globalAlpha=st;x.imageSmoothingQuality='high';x.drawImage(kb,0,0,W,H);x.restore()}
+// schwebende Teilchen im Kasten w*h*d um den Nullpunkt; lauf(t,vy) laesst sie ziehen
+export function staub(n,w,h,d,c=0xffffff,size=5,a=.6){const p=new Float32Array(n*3),z=[];for(let i=0;i<n;i++)z.push([((i*.7548777)%1-.5)*w,((i*.5698403)%1)*h,((i*.3819660)%1-.5)*d]);const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));const q=document.createElement('canvas');q.width=q.height=32;const k=q.getContext('2d'),G=k.createRadialGradient(16,16,0,16,16,16);G.addColorStop(0,'#fff');G.addColorStop(1,'rgba(255,255,255,0)');k.fillStyle=G;k.fillRect(0,0,32,32);const o=new T.Points(g,new T.PointsMaterial({color:c,size:size*K,sizeAttenuation:false,map:new T.CanvasTexture(q),transparent:true,opacity:a,depthWrite:false,blending:T.AdditiveBlending}));o.frustumCulled=false;o.lauf=(t,vy=.2)=>{z.forEach((q,i)=>{const y=(((q[1]+t*vy*(.7+(i%7)*.1))%h)+h)%h-h/2;p[i*3]=q[0]+Math.sin(t*.6+i)*.06*w/4;p[i*3+1]=y;p[i*3+2]=q[2]});g.attributes.position.needsUpdate=true};o.lauf(0);return o}
+// senkrechte Messleiste rechts: p = 0..1, Marken [[p,Text],...]
+export function leiste(p,marken=[],col='#ffd500',X=985,a=480,b=1120){x.save();x.lineCap='round';x.strokeStyle='rgba(8,10,24,.6)';x.lineWidth=22;x.beginPath();x.moveTo(X,a);x.lineTo(X,b);x.stroke();x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=10;x.beginPath();x.moveTo(X,a);x.lineTo(X,b);x.stroke();x.strokeStyle=col;x.beginPath();x.moveTo(X,a);x.lineTo(X,mix(a,b,cl(p)));x.stroke();x.fillStyle='#fff';x.beginPath();x.arc(X,mix(a,b,cl(p)),19,0,7);x.fill();x.fillStyle=col;x.beginPath();x.arc(X,mix(a,b,cl(p)),12,0,7);x.fill();x.restore();for(const[q,s]of marken)txt(s,X-34,mix(a,b,q),30,p>=q?col:'#fff',{al:'right',a:p>=q?1:.6})}
+// Figur um ihre Koerpermitte statt um die Fuesse drehen: erst rotation setzen, dann mitte(newt,x,y,z)
+export const mitte=(n,X,Y,Z)=>{const v=new T.Vector3(0,.52*n.g.scale.y,0).applyEuler(n.g.rotation);n.g.position.set(X-v.x,Y-v.y,Z-v.z)};
+// Titelblock: Zeile 1 weiss, Zeile 2 gross und gelb, springt beim Erscheinen
+export function titel(a,b,u=9,{g=128,k=72,y=205,col='#ffd500'}={}){txt(a,540,y,k,'#fff',{sc:.85+.15*back(u/.22)});if(b)txt(b,540,y+k*.5+g*.53+14,g,col,{sc:.7+.3*back((u-.06)/.25)})}

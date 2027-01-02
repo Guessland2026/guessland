@@ -118,5 +118,157 @@
    14.4,
    "And forty two folds? You just passed the Moon!"
   ]
+ ],
+ "tunnel": [
+  [
+   0.05,
+   "Jump into this hole, and you fall through the whole planet."
+  ],
+  [
+   "+.5",
+   "Two minutes in, you have already left the crust."
+  ],
+  [
+   "+.5",
+   "Thirteen minutes. You hit the liquid iron core."
+  ],
+  [
+   "+.5",
+   "Nineteen minutes. Dead center. Ten kilometers per second."
+  ],
+  [
+   "+.25",
+   "And you weigh nothing."
+  ],
+  [
+   "+.45",
+   "Now gravity slows you down, all the way up."
+  ],
+  [
+   "+.5",
+   "Thirty eight minutes. Hello, South Pole!"
+  ],
+  [
+   "+.45",
+   "But if nobody grabs you?"
+  ],
+  [
+   "+.3",
+   "You fall right back in. Forever."
+  ]
+ ],
+ "trench": [
+  [
+   0.05,
+   "Drop Mount Everest in here, and it completely disappears."
+  ],
+  [
+   "+.4",
+   "This is the Mariana Trench."
+  ],
+  [
+   "+.4",
+   "The deepest scuba dive ever? Three hundred thirty two meters."
+  ],
+  [
+   "+.4",
+   "The Titanic? Almost four kilometers down."
+  ],
+  [
+   "+.4",
+   "The deepest fish ever filmed? More than eight."
+  ],
+  [
+   "+.4",
+   "And the bottom? Eleven kilometers."
+  ],
+  [
+   "+.4",
+   "Now drop in Everest."
+  ],
+  [
+   "+1.3",
+   "Its peak is still two kilometers under water!"
+  ],
+  [
+   "+.4",
+   "And down here, the water presses like a small car on your fingertip."
+  ]
+ ],
+ "sunwalk": [
+  [
+   0.05,
+   "Walk to the Sun, and you arrive in three thousand years."
+  ],
+  [
+   "+.5",
+   "By car? One hundred seventy years."
+  ],
+  [
+   "+.5",
+   "By jet? Still nineteen years."
+  ],
+  [
+   "+.5",
+   "The fastest spacecraft ever? Nine days."
+  ],
+  [
+   "+.5",
+   "But one thing does it in eight minutes."
+  ],
+  [
+   "+.5",
+   "Light."
+  ],
+  [
+   "+.6",
+   "So if the Sun went out right now,"
+  ],
+  [
+   "+.25",
+   "you would not notice for eight minutes."
+  ],
+  [
+   "+.5",
+   "Are you sure it is still there?"
+  ]
+ ],
+ "cube": [
+  [
+   0.05,
+   "Every human on Earth fits inside this one box."
+  ],
+  [
+   "+.5",
+   "You? Just forty centimeters wide."
+  ],
+  [
+   "+.5",
+   "One million people? A forty meter box."
+  ],
+  [
+   "+.5",
+   "All of America? Smaller than the Eiffel Tower."
+  ],
+  [
+   "+.5",
+   "And all eight billion of us?"
+  ],
+  [
+   "+.6",
+   "Eight hundred meters. Not even the Burj Khalifa!"
+  ],
+  [
+   "+.5",
+   "Drop us into the Grand Canyon,"
+  ],
+  [
+   "+.15",
+   "and there is room for thousands more boxes."
+  ],
+  [
+   "+.5",
+   "So why is there never a free parking spot?"
+  ]
  ]
 }

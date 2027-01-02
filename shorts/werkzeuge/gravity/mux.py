@@ -20,4 +20,4 @@ for t,kn,q in ev:
     z=v2.sfx(kn)*q*.65; j=int(t*SR); z=z[:max(0,N-j)]; fx[:,j:j+len(z)]+=z
 x=mu*g+fx*(1-.55*np.convolve(still,np.ones(k)/k,'same'))+vo
 x[:,-int(.15*SR):]*=np.linspace(1,0,int(.15*SR)); sf.write(G+n+'.wav',np.tanh(x*1.05).T,SR)
-subprocess.run(['ffmpeg','-v','error','-y','-framerate','30','-i',G+f'fr_{n}/%05d.jpg','-i',G+n+'.wav','-c:v','libx264','-preset','medium','-crf','18','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',out],check=True)
+subprocess.run(['ffmpeg','-v','error','-y','-framerate','30','-i',G+f'fr_{n}/%05d.jpg','-i',G+n+'.wav','-c:v','libx264','-preset','medium','-crf','18','-maxrate','12M','-bufsize','24M','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',out],check=True)

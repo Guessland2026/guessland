@@ -1,0 +1,3 @@
+#!/bin/bash
+# Bilderuebersicht, Dauer, Lautheit: bash uebersicht.sh film ...
+cd /home/claude/grav; for n in "$@"; do ffmpeg -v error -y -i $n.mp4 -vf "fps=2,scale=216:-1,tile=12x5" -frames:v 1 ue_$n.jpg; ffprobe -v error -show_entries format=duration,size:stream=codec_name,width,height,avg_frame_rate -of compact $n.mp4; ffmpeg -i $n.mp4 -af volumedetect,ebur128 -f null - 2>&1 | grep -E "I:|max_volume" | tail -2; done
