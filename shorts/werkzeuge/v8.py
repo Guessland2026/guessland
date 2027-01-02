@@ -379,7 +379,6 @@ cheetah=[
  (1,4.4,'Still the human GOAT','BOLT',None,0,'Is he the GOAT of sprinting?','Tell us in the comments!'),
 ],
 ronaldo=[
-<<<<<<< Updated upstream
  (1,3.8,'Ronaldo: the goal machine','{}+',990,0,'career goals','for club and country'),
  (2,3.8,'For Portugal','{}',146,0,'international goals','a world record · 234 caps'),
  (3,3.8,'Champions League','{}',140,0,'goals','the all-time record'),
@@ -387,14 +386,6 @@ ronaldo=[
  (4,3.6,'European nights','{}x',5,0,'Champions League winner',"and 5x Ballon d'Or"),
  (2,3.8,'World Cups','{}',6,0,'tournaments with a goal','the first man ever'),
  (3,4.4,'Our verdict','LEGEND',None,0,'but our GOAT is Messi','Who is YOUR GOAT? Comment!'),
-=======
- (1, 3.8, 'Cristiano Ronaldo: goal machine', '{}+', 990, 0, 'career goals', 'and counting'),
- (2, 3.8, "Ballon d'Or", '{}x', 5, 0, 'best player', '2008 to 2017'),
- (3, 3.8, 'For Portugal', '{}', 146, 0, 'international goals', 'in 234 games'),
- (4, 3.8, 'Champions League', '{}x', 5, 0, 'winner', 'the biggest club prize'),
- (4, 3.8, 'With Portugal', '{}', 3, 0, 'trophies', 'Euro 2016 + 2 Nations Leagues'),
- (2, 3.6, 'His weapon', 'JUMP', None, 0, 'unstoppable in the air', 'one of the greatest ever'),
- (1, 4.4, 'Our verdict', 'LEGEND', None, 0, 'but our GOAT is Messi', 'Who is yours? Comment!'),
 ],
 nadal=[
  (1, 3.8, 'Rafael Nadal: king of clay', '{}x', 14, 0, 'French Open champion', 'a record'),
@@ -521,7 +512,6 @@ lebron=[
  (3, 3.8, 'All-Star', '{}x', 22, 0, 'selections', 'a record'),
  (2, 3.8, '2016', '3-1', None, 0, 'down in the Finals', 'and he still won'),
  (4, 4.4, 'Our verdict', 'GOAT?', None, 0, 'Is he the GOAT of basketball?', 'Tell us in the comments!'),
->>>>>>> Stashed changes
 ],
 )
 def video(k,st):
