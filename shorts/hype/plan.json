@@ -1,0 +1,23 @@
+{
+ "hinweis": "Hype-Videos, Regeln in shorts/PLAN.md „Hype-Videos mit beliebtem Song“. 2 pro Tag und Kanal. Adrian lädt am Handy mit Song privat hoch, Titel „Hype <nr>“. status: offen, gebaut, geplant.",
+ "slots": {
+  "guessland": [
+   "14:00",
+   "22:00"
+  ],
+  "maplies": [
+   "15:00",
+   "22:00"
+  ],
+  "historyroyale": [
+   "16:00",
+   "22:00"
+  ],
+  "gravity": [
+   "15:00",
+   "21:30"
+  ]
+ },
+ "artifact": "09b22b91-58a0-467f-9c31-66e4c81c93f0",
+ "videos": []
+}
