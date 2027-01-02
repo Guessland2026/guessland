@@ -1,6 +1,6 @@
 """Nach dem Push der Videos: python3 eintragen.py <Repo> <Commit-ID> name ... -> traegt fertige Videos in youtube_queue.json und stimme/plan.json ein"""
 import json,sys,os,datetime as dt
-R,sha,N=sys.argv[1],sys.argv[2],sys.argv[3:]
+R,sha,N=(sys.argv+['',''])[1],(sys.argv+['',''])[2],sys.argv[3:]
 AI='🎙️ AI voice (Kokoro). Animation made by us.'
 GL='📲 Guessland, the country quiz game: coming soon to the App Store, free\n🌐 https://guessland2026.github.io/guessland/\n📸 Instagram: @guessland2026\n🎵 TikTok: @guessland202604'
 HR='New history every day. Subscribe so you don’t miss the next one 👑'
