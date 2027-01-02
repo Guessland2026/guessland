@@ -2,57 +2,111 @@
 
 > Zuerst PLAN.md und REIHEN.md lesen, sie gelten dauerhaft. Beim Neuschreiben dieser Datei diesen Hinweis und den Abschnitt „Qualitätsstandard“ behalten.
 
-Stand: 29.12.2026, ca. 19:35 UTC. Stil: Beat + Text, 9:16.
+Stand: 02.01.2027, ca. 18:40 UTC. Stil: Beat + Text, 9:16.
 
 ## Was bei uns läuft und was nicht
-Stand 29.12.2026, ca. 19:35 UTC. Nur öffentliche Videos der letzten 14 Tage, in Klammern Alter und angesehener Anteil. Den Anteil gibt es erst für Videos ab etwa 3 Tagen, für die neuen Kartenquizze fehlt er also noch. Bei unter 100 Aufrufen sagt er fast nichts.
+Stand 02.01.2027, ca. 18:40 UTC. Nur öffentliche Videos der letzten 14 Tage, in Klammern Alter und angesehener Anteil. Bei Videos unter etwa 3 Tagen fehlt der Anteil oder beruht auf sehr wenigen Aufrufen.
 
-- **Guessland:** Das neue Kartenquiz mit fehlendem Land ist der beste Start bisher: „One country vanished“ 3.110 nach gut einem Tag, „Which country is missing from the map?“ 2.001 nach gut 2 Tagen, „3 holes in the map“ 316 nach 2,5 Stunden. Erst drei Videos, darum noch kein Urteil. Auch der Zoom startet gut: „Only the border is showing“ 1.472 nach 8,5 Stunden, „before the map zooms out“ 1.140 nach gut einem Tag. Dazu halten sich „Change ONE color“ (1.815, 71 %) und „One of these flags is wrong“ (1.805, 84 %). Teil 2 der Farben kam nur auf 1.000.
-- **Guessland, gemischt:** „Which is bigger“: „France or Somalia“ 971 nach 14,5 Stunden, aber „Greenland or Algeria“ nur 322 nach 1,6 Tagen.
-- **Guessland, schwach:** „What if“ 183, 17 und 16 (34 und 13 % bei den ersten zwei). „One touch and you switch“ 412 und 51. Sprecher-Reels meist unter 70. Weihnachtsfragen 19 bis 177.
-- **Map Lies:** Fast alles landet bei rund 1.000 bis 1.500. Darüber liegen nur „fit inside Africa“ (5.851, 106 %) und „fit inside China“ (1.761, 86 %). Von den neuen „fit inside“ steht Indien bei 1.470 (2 Tage), Kasachstan bei 1.075 nach 8,5 Stunden, DR Kongo bei 901 (1 Tag). Schwach: „A whole country fits inside South Africa“ 173 und „Botswana vs Austria“ 402.
-- **History Royale:** Die Ausspielung ist seit dem 26.12. wieder da, aber fast nur für Spielvideos: „Genghis Khan vs Mozart“ 1.128 (1 Tag), „Obstacle course 6“ 1.037, „Death Drop“ 994, „Last legend standing“ 994 nach 8,5 Stunden, „Who rules the world?“ 972 (54 %). Vom Quiz lief bisher nur „Was Van Gogh alive when Nintendo was founded?“ (704, 73 %).
-- **History Royale, offen und schwach:** „Could you survive 24 hours in Ancient Rome?“ hat 150 nach 5,5 Stunden. Das ist mehr als alle drei „How X REALLY lived“ nach Tagen (27, 5, 17), für ein Urteil aber zu früh. „What YEAR is it?“ steht bei 2 und 14.
+- **Guessland, stark:** Suchrätsel. Fehlendes Land: „One country vanished“ 3.705 (5 Tage, 94 %), „level 3 is brutal“ 2.817 (3 Tage, 86 %), „3 holes in the map“ 2.165 (90 %), „Which country did I delete“ 2.120 (2,3 Tage). Falsche Flagge: „one flag here is WRONG“ 2.435 (2,2 Tage), der beste neue Start seit dem 30.12. Zoom: 2.114 und 2.112 (je über 82 %). „This tiny country hides between two giants“ steht nach 8 Stunden schon bei 1.438.
+- **Guessland, mittel:** Farbe tauschen 1.821 (71 %), danach 1.021 und 1.198. Größenvergleich 942 bis 1.596. Nicht jede Folge zündet: „Find the missing country“ 1.011, „Your map has 3 holes“ 1.020 nach 19 Stunden.
+- **Guessland, schwach:** „What if“ (23 bis 187, das neueste 53 nach einem Tag), Sprecher-Reels meist unter 75, „One touch and you switch“ (620, 477, 62), Ball im Umriss.
+- **Map Lies:** sehr gleichmäßig, Median 1.208 (47 Videos ab 48 Stunden). Vorn bleibt „fit inside Africa“ (5.853, 101 %). Neu am besten: „Saudi Arabia on top of France“ 1.621 (2,6 Tage, 78 %). Der neue Test „How many EARTHS fit inside the Sun?“ hat 642 nach 7 Stunden, für ein Urteil zu früh. Schwach: „Peru vs France“ 139, „5 countries fit inside Argentina“ 305, „Closest to the equator“ 354 (46 %).
+- **History Royale:** ungleich ausgespielt, Median nur 77 (41 Videos ab 48 Stunden). Spielvideos tragen den Kanal (Landkampf bis 1.272, Hindernislauf 1.039, Arena 1.026). Erster Lichtblick beim Quiz: „Email or the Moon landing: which came first?“ 976 nach 1,3 Tagen. Alltagsding gegen berühmtes Ereignis zieht, „Angkor Wat or Notre-Dame“ steht nach gut 2 Stunden erst bei 16.
+- **History Royale, schwach:** „Could you survive 24 hours in Ancient Rome?“ 164 nach 4 Tagen (95 % angesehen, aber kaum ausgespielt). „How X REALLY lived“ 6 bis 27, „What YEAR is it?“ 3 und 19.
+- **Block Hits:** Median 1.366 (11 Videos ab 48 Stunden), Spanne 1.226 bis 2.148. Vorn zwei Bad-Bunny-Titel. Angesehen werden 41 bis 72 %. „24K Magic“ und „MIA“ stehen bei 23 und 20 %, sind aber keine 2 Tage alt: beim nächsten Lauf prüfen.
+- **GOAT Vault:** nicht mit Windsor verbunden, darum keine Zahlen.
 
 ## Was im Markt auffällt
-Stand 29.12.2026. **Ehrlich vorweg:** Für Geografie-Shorts und für Reels fanden wir wieder keine verlässlichen aktuellen Zahlen. Bei „Could you“ und „What if you“ sind die Belege besser, die Videos sind aber meist Monate alt. „Day in the life“: nichts Belastbares gefunden.
+Stand 02.01.2027. Erste Ausgabe über den ganzen Markt, darum zeigt „Richtung“ meist nur, was gerade oben steht. Einen echten Vergleich gibt es ab der nächsten Ausgabe.
 
-- **Moderne Sache trifft alte Zeit, mit „you“ im Titel:** Beim Kanal Devin Films (alles Shorts, Median 54.810, etwa 1 Minute) stehen „What If a Medieval Knight Woke Up Today?“ bei 1,23 Mio. und „What Would Happen If You Were Born In Dinosaur Era?“ bei 3,63 Mio. Dasselbe Muster fiel aber auch durch: „Accused Of Witchcraft“ 5.426, „Sold Antibiotics During The Black Death“ 8.131. Die Videos sind von Februar und März 2026, seither kam nichts Neues. [1]
-- **„Could you …?“ als Wette:** Bei Bernard Films nennt ein Blogbeitrag vom August „Could You Dig to the Earth's Core?“ mit 36 Mio. und „How Long Would You Survive in Every Era of History?“ mit 9,4 Mio. Aufbau: direkte Ansprache, ein Schauplatz, immer dieselbe Figur, ein Wort Text auf einmal. Der Blog gehört einem Werkzeug-Anbieter und belegt die Zahlen nicht, daher mit Vorsicht. [2]
-- **„Why did this …?“ mit einem Rätsel:** Der aktuellste Beleg. Squire Explains (29 Tsd. Abos, Shorts von rund 1:12) liegt im Dezember im Median bei 27.693. Vorn: „Why Did the Guards Count Forty When One Was Missing?“ 41.274 und „Why Did This Spy Swallow the Same Silver Ball Twice?“ 37.547. Eine unlogische Handlung, deren Grund erst am Ende kommt. [3]
-- **Länderquiz und Länderkugeln:** Auf einer Trendliste stehen „Guess Country By Missing Letters“ (708 Tsd.) und Flaggen mit Schwerkraft als Länderkugeln (1,0 Mio.). Datum und Art der Zahl nennt die Seite nicht. Das Prinzip passt zu uns: Etwas fehlt, und man ergänzt es im Kopf. [4]
-- **Karten allein ziehen nicht:** World Map (125 Tsd. Abos) lebt von alten Videos, der meistgesehene Short zeigt eine Person, die Fähnchen auf eine Karte steckt (527.900, ohne Datum). Eine sichtbare Handlung schlägt das stehende Bild. [5]
+| Bereich | Richtung | Beleg | Was wir daraus machen können |
+|---|---|---|---|
+| Geografie, Quiz | **steigt stark** | MrBeast „Guess The Flag“: 282,4 Mio. seit 19.12., Platz 1 in Indien am 1.1. [1] In den USA war es ebenfalls Platz 1 und fiel am 2.1. aus der Wochenliste. [2] | Flaggen bei Guessland **jetzt** ausbauen |
+| Gaming | oben | „Truly the World's Hardest Game“ 1,8 Mio. in 5 Tagen [3], MrBeast „Rock Paper Scissors Trapdoors“ 117,4 Mio. seit 26.12. [2] | Falltür als Strafe im Geschichtsquiz |
+| Animation | oben | ANIMFOON, kurze Trickgeschichte: 199,4 Mio. seit 25.12. [2] | Bestätigt kleine Geschichten bei Block Hits |
+| Wissenschaft, Technik | oben | „What Happens If A Nail Gets Torn Off?“ 10,6 Mio. in 4 Tagen, „If Planets Replaced the Moon Part 2“ 392 Tsd. an einem Tag [3] | Planeten in wahrer Größe für Map Lies |
+| Tiere | oben | „This cat is INSANELY old...“ 2 Mio. in 3 Tagen [3], Welpe und Babyelefant 142,3 Mio. seit 25.12. [2] | Uralte Tiere gegen Geschichte |
+| Sport | oben | Coach John XC „do you make the team?“ 83,7 Mio. seit 19.12. [2], „Wemby is 7'4"...“ 330 Tsd. in 2 Tagen [3] | „Schaffst DU die Norm?“ und Größenvergleich für GOAT Vault |
+| Film und Serien | oben | „Iconic Voice Actors Behind Your Favorite Movie Characters!“ 1,3 Mio. in 6 Tagen [3] | Nichts, fremde Figuren |
+| Musik | oben | Tanzvideo zu „Daddy Cool“ 261,6 Mio. seit 20.12., ein zweites mit demselben Song 123,9 Mio. seit 28.11. (Indien) [1] | Song für Block Hits |
+| Geschichte, Mythen | kleiner | „People Richer Than Elon Musk …“ 430 Tsd. in 3 Tagen, Mythologie „How to beat a king who won't stay ripped in half“ 1,5 Mio. in 5 Tagen [3] | Aufgabe mit unmöglichem Gegner |
+| Geografie, Erklärung | kleiner | „They Moved a Border for a Lighthouse“ 216 Tsd. in 4 Tagen [3] | Grenz-Kuriosität mit Stimme |
+| Comedy, Familie | oben, teils saisonal | Grinch-Sketch 125,5 Mio. seit 23.12. [2] | Weihnachten **fällt jetzt weg**, nichts nachbauen |
+| Basteln | Dauerbrenner | „DIY Realistic Grapes Craft“ 511,6 Mio., aber vom Juni 2026 [4] | Passt zu keinem Kanal |
+| Politik, Nachrichten | nichts gefunden | Kein solcher Titel unter den ausgelesenen Spitzenplätzen [1][2] | Siehe „Mögliche neue Kanäle“ |
+
+**Die Trends im Einzelnen (Prinzip, Hook, Länge):**
+- **Flaggen mit einer Lücke:** Der Kanal squareheads (887 Tsd. Abos) hat im Dezember und November „What COLOR is the Flag“ mit 4,15 Mio. (15.12., 54 Sekunden) und „What COLOR is this Flag“ mit 1,70 Mio. (28.11., 58 Sekunden). Der Median seiner 24 letzten Shorts liegt bei rund 483 Tsd. (selbst berechnet), andere Flaggenfolgen bei 359 bis 838 Tsd. Hook: Man kennt die Flagge und weiß die Farbe trotzdem nicht. Wir kennen nur Titel und Zahlen, nicht die Bilder. [5] Achtung: Solche Kanäle und MrBeast leben von Personen und riesigem Publikum. Die Zahlen sind keine Prognose für uns.
+- **Kleinerer, ehrlicherer Maßstab:** GEOGG (133 Tsd. Abos) kommt bei 31 Shorts von Oktober bis Dezember auf einen Median von rund 34.700 (selbst berechnet). Vorn „Don't Say the Same Answer as Me!“ 281 Tsd. (29.10., 19 Sekunden) und „Countries With Stars on Their Flags!“ 161 Tsd. (12.11., 48 Sekunden). Auch „How Many Philippines Fit Inside These Countries?“ lief mit 36 Tsd. durchschnittlich: unser „fit inside“ ist dort normal, kein Hit. Stand 8.12. [6]
+- **Direkte Prüfung des Zuschauers:** „do you make the team?“, „Guess …“, „hardest game“: In der ersten Sekunde steht, woran man gemessen wird.
+- **Länge:** In der US-Wochenliste sind 98 von 100 Videos Shorts, im Mittel (Median) 23 Sekunden lang. 77 kommen von Kanälen unter 1 Mio. Abos. [2] Unsere 13 bis 25 Sekunden passen.
+- **Kindervideos** stehen ganz oben (Benimmregeln 161,1 Mio. seit 20.12.) [2], sind für uns aber kein Ziel: eigene Regeln für Kinderinhalte.
+
+**Vergleich mit dem 29.12.:** Neu und klar stärker ist das Flaggenraten. „Etwas fehlt“ bestätigt sich (damals 708 Tsd. beim Länderquiz, jetzt Millionen bei Flaggen, allerdings andere Quellen). Zu „Could you“, „What if you“ und „Why did this“ haben wir diesmal nicht neu gemessen. Weihnachten läuft aus.
+
+**Ehrlich dazu:** Die zwei vorgesehenen Startseiten (veedio.co, returbe.com) ließen sich nicht öffnen, weil die Freigabe dafür fehlt. Fast alle Ersatzquellen verkaufen etwas: [1][2] Trendanalyse im Abo, [3] automatische Shorts, [4] KI-Videos, [5][6] Kanalwerkzeuge. Die Aufrufe stammen laut den Seiten aus öffentlichen YouTube-Daten. Bei den Trends kennen wir Titel und Zahlen, gesehen haben wir die Videos nicht.
 
 ## Nächste Formate
-Stand 29.12.2026. Alle Fakten vor dem Bauen prüfen. Alle unter 25 Sekunden.
+Stand 02.01.2027. Alle Fakten vor dem Bauen prüfen. Alle unter 25 Sekunden. Reihenfolge = Dringlichkeit je Kanal.
 
 | Kanal | Hook (1. Sekunde) | Ablauf | Titelidee |
 |---|---|---|---|
-| Guessland **(Test)** | Zwei Länder heben ab und tauschen verdeckt den Platz: „Two countries SWAPPED“ | Verbindet fehlendes Land und falsche Flagge. 3 Stufen, je 4 Sek. suchen: große Länder, mittlere, kleine Nachbarn. Zur Lösung fliegen beide heim und füllen sich mit ihrer Flagge | Two countries swapped places. Which two? 🔀 |
-| Guessland | Nur eine leuchtende Linie auf schwarzer Karte: „One border. TWO countries“ | Wie „Only the border is showing“, aber gesucht sind beide Nachbarn. 3 Stufen, je 4 Sek., dann füllen sich beide Seiten | One border, two countries. Name both 🔍 |
-| Guessland | Karte mit Loch: „One country VANISHED“ | Reihe fortsetzen, aber jede Folge mit eigener Region (Afrika, Asien, Mittelamerika). Erst die eingeplanten Folgen abwarten, nicht häufen | One country vanished from Africa 🕳️ |
-| Map Lies | Vier Länder schweben über Australien: „One does NOT fit“ | „fit inside“ als Ratespiel: Indien, Argentinien, Kasachstan und Brasilien. 4 Sek. raten, dann fallen sie einzeln hinein, Brasilien ragt über den Rand. Nach Fläche rechnen und das klein dazuschreiben | 3 of these fit inside Australia. One does NOT 🇦🇺 |
-| Map Lies | Weltausschnitt, ein Land pulsiert falsch: „One country is the WRONG size“ | Suchbild wie die falsche Flagge: alle Länder in wahrer Größe, eines ist aufgeblasen. 3 Stufen, der Fehler wird kleiner, zur Lösung schrumpft es zurück | One country here is the wrong size 👀 |
-| History Royale **(Test)** | Gedeckter Tisch in Rom: „Could YOU order breakfast here?“ | 4 Bestellungen, je 3 Sek.: Kaffee, Brot, Tomaten, Käse. Der vorhandene Stempel aus „True or false?“ knallt „YES!“ oder „NOT YET!“, dazu das Jahrhundert, in dem es nach Europa kam. Ersetzt die Idee mit dem Festmahl-Suchbild | Could you order breakfast in Ancient Rome? ☕ |
-| History Royale | Vier Reiche auf der Karte: „PICK ONE NOW!“ | Landkampf mit Reichen statt Personen: Rom, Mongolen, Osmanen, Ägypten. Unter 20 Sek., höchstens ein Landkampf pro Woche, damit er sich nicht abnutzt | Rome vs Mongols vs Ottomans vs Egypt: who takes the map? 🗺️ |
-| History Royale | Uhr 6 AM, Gefahr im ersten Bild: „Could you survive?“ | Zweite Folge der festen Reihe: London 1348. Erst bauen, wenn Rom nach 48 Stunden über 300 Aufrufe hat (eigene Schwelle, kein Marktwert) | Could you survive 24 hours in London, 1348? 🕯️ |
+| Guessland **(Test, zuerst bauen)** | Wehende Flagge, eine Fläche ist leer und grau: „What COLOR is missing?“ | Land steht dabei, drei Farbtöpfe A, B, C. 3 Stufen, je 4 Sek.: Deutschland (Gold), Jamaika (Grün), Estland (Schwarz). Zur Lösung kippt der richtige Topf und die Farbe läuft in die Flagge. Stoff aus `v9.py` | You know this flag. So what COLOR is missing? 🎨 |
+| Guessland | Flaggenwand, eine blinkt falsch: „One is FAKE“ | Bestehende falsche Flagge öfter, jede Folge mit eigenem Thema: nur Sterne, nur Kreuze, nur Afrika. Die Fälschung darf keiner echten Flagge gleichen | Only flags with stars, and one is FAKE ⭐ |
+| Guessland | Winziges Land leuchtet kurz auf: „Did you SEE it?“ | Fortsetzung von „tiny country hides“, sobald es nach 48 Stunden über 1.500 liegt. Kamera fährt zwischen zwei Riesen, 3 Stufen | This country is hiding between two giants again 🔍 |
+| Map Lies **(Trend von außen: Weltraum)** | Abendhimmel über einer Stadt, statt Mond geht Jupiter auf: „This is NOT the Moon“ | Mond, Mars, Neptun, Saturn, Jupiter nacheinander in Mondentfernung, alle maßstabsgetreu (Jupiter rund 40-mal so breit wie der Mond). Der größte zuletzt. `gross.py` mit `kugel()`. Dazuschreiben: nur Größenvergleich, keine echte Möglichkeit | If Jupiter replaced the Moon, your sky would look like THIS 🪐 |
+| Map Lies | Weltausschnitt, ein Land pulsiert: „One country is the WRONG size“ | Aus der letzten Ausgabe, noch offen und jetzt wichtiger: verbindet Suchbild und wahre Größe. 3 Stufen, zur Lösung schrumpft das Land zurück | One country here is the wrong size 👀 |
+| Map Lies | Großes Land landet auf einem bekannten: „That is NOT small“ | Wie „Saudi Arabia on top of France“: Aussage statt „A vs B“, 13 bis 15 Sek., ein Land, ein Aha | Algeria on top of Europe looks WRONG 😳 |
+| History Royale **(Test, Trend von außen: Gaming)** | Drei Legenden auf Falltüren, eine wackelt schon: „Wrong one FALLS“ | „Who was born first?“ in 3 Runden zu je 4 Sek.: Alexander, Caesar, Cleopatra · Mozart, Napoleon, Beethoven · Lincoln gegen Darwin. Dort fällt niemand: beide kamen am 12.2.1809 zur Welt. Verbindet Spielvideo und Quiz | Wrong answer = trapdoor. Who was born first? 🕳️ |
+| History Royale **(Trend von außen: Tiere)** | Uralte Schildkröte blinzelt in die Kamera: „Older than the LIGHT BULB“ | Jonathan auf St. Helena (geschätztes Geburtsjahr 1832, vorher prüfen, auch ob er noch lebt). Jahreszahlen laufen, Erfindungen ploppen um ihn auf, am Ende die Frage, was noch älter ist | This tortoise is older than the light bulb 🐢 |
+| History Royale | Alltagsding gegen Ereignis: „Which came FIRST?“ | „Email or the Moon landing“ fortsetzen, immer ein Ding von heute gegen ein berühmtes Ereignis, keine zwei Bauwerke | Coca-Cola or the Eiffel Tower: which came first? 🥤 |
+| GOAT Vault **(Trend von außen: Coach-Videos)** | Stoppuhr neben einer leeren Startbahn: „Do YOU make the team?“ | Zuschauer vergleicht sich: 100 Meter in Schulnorm, Landesrekord, 9,58. Bei jeder Stufe fallen Figuren weg, am Ende steht nur Bolt. Comic-Stil | Do you make the team? 100 m, 3 levels ⏱️ |
+| GOAT Vault | Zwei Umrisse Rücken an Rücken: „Same league. REALLY.“ | Kleinster gegen größten Spieler der NBA-Geschichte, maßstabsgetreu, dann beide am Korb. Schattenfiguren, Größen prüfen | The shortest and tallest NBA players ever, side by side 🏀 |
+| Block Hits | Tänzer in Glitzer und Discokugel, sofort in Bewegung | „Daddy Cool“ von Boney M. als Solo-Tanzgeschichte. Der Song trägt gerade zwei Riesenhits in Indien. Vorher prüfen, ob er in der App auswählbar und noch nicht im Plan ist | If "Daddy Cool" by Boney M. was a 3D cartoon 🪩 |
+| Block Hits | Erste Szene erzählt den Song, Titel fehlt: Raten | Eine einzelne Folge eines sehr bekannten Songs mit Ratetitel. Erst nach der Auswertung des laufenden Titeltests (4.1.), sonst vermischen sich zwei Tests | Can you name this Drake song from the cartoon? 🎧 |
 
-**Für „What if“:** Drei Folgen, keine über 200 Aufrufe. Die eingeplanten laufen lassen, danach zuerst Themen mit „you“ (REIHEN.md, Ende der Liste), bevor weitere ernste Themen gebaut werden. Ob der feste Vorspann bremst, ist nur eine Vermutung. Ihn zu ändern, entscheidet der Kanalinhaber.
+**Noch offen aus der letzten Ausgabe:** „One border, TWO countries“ (Guessland), „One does NOT fit“ (Map Lies), „Order breakfast in Ancient Rome“ (History Royale). Erst nach den Formaten oben.
 
 ## Was wir weglassen
-Stand 29.12.2026.
-- **„How X REALLY lived“:** vorerst keine neuen Folgen. Alle drei stehen unter 30, auch die vom 26.12., als andere Videos des Kanals am selben Tag liefen.
-- **Weihnachtsfragen, Ball im Umriss, reine Umriss-Rätsel:** keine neuen.
-- **„One touch and you switch“:** keine neuen, bis die eingeplante Folge gemessen ist (bisher 412 und 51).
-- **Lange Rennen, Hindernisläufe und Landkämpfe bei Guessland:** 52 bis 68 % angesehen. Eingeplante laufen lassen, keine neuen bauen. Bei History Royale bleiben sie, dort tragen sie den Kanal.
-- **Bloßes Abfragen** (Hauptstädte, Essen, Zitate, Kennzeichen): nur mit einer Falle oder einer sichtbaren Veränderung im Bild.
-- **Winzige Unterschiede als Pointe** („just barely NOT“): Der Reiz ist der große Irrtum, nicht das Beinahe.
-- **„fit inside“** nicht zweimal hintereinander und keine weiteren Länder nachlegen: Es sind genug eingeplant.
-- **Marktthemen**, die Länder gegeneinander aufhetzen (wer wen fürchtet oder hasst), Tagespolitik und Religion: heikel.
+Stand 02.01.2027.
+- **„What if“ und „How X REALLY lived“:** bleiben pausiert, keine Ausnahme wegen Markttrends.
+- **„Could you survive 24 hours in London, 1348?“:** vorerst nicht bauen. Rom kam in 4 Tagen auf 164, die eigene Schwelle war 300 nach 48 Stunden.
+- **„What YEAR is it?“:** keine dritte Folge, solange die zwei bei 3 und 19 stehen.
+- **Ball im Umriss, „One touch and you switch“, reine Umrisse, Weihnachten:** keine neuen.
+- **Trockene Größenpaare** („Peru vs France: which is bigger?“): nur mit überraschender Aussage im Titel.
+- **Bloßes Abfragen** (Hauptstädte, Essen, Zitate, Kennzeichen): nur mit Falle oder sichtbarer Veränderung.
+- **Lange Rennen und Landkämpfe bei Guessland:** keine neuen. Bei History Royale bleiben sie.
+- **„fit inside“:** nicht zweimal hintereinander, erst die eingeplanten Folgen zeigen.
+- **Markttrends, die nicht zu uns passen:** Kindervideos, Film- und Serienfiguren, Basteln, Tierclips, rührende Familiendramen, Wer-ist-reicher-Listen mit lebenden Personen.
+- **Flaggen nicht überziehen:** höchstens 2 Flaggenvideos am Tag und nie direkt hintereinander.
+- Länder gegeneinander aufhetzen, Tagespolitik, Religion: auf den bestehenden Kanälen nicht.
 - Fremde Videos, Bilder, Musik, Texte, Figuren: nur das Prinzip nutzen.
 
+## Mögliche neue Kanäle
+Stand 02.01.2027. Nur Beobachtung: Kein Kanal wird angelegt, keine Videos gebaut. Entscheidung liegt beim Kanalinhaber. Alle Belege sind Einzelvideos, keine Kanalprüfung. Mit bald sechs Kanälen ist Zeit der größte Engpass.
+
+1. **„Was passiert im Körper, wenn …?“ (3D-Erklärung)**
+   - Beleg: „What Happens If A Nail Gets Torn Off?“ 10,6 Mio. in 4 Tagen, der am schnellsten wachsende Short der Liste. [3] Ob man das mit Körperthemen wiederholen kann, ist nicht geprüft.
+   - Aufwand: hoch, neue 3D-Modelle. Stimme und Physik-Werkzeug sind vorhanden.
+   - Risiko: falsche Gesundheitsaussagen, zu eklige Bilder. Nur mit guten Quellen.
+   - Titel: „What happens when your foot falls asleep?“ · „What a yawn does inside your head“ · „Why your fingers wrinkle in water“
+   - Günstiger Zwischenschritt: erst eine Folge bei GravityCheck3D, falls es dort passt.
+2. **Mythen und Sagen: „How do you beat …?“**
+   - Beleg: „How to beat a king who won't stay ripped in half“ 1,5 Mio. in 5 Tagen. [3]
+   - Aufwand: mittel, gemalte Bilder und Werkzeug von History Royale sind nutzbar.
+   - Risiko: lebende Religionen respektvoll behandeln oder weglassen, keine Figuren aus Spielen und Filmen. Lässt sich zuerst mit 3 Folgen bei History Royale testen.
+   - Titel: „How do you beat a monster that grows two heads?“ · „The only way to beat Medusa“ · „How a hero escaped a maze with one thread“
+3. **Politik, neutral erklärt**
+   - Beleg: dagegen eher als dafür. Unter den ausgelesenen Spitzenplätzen war kein Politik-Titel. [1][2] Eine Studie von 2025 (rund 686.000 Shorts, simulierte Zuschauer) fand, dass die Empfehlungen von politischen Themen weg zu Unterhaltung führen. [7] Zahlen eines kleinen, neutralen Shorts-Kanals haben wir nicht gefunden.
+   - Aufwand: hoch, jede Aussage braucht zwei Quellen und veraltet schnell.
+   - Risiko: hoch. Fehler, Streit in den Kommentaren, Vorwurf der Parteinahme. Feste Regeln: nur Abläufe erklären, keine Wertung, keine Wahlempfehlung, keine nachgemachten Politiker oder Stimmen.
+   - Titel: „Why does the US vote on a Tuesday?“ · „How can you get more votes and still lose?“ · „What does a veto actually do?“
+   - **Einschätzung:** derzeit nicht empfohlen. Wer es testen will, zeigt Wahlsysteme als Karte bei Map Lies, ohne aktuelle Personen.
+
 ## Quellen
-Abgerufen am 29.12.2026, in Klammern der Datenstand der Seite. Eigene YouTube-Daten (29.12.2026) · [1] [Devin Films](https://vidiq.com/youtube-stats/channel/@devin_films/videos/) (29.12.2026) · [2] [PassiveShorts über Bernard Films](https://passiveshorts.com/blog/bernard-films-channel-breakdown/) (August 2026, Anbieter-Blog) · [3] [Squire Explains](https://vidiq.com/youtube-stats/channel/@squireexplains/videos/index.md) (24.12.2026) · [4] [Hooked, Trendliste Geografie](https://www.hooked.so/viral-videos/youtube/geography) (ohne Datum) · [5] [World Map](https://vidiq.com/youtube-stats/channel/UChDmf55WYF2keOb-khGk1iw) (29.12.2026). Angesehen, aber ohne Nutzen für uns: Map Men, Philosos Historians, Noah Jay Wood, Mr. Terry History, Geo Facts (Stand Juli 2025), FluxNote (keine Belege). Nicht lesbar: zwei Snapchat-Themenseiten und Globe Guess.
+Abgerufen am 02.01.2027, in Klammern der Datenstand der Seite. Eigene YouTube-Daten (02.01.2027) · [1] [Trend Report, Indien](https://trendreport.com/videos/most-viewed/in-india/) (1.1.2027, nur Platz 1 bis 25 gelesen) · [2] [Trend Report, USA](https://trendreport.com/videos/most-viewed/in-united-states/) (2.1.2027, Platz 1 bis 20 ausgelesen) · [3] [KreoGrid, steigende Shorts je Nische](https://kreogrid.ai/shorts-trends) (2.1.2027, nach Aufrufen pro Stunde, zeigt nur Steigendes) · [4] [Revid, meistgesehene Shorts 2026](https://www.revid.ai/viral-rankings/most-viewed-youtube-shorts-of-2026) (27.12.2026) · [5] [squareheads bei vidIQ](https://vidiq.com/youtube-stats/channel/@squareheadsgaming/videos/) (2.1.2027) · [6] [GEOGG bei vidIQ](https://vidiq.com/youtube-stats/channel/@g3og0d/videos/) (8.12.2026) · [7] [Fast Company zur Studie über Politik in Shorts](https://www.fastcompany.com/91369323/youtube-shorts-algorithm-steers-users-away-from-political-content) (17.7.2025).
+
+Angesehen, aber kaum brauchbar: [Virlo](https://virlo.ai/data/most-viewed-youtube-shorts) (fast nur ältere Videos), [Wave Vision](https://www.wavevision.io/blog/short-form-video-trends-2027) (Prognosen), [Viral Camera](https://viral.camera/youtube-shorts-trends-what-formats-are-blowing-up-right-now) (keine Belege), [NowPopHub](https://nowpophub.com/us/youtube) (kaum Shorts), [vidIQ-Trendkanäle](https://vidiq.com/youtube-stats/top/trending-youtube-channels/) (vor allem Musik und Familie). Nicht lesbar: veedio.co, returbe.com.
 
 ## Umstellung am 21.12.2026
 - **History Royale:** Arena und Parkour auf Januar verschoben (1 pro Tag), dafür „True or false“ und neu „Which is older?“ (o1 bis o3).
