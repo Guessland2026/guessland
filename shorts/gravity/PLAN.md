@@ -12,6 +12,12 @@ Stand 1.1.2027. Adrian: Name, Ideen und Inhalt Claude überlassen, 4 Uploads pro
 - Sprecherstimme: kostenlos mit Kokoro (say.py, Stimme `am_michael`, Tempo 1.12), nie Musik unter der Stimme, kurze Sätze genau auf den Bildmoment (stimme.json, dann `python3 stimme.py <film>`: erzeugt Ton und Untertitel; erst danach rendern). Kokoro ist Open Source (Apache 2.0) und kostenlos, auch kommerziell.
 - Lieber 2 gute als 4 schwache Videos am Tag. Urteil je Serie ab 3 Videos und 7 Tagen.
 
+**Wiedergabedauer und neue Ideen (Adrian, 2.1.2027: das Endprodukt soll maximal gut ankommen; immer wieder spannende Themen suchen, die man sich länger ansieht)**
+- Ziel ist, dass möglichst viele bis zum Ende schauen. Vor dem Bauen prüfen: Welche Frage bleibt bis zum Schluss offen? Kommt alle 2 bis 3 Sekunden etwas Neues? Steigert es sich? Führt das Ende möglichst nahtlos zum Anfang zurück? Fehlt eins davon, Idee umbauen oder weglassen.
+- Mindestens zweimal pro Woche (mittwochs und sonntags) im Internet nachsehen, welche Physik-, Weltraum-, Größen- und „Was wäre wenn“-Themen gerade gut laufen (höchstens 10 Seiten). Mindestens 5 neue Ideen mit Hook-Satz und Auflösung unten ergänzen, schwache streichen. Nur Themen und Mechanik als Anregung nehmen, nie fremde Videos nachbauen.
+- Vor jedem Bau die offenen Ideen vergleichen und die spannendsten zuerst nehmen, nicht stur der Reihe nach.
+- Sobald Zahlen da sind, zählt zuerst der angesehene Anteil, dann die Aufrufe. Beste Themen als neue Folge mit anderer Frage weiterführen.
+
 **Serien und nächste Themen** (Fakten vor dem Bauen prüfen)
 1. Andere Welten: Regen auf anderen Planeten · Basketball-Wurf auf dem Mond · Wie weit fliegt ein Golfball auf dem Mars? · Auto bremst auf Eis, Erde und Mond · Wie schwer wärst du auf jedem Planeten? · Pendel auf 5 Welten
 2. Zahlen, die explodieren: Reiskörner auf dem Schachbrett · 1 Cent 30 Tage verdoppeln · Million gegen Milliarde in Sekunden · Wie oft kann man Karten mischen? · Seerosen-Teich am Tag 29
