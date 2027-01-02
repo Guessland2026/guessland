@@ -135,7 +135,8 @@
     "https://interestingfacts.com/?p=630",
     "eigene Koordinaten: Los Angeles 118,24 W, Reno 119,81 W"
    ],
-   "status": "offen"
+   "status": "gebaut",
+   "datei": "shorts/stimme/reno_la.mp4"
   },
   {
    "kanal": "historyroyale",
@@ -156,6 +157,16 @@
    "status": "gebaut",
    "art": "Sinnloses Duell",
    "datei": "shorts/stimme/duell_hasen.mp4"
+  },
+  {
+   "kanal": "historyroyale",
+   "publish_at": "2027-01-11T20:00:00+01:00",
+   "name": "duell_kasse",
+   "title": "Can Genghis Khan beat a self-checkout? 🛒 #shorts",
+   "hook": "",
+   "status": "gebaut",
+   "art": "Sinnloses Duell",
+   "datei": "shorts/stimme/duell_kasse.mp4"
   }
  ]
 }
