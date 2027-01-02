@@ -167,6 +167,11 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 - Alle Fakten vor dem Bauen auf einer geöffneten guten Quelle prüfen.
 - **Gebaut am 2.1.2027:** alle 9 Erklärvideos und die 3 Duelle, Werkzeug und Anleitung: werkzeuge/erklaer/LIESMICH.md. Feste Stimmen: History Royale `bm_george`, Guessland `af_heart`, Map Lies `am_puck`. Nach dem Sprechen immer gegenhören (`hoer.py`): Kokoro liest Jahreszahlen sonst als Tausender („one thousand five hundred …“) und „lives“ falsch; die Korrekturen stehen in `stimme.py`.
 - **Nicht dabei:** Block Hits (dort läuft der Originalsong) und GOAT Vault (fester Kanal-Song, keine auswertbaren Zahlen). Klappt der Test, GOAT Vault neu überlegen.
+- **Maßstab ist, was auf YouTube Shorts ankommt (Adrian, 2.1.2027: Stimmen und Qualität sollen genau so sein, wie sie auf Shorts gut ankommen; Claude entscheidet selbst, „es soll einfach alles laufen“):**
+  - Stimmen: Nach 7 Tagen und mindestens 3 Folgen je Stimme im Wochenlauf (montags) den angesehenen Anteil der Sprecher-Videos je Kanal vergleichen. Liegt eine Stimme klar unter den Folgen ohne Stimme oder unter den anderen Stimmen, eine andere kostenlose Kokoro-Stimme testen (vorher Probe gegenhören). Die beste Stimme je Kanal bleibt fest und wird hier eingetragen.
+  - Qualität: Bewegung ab Sekunde 0, Hook-Satz in der ersten Sekunde, alle 2 bis 3 Sekunden etwas Neues, durchgehende Wort-Untertitel, scharfes 1080x1920-Bild, Auflösung erst am Schluss, Ende führt möglichst zum Anfang zurück.
+  - Markt: Beim Wochenlauf kurz prüfen, welche Erklär-Shorts gerade gut laufen (höchstens 10 Seiten), Look, Länge und Tempo daran anpassen, nie fremde Videos nachbauen. Schwache Formate ersetzen, starke mit neuen Fragen weiterführen, ohne Rückfrage an Adrian.
+  - Nachschub: Laufen die Sprecher-Videos nicht klar schlechter als der Rest, im Wochenlauf je Kanal 2 bis 3 neue Erklärvideos in shorts/stimme/plan.json eintragen (status „offen“), damit die 20:00-Plätze nach dem 12.01.2027 nicht leer bleiben.
 
 ## Sportkanal „GOAT Vault" (seit 23.12.2026, früher „The Streets Will Never Forget")
 - Wunsch von Adrian: beliebter Sport aller Art, 1 Video pro Tag um 18:00 Wien, Warteschlange `sport`. Claude betreut den Kanal allein.
