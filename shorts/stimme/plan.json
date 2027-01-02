@@ -1,0 +1,90 @@
+{
+ "hinweis": "Erklärvideos mit kostenloser Stimme (Adrian, 2.1.2027). Regeln: shorts/PLAN.md, Abschnitt „Sprecherstimme testen“. Erzählung ist ein Entwurf: darf besser werden, Fakten nicht ohne Quelle ändern. status: offen, gebaut.",
+ "videos": [
+  {
+   "kanal": "historyroyale",
+   "publish_at": "2027-01-05T20:00:00+01:00",
+   "name": "zehn_tage",
+   "title": "These 10 days NEVER happened 📅 #shorts",
+   "hook": "Ten days in history never happened.",
+   "erzaehlung": "Ten days in history never happened. In Rome, people went to bed on October 4, 1582. They woke up on October 15. Nobody had overslept. The old calendar was a tiny bit too long, and after centuries it had drifted ten days away from the Sun. So Pope Gregory the Thirteenth simply deleted ten days. But not every country agreed. Cross a border, and you could travel ten days back in time.",
+   "szenen": "Kalenderblätter 5 bis 14 reißen ab; Schlafender wacht auf; Sonne und Kalender laufen auseinander; Stempel; Karte mit zwei Daten an einer Grenze. Ende führt zurück zum Kalender.",
+   "quellen": [
+    "https://blog.oup.com/2011/10/gregorian-calendar/",
+    "https://encyclopediavirginia.org/entries/the-gregorian-calendar/"
+   ],
+   "status": "offen"
+  },
+  {
+   "kanal": "guessland",
+   "publish_at": "2027-01-06T20:00:00+01:00",
+   "name": "namibia_arm",
+   "title": "Why does this country have an ARM? 🤔 #shorts",
+   "hook": "Why does this country have an arm?",
+   "erzaehlung": "Why does this country have an arm? This is Namibia, and that strip is about 450 kilometers long. In 1890, it was a German colony, and Germany wanted a river route to the other side of Africa. So it made a deal with Britain and got this strip, all the way to the Zambezi. One problem. Just downstream is this: Victoria Falls, one of the biggest waterfalls on Earth. The ships never came. The arm is still there.",
+   "szenen": "Umriss ohne Namen, der Streifen leuchtet; Land füllt sich mit Flagge; geplante Route als Linie nach Osten; Schiff fährt los und stoppt am Wasserfall; zurück zum Umriss. Sachlich bleiben, keine Wertung.",
+   "quellen": [
+    "https://en.wikipedia.org/wiki/Caprivi_Strip",
+    "https://www.amusingplanet.com/2020/04/the-caprivi-strip.html"
+   ],
+   "status": "offen"
+  },
+  {
+   "kanal": "historyroyale",
+   "publish_at": "2027-01-07T20:00:00+01:00",
+   "name": "tanzplage",
+   "title": "In 1518, a city could NOT stop dancing 💃 #shorts",
+   "hook": "In 1518, a city could not stop dancing.",
+   "erzaehlung": "In 1518, a city could not stop dancing. It began in Strasbourg, with one woman in the street. No music. She just danced, for days. Then dozens joined her. Some reports say up to four hundred. The city had an idea: let them dance it out. They built a stage and hired musicians. It got worse. Weeks later, it stopped. And the reason? Historians still argue about it.",
+   "szenen": "Eine Figur tanzt allein in der Gasse; Zähler wächst; Bühne und Musiker; Menge wird größer; leere Gasse. Todesfälle nicht ausschmücken, weil Historiker über sie streiten.",
+   "quellen": [
+    "https://en.wikipedia.org/wiki/Dancing_plague_of_1518",
+    "https://publicdomainreview.org/essay/the-dancing-plague-of-1518/",
+    "https://www.popsci.com/science/dancing-plague-medieval-strasbourg/"
+   ],
+   "status": "offen"
+  },
+  {
+   "kanal": "guessland",
+   "publish_at": "2027-01-08T20:00:00+01:00",
+   "name": "kanada_linie",
+   "title": "HALF of Canada lives below this line 🇨🇦 #shorts",
+   "hook": "Half of Canada lives below this line.",
+   "erzaehlung": "Half of Canada lives below this line. Look how much country is left above it. The famous straight border is up here, and most Canadians live south of it. Around half live in one narrow strip, from Windsor to Quebec City. Why there? Good soil, milder weather near the Great Lakes, and the Saint Lawrence River. So where is the rest of Canada? Mostly forest, rock, ice and a lot of space.",
+   "szenen": "Karte von ganz Kanada, Linie fährt von Norden nach Süden und stoppt überraschend tief (rund 45,7 Grad); Lichtpunkte für Menschen; 49. Breitengrad; Korridor leuchtet.",
+   "quellen": [
+    "https://brilliantmaps.com/half-canada/",
+    "https://en.wikipedia.org/wiki/Quebec_City%E2%80%93Windsor_Corridor"
+   ],
+   "status": "offen"
+  },
+  {
+   "kanal": "historyroyale",
+   "publish_at": "2027-01-09T20:00:00+01:00",
+   "name": "vasa",
+   "title": "The ship that sank before it left the harbour 🚢 #shorts",
+   "hook": "This warship sank before it left the harbour.",
+   "erzaehlung": "This warship sank before it left the harbour. Stockholm, 1628. The Vasa was the pride of Sweden, with two decks of heavy bronze guns. Crowds came to watch her first trip. A light wind hit the sails. She leaned over. Water poured in through the open gun ports. She had sailed about thirteen hundred meters. Too narrow, too top-heavy. 333 years later, they pulled her up, and you can still visit her today.",
+   "szenen": "Schiff legt ab, Zuschauer jubeln; Meterzähler bis 1300; Neigung, Wasser in den Luken; Querschnitt zeigt zu viel Gewicht oben; Hebung 1961.",
+   "quellen": [
+    "https://www.vasamuseet.se/en/vasa-history/disaster", "https://www.vasamuseet.se/en/visit/exhibitions/brickwrecks/brickwrecks-english-text/vasa/first-the-worst"
+   ],
+   "status": "offen"
+  },
+  {
+   "kanal": "guessland",
+   "publish_at": "2027-01-10T20:00:00+01:00",
+   "name": "aegypten_leer",
+   "title": "95% of Egypt lives on THIS tiny strip 🇪🇬 #shorts",
+   "hook": "Almost everyone in Egypt lives right here.",
+   "erzaehlung": "Almost everyone in Egypt lives right here. About 95 percent of the people, squeezed along one river and its delta. That is only around five percent of the land. Everything else is mostly desert. At night, you can see it from space: a glowing flower in the dark. Turn off the river, and the map goes black. One river carries a whole country.",
+   "szenen": "Ägypten bei Nacht, Nil leuchtet wie eine Blume; 95-Prozent-Zähler gegen 5-Prozent-Fläche; Lichter gehen aus und wieder an.",
+   "quellen": [
+    "https://www.cia.gov/the-world-factbook/about/archives/2022/countries/egypt",
+    "https://science.nasa.gov/earth/earth-observatory/the-nile-deltas-disappearing-farmland-149183/",
+    "https://artsandculture.google.com/asset/city-lights-illuminate-the-nile/PwEiB8ii8fHvEA"
+   ],
+   "status": "offen"
+  }
+ ]
+}
