@@ -861,7 +861,7 @@
     "wedding"
    ],
    "datei": "",
-   "status": "umbau",
+   "status": "ersetzt",
    "video": ""
   },
   {
@@ -886,7 +886,32 @@
     "magnus carlsen"
    ],
    "datei": "",
-   "status": "umbau",
+   "status": "ersetzt",
+   "video": ""
+  },
+  {
+   "nr": 47,
+   "kanal": "gravity",
+   "reihe": "pluto",
+   "publish_at": "2027-01-04T18:30:00+01:00",
+   "song": "Voyage Voyage (Electro Edit)",
+   "start": "0:00",
+   "titel": "I'm so far out on Pluto that Manuel Neuer lives in my fridge 🧀 #shorts",
+   "beschreibung": "How far would you go for cheese? 👇\n\nDid you spot Gary the goose?\nOriginal 3D animation, AI voice. Just for fun, not real.",
+   "tags": [
+    "gravitycheck3d",
+    "pluto",
+    "funny animation",
+    "3d animation",
+    "sports legends",
+    "cheese",
+    "manuel neuer",
+    "roger federer",
+    "usain bolt",
+    "gary the goose"
+   ],
+   "datei": "",
+   "status": "offen",
    "video": ""
   }
  ]
