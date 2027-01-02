@@ -19,5 +19,28 @@
   ]
  },
  "artifact": "09b22b91-58a0-467f-9c31-66e4c81c93f0",
- "videos": []
+ "videos": [
+  {
+   "nr": 1,
+   "kanal": "guessland",
+   "publish_at": "2027-01-03T14:00:00+01:00",
+   "song": "Voyage Voyage (Electro Edit)",
+   "start": "0:00",
+   "titel": "You're so cooked that you flew to Australia and landed in Austria 🐄 #shorts",
+   "beschreibung": "Australia or Austria: which one would you land in by accident?\n\nDid you spot Gary the goose? He is in every scene.\nOriginal 3D animation, AI voice.",
+   "tags": [
+    "guessland",
+    "australia",
+    "austria",
+    "geography",
+    "funny animation",
+    "raccoon",
+    "3d animation",
+    "gary the goose"
+   ],
+   "datei": "https://raw.githubusercontent.com/guessland2026/guessland/2aaa8675ab55001e5e5811a2a4f576f793c2464c/shorts/hype/1_guessland.mp4",
+   "status": "gebaut",
+   "video": ""
+  }
+ ]
 }
