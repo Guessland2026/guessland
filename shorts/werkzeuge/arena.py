@@ -197,8 +197,23 @@ def pick_arena(names,seed):
         ts=[t for t,_,_ in outs]; gaps=np.diff([0]+ts); sc=-max(gaps)*2+min(4,gaps[-1])*2-(ts[0]>3.5)*3+min(3,ts[-1]-ts[-3])
         if best is None or sc>best[0]: best=(sc,res,s)
     return best[1],best[2]
+# ---------- K.O.-Zeitlupe (2.1.2027)
+KO_F=.3 # Tempo waehrend der Zeitlupe
+def ko_zeit(outs):
+    """Zeitlupenfenster um jedes Ausscheiden; gibt (Spielzeit aus Videozeit, Videozeit aus Spielzeit, Fenster)"""
+    win=[]
+    for n_,(to,i,p) in enumerate(outs):
+        if to<1.8: continue
+        last=n_==len(outs)-1; a,b=to-(.30 if last else .13),to+(.10 if last else .05)
+        if win and a<=win[-1][1]: win[-1]=[win[-1][0],max(b,win[-1][1]),i,p]
+        else: win.append([a,b,i,p])
+    xs=[0.]; ys=[0.] # xs Spielzeit, ys Videozeit
+    for a,b,*_ in win:
+        xs+=[a,b]; ys+=[ys[-1]+a-xs[-3]]; ys+=[ys[-1]+(b-a)/KO_F]
+    xs.append(xs[-1]+100); ys.append(ys[-1]+100)
+    return (lambda t:float(np.interp(t,ys,xs))),(lambda s_:float(np.interp(s_,xs,ys))),win
 def arena(k,cfg,stills=False):
-    names=cfg['names']; (r,fr,outs,hits,win,walls),seed=pick_arena(names,cfg['seed']); L=len(fr)/FPS; dur=L+3.4; print(k,'seed',seed,'len',round(L,2),'winner',names[win],flush=True)
+    names=cfg['names']; (r,fr,outs,hits,win,walls),seed=pick_arena(names,cfg['seed']); L=len(fr)/FPS; st_,vt,fenster=ko_zeit(outs); LV=vt(L); dur=LV+3.4; print(k,'seed',seed,'len',round(L,2),'winner',names[win],flush=True)
     bg=backdrop(cfg['bg']); snow=cfg.get('snow',False)
     floor=C.ImageSurface(C.FORMAT_ARGB32,W,H); c0=C.Context(floor)
     sprite(c0,soft(1400,(0,0,0),.95),CX,CY+90,1)
@@ -208,18 +223,24 @@ def arena(k,cfg,stills=False):
     for i in range(12): a=i*math.pi/6; c0.move_to(CX+math.cos(a)*140,CY+math.sin(a)*140); c0.line_to(CX+math.cos(a)*400,CY+math.sin(a)*400); c0.set_source_rgba(1,.85,.45,.05); c0.set_line_width(3); c0.stroke()
     ev=[(0,'boom',.8),(0,'whoosh',.8),(1.2,'whoosh',.6)]; last=-1
     for t,*_ in hits:
-        if t-last>.09: ev.append((t,'clack',.7)); last=t
-    for n_,(t,i,p) in enumerate(outs): ev+=[(t,'shatter',1),(t,'boom',.55+.05*n_)]
-    ev+=[(L,'fanfare',1),(L,'ding',.6)]
-    duel=outs[-2][0] if len(outs)>1 else L
-    if L-duel>.6: ev+=[(duel+.15,'whoosh',1),(duel+.35,'boom',.9)]+[(duel+.6+i*.55,'tick',1.3) for i in range(int((L-duel-.6)/.55))]
+        if vt(t)-last>.09: ev.append((vt(t),'clack',.7)); last=vt(t)
+    for a,*_ in fenster: ev.append((max(0,vt(a)-.1),'whoosh',.9))
+    for n_,(t,i,p) in enumerate(outs): ev+=[(vt(t),'shatter',1),(vt(t),'boom',.55+.05*n_)]
+    ev+=[(LV,'fanfare',1),(LV,'ding',.6)]
+    duel=outs[-2][0] if len(outs)>1 else L; DV=vt(duel)
+    if LV-DV>.6: ev+=[(DV+.15,'whoosh',1),(DV+.35,'boom',.9)]+[(DV+.6+i*.55,'tick',1.3) for i in range(int((LV-DV-.6)/.55))]
     def draw(c,t):
-        f=min(len(fr)-1,int(t*FPS)); P,V,alive,gap,half=fr[f]; left=sum(alive)
-        sh=sum(max(0,1-(t-to)/.3) for to,_,_ in outs if 0<=t-to<.3)
-        if t>=L: sh=0
+        s_=st_(t); x_=min(len(fr)-1,s_*FPS); f=int(x_); g_=min(len(fr)-1,f+1); u_=x_-f
+        P,V,alive,gap,half=fr[f]; P=P*(1-u_)+fr[g_][0]*u_; left=sum(alive)
+        sh=sum(max(0,1-(s_-to)/.3) for to,_,_ in outs if 0<=s_-to<.3)
+        if t>=LV: sh=0
+        ko=next((w for w in fenster if vt(w[0])<=t<vt(w[1])+.25),None); kq=0
+        if ko and t<LV+.1: kq=ease((t-vt(ko[0]))/.22)*(1-ease((t-vt(ko[1]))/.25))
         c.set_source_surface(bg,0,0); c.paint(); ambient(c,t,snow)
         dx,dy=16*sh*math.sin(t*95),16*sh*math.cos(t*83); c.save(); c.translate(dx,dy)
-        dq=ease((t-duel)/.6) if duel<=t<L else 0
+        if kq: # Kamera faehrt an die Luecke
+            kx,ky=np.clip(ko[3],(160,560),(W-160,1390)); z=1+.24*kq; c.translate(kx,ky); c.scale(z,z); c.translate(-kx,-ky)
+        dq=ease((t-DV)/.6) if DV<=t<LV else 0
         if dq: # Licht aus, Kamera naeher ran
             c.set_source_rgba(.01,0,.05,.55*dq); c.paint(); z=1+.05*dq; c.translate(CX,CY); c.scale(z,z); c.translate(-CX,-CY)
         c.set_source_surface(floor,0,0); c.paint()
@@ -231,7 +252,7 @@ def arena(k,cfg,stills=False):
         if half>0:
             for a in (a0,a1): sprite(c,soft(120,(1,.35,.2),1),CX+math.cos(a)*(AR+22),CY+math.sin(a)*(AR+22),1)
         for to,a_,i,v in walls: # die Bande leuchtet, wo eine Kugel aufschlaegt
-            q=(t-to)/.35
+            q=(s_-to)/.35
             if 0<=q<1:
                 cl=F[names[i]][1]; sp_=.10+.22*q; c.set_line_cap(C.LINE_CAP_ROUND)
                 for w_,col_,al in ((52,cl,.45),(22,mix(cl,WHITE,.55),.95)):
@@ -244,30 +265,46 @@ def arena(k,cfg,stills=False):
                 if f>=q: p=fr[f-q][0][i]; c.new_path(); c.arc(p[0],p[1],r*(1-q*.045),0,7); c.set_source_rgba(*col_,.10); c.fill()
         for i in order: draw_ball(c,names[i],P[i][0],P[i][1],r,*V[i])
         for i in order: label(c,F[names[i]][0],P[i][0],P[i][1]+r+24)
-        sparks(c,hits,t)
+        if kq: # Zielring um die Kugel, die gleich fliegt
+            i=ko[2]
+            if alive[i]:
+                x,y=P[i]; rr_=r+16+7*math.sin(t*18)
+                sprite(c,soft(330,(1,.2,.12),.9),x,y,1,kq*.7); c.new_path(); c.arc(x,y,rr_,0,7); c.set_source_rgba(1,.25,.16,kq); c.set_line_width(9); c.stroke()
+                for q_ in range(4):
+                    a=t*2+q_*math.pi/2; c.move_to(x+math.cos(a)*(rr_-8),y+math.sin(a)*(rr_-8)); c.line_to(x+math.cos(a)*(rr_+24),y+math.sin(a)*(rr_+24)); c.set_source_rgba(1,1,1,kq); c.set_line_width(8); c.stroke()
+                draw_ball(c,names[i],x,y,r,*V[i]); label(c,F[names[i]][0],x,y+r+24)
+        sparks(c,hits,s_)
         for n_,(to,i,p) in enumerate(outs):
-            q=t-to
+            q=s_-to
             if 0<=q<1.1:
                 d=p-(CX,CY); u=d/np.linalg.norm(d); pos=np.array([CX,CY])+u*(AR+30)
                 pos=np.clip(pos,(70,420),(W-70,1520)); burst(c,pos[0],pos[1],F[names[i]][1],q,n_+3)
                 if q<.8: fp=p+u*260*q+np.array([0,900*q*q]); draw_ball(c,names[i],fp[0],fp[1],r,z=max(.05,1-q*1.25),shadow=False,a=max(0,1-q*1.2))
         c.restore()
-        recent=[(to,i) for to,i,_ in outs if 0<=t-to<1.3]
+        if kq: # roter Rand und K.O.-Stempel
+            g=C.RadialGradient(W/2,CY,430,W/2,CY,1150); g.add_color_stop_rgba(0,.6,0,0,0); g.add_color_stop_rgba(1,.75,.02,.02,.55*kq); c.set_source(g); c.paint()
+        for to,i,p in outs:
+            q=t-vt(to)
+            if to>=1.8 and 0<=q<.6:
+                z=1+1.6*max(0,1-q/.14)**2; al=min(1,q/.05)*min(1,(.6-q)/.15); kx=W/2; ky=CY-230 if p[1]>CY-60 else CY+250
+                c.save(); c.translate(kx,ky); c.rotate(-.13); c.scale(z,z); c.push_group(); text(c,'K.O.!',0,60,190,(1,.24,.16),outline=24); c.pop_group_to_source(); c.paint_with_alpha(al); c.restore()
+        recent=[(to,i) for to,i,_ in outs if 0<=t-vt(to)<1.3]
         sub=cfg['sub'] if t<2.6 else (f'Only {left} left!' if left<=3 else f'{left} legends left')
         topbar(c,cfg['title'],sub,t,(1,.45,.35) if left<=3 else GOLD)
         if t<1.6:
             p=back(t/.25); a=max(0,min(1,(1.6-t)/.25)); c.save(); c.translate(W/2,CY); c.scale(p or .01,p or .01); rr(c,-390,-66,780,132,66); c.set_source_rgba(*GOLD,a); c.fill(); text(c,'PICK ONE NOW!',0,22,62,(.05,.06,.14),False,a); c.restore()
-        if duel+.15<=t<L:
-            a_,b_=[i for i in range(len(names)) if i not in [j for to,j,_ in outs[:len(names)-2]]][:2]; versus(c,names[a_],names[b_],t-duel-.15)
-        if recent and not (duel+.15<=t<L):
+        if DV+.15<=t<LV:
+            a_,b_=[i for i in range(len(names)) if i not in [j for to,j,_ in outs[:len(names)-2]]][:2]; versus(c,names[a_],names[b_],t-DV-.15)
+        if recent and not (DV+.15<=t<LV):
             to,i=recent[-1]; p=back((t-to)/.25); c.save(); c.translate(W/2,1575); c.scale(max(.01,p),max(.01,p)); text(c,F[names[i]][0]+' is OUT!',0,0,66,(1,.42,.34),maxw=900,outline=12); c.restore()
         # Graeber: ausgeschiedene Kugeln grau
-        done=[] if duel+.15<=t<L else [i for to,i,_ in outs if to<=t]
+        done=[] if DV+.15<=t<LV else [i for to,i,_ in outs if to<=s_]
         x0=W/2-(len(done)-1)*45
         for q,i in enumerate(done):
             x=x0+q*90; draw_ball(c,names[i],x,1662,39,shadow=False,a=.45); c.move_to(x-20,1642); c.line_to(x+20,1682); c.move_to(x+20,1642); c.line_to(x-20,1682); c.set_source_rgb(1,.3,.25); c.set_line_width(8); c.stroke()
-        winner(c,names[win],t-L-.1)
-    output(k,dur,draw,ev,cfg['music'],stills and [0.2,4,L*.6,L-.8,L+1.8])
+        winner(c,names[win],t-LV-.1)
+    output(k,dur,draw,ev,cfg['music'],stills and [0.2,vt(fenster[1][0])+.25,vt(outs[3][0])+.12,vt(outs[-2][0])+.9,vt(outs[-1][0])-.2,LV+1.8])
+    print(k,'Dauer',round(dur,2),flush=True)
 # ---------- 2) Hindernislauf mit Kamera
 TX0,TX1=70,1010
 SLOW_S,SLOW_F=.8,.34 # die letzten 0,8 s des Rennens laufen in Zeitlupe

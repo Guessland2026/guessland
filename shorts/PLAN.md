@@ -86,6 +86,7 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 - 31.12.2026 (Grafik, arena.py Hindernislauf, History Royale): Werkzeug repariert (die Strecke war zu lang, kein Lauf passte). Neu: Hindernisse leuchten beim Aufprall in der Kugelfarbe, Zielzeitlupe mit Kamerafahrt. Testvideo p3 gerendert (24,6 s, -14,9 LUFS). Warteschlange unverändert: alle History-Royale-Videos liegen schon bei YouTube (Titelprüfung inklusive privater). Gilt für neue Folgen.
 - 01.01.2027 (Grafik, v4.py „fit inside“, Map Lies): 3D-Puzzleteile mit wanderndem Schatten und Glanz, Kamerafahrt, erstes Land fällt sofort statt Countdown. Testvideo fit_et (13,1 s, -14,7 LUFS). Warteschlange unverändert: alle „fit inside“-Folgen liegen schon bei YouTube (Titelprüfung inklusive privater). Gilt für neue Folgen.
 - 01.01.2027 (What-if-Aufgabe): „What if“ ist pausiert, darum „The country thief“ gebaut: neues Werkzeug thief.py, 2 Folgen (je 21,6 s, rund -14 LUFS). Der Dieb ist ein gezeichneter Waschbär mit Sack. Licht aus, Land weg, je 4,35 s suchen, am Schluss fliegen alle drei Länder mit Flagge zurück. Schon gestohlen: Algerien, Kamerun, Ruanda, Mongolei, Myanmar, Nepal. Neue Folge: Eintrag in `TH` (Kameras, Länder, Schilder, Musik); Flächen müssen von Runde zu Runde kleiner werden, das prüft das Werkzeug.
+- 02.01.2027 (Grafik, arena.py Arena, History Royale): K.O.-Zeitlupe bei jedem Ausscheiden mit Kamerafahrt, rotem Rand, Zielring und „K.O.!“. Testvideo a3 (25,8 s, -15,4 LUFS, vorher -15,9). Warteschlange unverändert: die Arena-Titel von History Royale liegen schon bei YouTube (Prüfung inklusive privater), und keine offene Folge nutzt diesen Modus. Gilt für neue Folgen.
 
 ## Jahreszeit (Wunsch vom 22.12.2026, gilt dauerhaft)
 - Die Kanäle sollen zur Jahreszeit passen. Zu jedem Anlass etwa eine Woche vorher passende Videos bauen und einplanen.
@@ -196,6 +197,7 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 - Größenvergleich (`werkzeuge/gross.py`): immer maßstabsgetreu, Quelle klein unten, Abweichungen vom Maßstab im Bild nennen. Kugeln mit `kugel()`. Alle Planeten passen nur bei größter Mondentfernung zwischen Erde und Mond, das immer dazusagen.
 - Bei „Which is B188ER?“ keine Paare, bei denen Land- und Gesamtfläche verschiedene Sieger ergeben (z. B. Niederlande/Bhutan).
 - **Beweis statt Behauptung (seit 30.12.):** Bei Geschichtsfragen zur Zeit zeigt die Auflösung die Antwort als Bild, nicht nur als Text. „Which TWO …“ (`werkzeuge/v9b.py`, `strahl`): die zwei Richtigen rücken hoch, darunter wachsen Lebenslinien, die gemeinsame Zeit leuchtet. Neue Folgen: Jahre in `LZ` (Personen) oder `AB` (Dinge) eintragen.
+- **Arena (`arena.py`, `arena`, seit 2.1.2027):** jedes Ausscheiden läuft in K.O.-Zeitlupe (Kamera an die Lücke, roter Rand, Zielring um die Kugel, Stempel „K.O.!“). Fest im Werkzeug, neue Folgen einfach in `CFG` ergänzen; Länge rund 25 bis 29 s, vor dem Einplanen unter 30 s prüfen.
 
 ## GOAT Vault: Themenplan bis Februar 2027 (2 pro Tag, 12:00 Legende/Rekord, 18:00 Duell/Quiz)
 Die Bau-Aufgabe nimmt je Woche die nächsten noch fehlenden Themen der Reihe nach. Alle Zahlen vorher prüfen.
