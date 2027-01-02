@@ -1,5 +1,5 @@
 {
- "hinweis": "Hype-Videos, Regeln in shorts/PLAN.md „Hype-Videos mit beliebtem Song“. 2 pro Tag und Kanal. Adrian lädt am Handy mit Song privat hoch, Titel „Hype <nr>“. status: offen, gebaut, geplant.",
+ "hinweis": "Hype-Videos, Regeln in shorts/PLAN.md „Hype-Videos mit beliebtem Song“. 2 pro Tag und Kanal. Adrian lädt am Handy mit Song privat hoch, Titel „Hype <nr>“. status: offen, gebaut, geplant. Ab Nummer 21: Langfassungen (50 bis 57 Sekunden), 21 bis 36 ersetzen 1 bis 16. status „ersetzt“: nie hochladen oder einplanen. Neue eigene Videos ab Nummer 37.",
  "slots": {
   "guessland": [
    "14:00",
@@ -39,7 +39,7 @@
     "gary the goose"
    ],
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/2aaa8675ab55001e5e5811a2a4f576f793c2464c/shorts/hype/1_guessland.mp4",
-   "status": "gebaut",
+   "status": "ersetzt",
    "video": ""
   },
   {
@@ -60,7 +60,7 @@
     "gary the goose"
    ],
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/2f278119b5c58dc34e30d0365ad658ada5758ccb/shorts/hype/2_maplies.mp4",
-   "status": "gebaut",
+   "status": "ersetzt",
    "video": ""
   },
   {
@@ -81,7 +81,7 @@
     "gary the goose"
    ],
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/627f5f3004354d0d77c624dbe7bc0be6698cdbba/shorts/hype/3_historyroyale.mp4",
-   "status": "gebaut",
+   "status": "ersetzt",
    "video": ""
   },
   {
@@ -102,7 +102,7 @@
     "gary the goose"
    ],
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/756a6ef5de001888ecb78a17ebe8631dd028337e/shorts/hype/4_gravity.mp4",
-   "status": "gebaut",
+   "status": "ersetzt",
    "video": ""
   },
   {
@@ -124,7 +124,7 @@
     "gary the goose"
    ],
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/dd7288475f284f863bfc6731ae409396760f12b6/shorts/hype/5_guessland.mp4",
-   "status": "gebaut",
+   "status": "ersetzt",
    "video": ""
   },
   {
@@ -146,7 +146,7 @@
     "gary the goose"
    ],
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/7f4df316471237375d730f9eb6be4cdd912a4aea/shorts/hype/6_maplies.mp4",
-   "status": "gebaut",
+   "status": "ersetzt",
    "video": ""
   },
   {
@@ -167,7 +167,7 @@
     "gary the goose"
    ],
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/0e0ebbdd9e13d332b8063fb71547535292a09e20/shorts/hype/7_historyroyale.mp4",
-   "status": "gebaut",
+   "status": "ersetzt",
    "video": ""
   },
   {
@@ -188,7 +188,7 @@
     "gary the goose"
    ],
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/83720a3f66ea78297238f4a9b0f7cec0eb1e083a/shorts/hype/8_gravity.mp4",
-   "status": "gebaut",
+   "status": "ersetzt",
    "video": ""
   },
   {
@@ -211,7 +211,7 @@
     "gary the goose"
    ],
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/044895eab122f61e13da7879f1eb2a2d4bfe0163/shorts/hype/9_guessland.mp4",
-   "status": "gebaut",
+   "status": "ersetzt",
    "video": ""
   },
   {
@@ -233,7 +233,7 @@
     "gary the goose"
    ],
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/5926b8ec067ebe6ad542b2f7a95c2e7c416c5cb3/shorts/hype/10_maplies.mp4",
-   "status": "gebaut",
+   "status": "ersetzt",
    "video": ""
   },
   {
@@ -254,7 +254,7 @@
     "gary the goose"
    ],
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/00703f7ba31a003e3c374b40a1e7bb5c0a60bb2c/shorts/hype/11_historyroyale.mp4",
-   "status": "gebaut",
+   "status": "ersetzt",
    "video": ""
   },
   {
@@ -276,7 +276,7 @@
     "gary the goose"
    ],
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/f3d77a71af53466a8c7e93d5ed56c65faf98fc53/shorts/hype/12_gravity.mp4",
-   "status": "gebaut",
+   "status": "ersetzt",
    "video": ""
   },
   {
@@ -299,7 +299,7 @@
     "gary the goose"
    ],
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/724ec62da1883a956f56dacb928f7ee575290fb3/shorts/hype/13_guessland.mp4",
-   "status": "gebaut",
+   "status": "ersetzt",
    "video": ""
   },
   {
@@ -321,7 +321,7 @@
     "gary the goose"
    ],
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/7f0954f664272f39f3754894a5e4d7e0925cadfa/shorts/hype/14_maplies.mp4",
-   "status": "gebaut",
+   "status": "ersetzt",
    "video": ""
   },
   {
@@ -343,7 +343,7 @@
     "gary the goose"
    ],
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/ceeecc1591947996f82182d5309662a3359eeff7/shorts/hype/15_historyroyale.mp4",
-   "status": "gebaut",
+   "status": "ersetzt",
    "video": ""
   },
   {
@@ -366,8 +366,373 @@
     "gary the goose"
    ],
    "datei": "https://raw.githubusercontent.com/guessland2026/guessland/48107b4f5a500e2b5926e629ba4ceb5182e95fff/shorts/hype/16_gravity.mp4",
-   "status": "gebaut",
+   "status": "ersetzt",
    "video": ""
+  },
+  {
+   "nr": 21,
+   "kanal": "guessland",
+   "publish_at": "2027-01-03T14:00:00+01:00",
+   "song": "Voyage Voyage (Electro Edit)",
+   "start": "0:00",
+   "titel": "You're so cooked that you flew to Australia and landed in Austria 🐄 #shorts",
+   "beschreibung": "Australia or Austria: which one would you land in by accident?\n\nDid you spot Gary the goose? He is in every scene.\nOriginal 3D animation, AI voice.",
+   "tags": [
+    "guessland",
+    "australia",
+    "austria",
+    "geography",
+    "funny animation",
+    "raccoon",
+    "3d animation",
+    "gary the goose"
+   ],
+   "datei": "",
+   "status": "offen",
+   "video": "",
+   "kurzfassung": 1
+  },
+  {
+   "nr": 22,
+   "kanal": "maplies",
+   "publish_at": "2027-01-03T15:00:00+01:00",
+   "song": "Voyage Voyage (Electro Edit)",
+   "start": "0:00",
+   "titel": "You're so cooked that you're Italy and you forgot Sicily 🥾 #shorts",
+   "beschreibung": "Italy went shopping and left Sicily behind. Which country would forget something too?\n\nDid you spot Gary the goose? He is in every scene.\nOriginal 3D animation, AI voice.",
+   "tags": [
+    "map lies",
+    "italy",
+    "sicily",
+    "geography",
+    "funny maps",
+    "3d animation",
+    "gary the goose"
+   ],
+   "datei": "",
+   "status": "offen",
+   "video": "",
+   "kurzfassung": 2
+  },
+  {
+   "nr": 23,
+   "kanal": "historyroyale",
+   "publish_at": "2027-01-03T16:00:00+01:00",
+   "song": "Voyage Voyage (Electro Edit)",
+   "start": "0:00",
+   "titel": "You're so cooked that you invaded the frozen food aisle 🧊 #shorts",
+   "beschreibung": "Napoleon vs. the self checkout: who wins next time?\n\nDid you spot Gary the goose? He is in every scene.\nOriginal 3D animation, AI voice.",
+   "tags": [
+    "history royale",
+    "napoleon",
+    "history",
+    "funny history",
+    "self checkout",
+    "3d animation",
+    "gary the goose"
+   ],
+   "datei": "",
+   "status": "offen",
+   "video": "",
+   "kurzfassung": 3
+  },
+  {
+   "nr": 24,
+   "kanal": "gravity",
+   "publish_at": "2027-01-03T15:00:00+01:00",
+   "song": "Voyage Voyage (Electro Edit)",
+   "start": "0:00",
+   "titel": "You're so cooked that you flew to the moon because the fridge was empty 🧀 #shorts",
+   "beschreibung": "Would you take a bite of the moon?\n\nDid you spot Gary the goose? He is in every scene.\nOriginal 3D animation, AI voice.",
+   "tags": [
+    "gravity check",
+    "moon",
+    "space",
+    "funny space",
+    "astronaut",
+    "3d animation",
+    "gary the goose"
+   ],
+   "datei": "",
+   "status": "offen",
+   "video": "",
+   "kurzfassung": 4
+  },
+  {
+   "nr": 25,
+   "kanal": "guessland",
+   "publish_at": "2027-01-03T22:00:00+01:00",
+   "song": "Voyage Voyage (Electro Edit)",
+   "start": "0:00",
+   "titel": "You're so cooked that you stole the equator 🌍 #shorts",
+   "beschreibung": "What would you do with forty thousand kilometers of equator?\n\nDid you spot Gary the goose? He is in every scene.\nOriginal 3D animation, AI voice.",
+   "tags": [
+    "guessland",
+    "equator",
+    "earth",
+    "geography",
+    "penguin",
+    "raccoon",
+    "3d animation",
+    "gary the goose"
+   ],
+   "datei": "",
+   "status": "offen",
+   "video": "",
+   "kurzfassung": 5
+  },
+  {
+   "nr": 26,
+   "kanal": "maplies",
+   "publish_at": "2027-01-03T22:00:00+01:00",
+   "song": "Voyage Voyage (Electro Edit)",
+   "start": "0:00",
+   "titel": "You're so cooked that you washed the world map and Greenland shrank 🧺 #shorts",
+   "beschreibung": "Did you know Africa is about 14 times bigger than Greenland? Most maps don't show that.\n\nDid you spot Gary the goose? He is in every scene.\nOriginal 3D animation, AI voice.",
+   "tags": [
+    "map lies",
+    "greenland",
+    "new zealand",
+    "world map",
+    "mercator",
+    "geography",
+    "3d animation",
+    "gary the goose"
+   ],
+   "datei": "",
+   "status": "offen",
+   "video": "",
+   "kurzfassung": 6
+  },
+  {
+   "nr": 27,
+   "kanal": "historyroyale",
+   "publish_at": "2027-01-03T22:00:00+01:00",
+   "song": "Voyage Voyage (Electro Edit)",
+   "start": "0:00",
+   "titel": "You're so cooked that you surrendered to a robot vacuum 🤖 #shorts",
+   "beschreibung": "Napoleon or the robot vacuum: whose side are you on?\n\nDid you spot Gary the goose? He is in every scene.\nOriginal 3D animation, AI voice.",
+   "tags": [
+    "history royale",
+    "napoleon",
+    "robot vacuum",
+    "history",
+    "funny history",
+    "3d animation",
+    "gary the goose"
+   ],
+   "datei": "",
+   "status": "offen",
+   "video": "",
+   "kurzfassung": 7
+  },
+  {
+   "nr": 28,
+   "kanal": "gravity",
+   "publish_at": "2027-01-03T21:30:00+01:00",
+   "song": "Voyage Voyage (Electro Edit)",
+   "start": "0:00",
+   "titel": "You're so cooked that you unplugged gravity to charge your phone 🔌 #shorts",
+   "beschreibung": "Gravity or phone battery: which one would you unplug?\n\nDid you spot Gary the goose? He is in every scene.\nOriginal 3D animation, AI voice.",
+   "tags": [
+    "gravity check",
+    "gravity",
+    "physics",
+    "zero gravity",
+    "funny science",
+    "3d animation",
+    "gary the goose"
+   ],
+   "datei": "",
+   "status": "offen",
+   "video": "",
+   "kurzfassung": 8
+  },
+  {
+   "nr": 29,
+   "kanal": "guessland",
+   "publish_at": "2027-01-04T14:00:00+01:00",
+   "song": "Voyage Voyage (Electro Edit)",
+   "start": "0:00",
+   "titel": "You're so cooked that you went for a swim in the Sahara 🏜️ #shorts",
+   "beschreibung": "The Sahara covers about nine million square kilometers. Where would you put your towel?\n\nDid you spot Gary the goose? He is in every scene.\nOriginal 3D animation, AI voice.",
+   "tags": [
+    "guessland",
+    "sahara",
+    "desert",
+    "geography",
+    "camel",
+    "funny animation",
+    "raccoon",
+    "3d animation",
+    "gary the goose"
+   ],
+   "datei": "",
+   "status": "offen",
+   "video": "",
+   "kurzfassung": 9
+  },
+  {
+   "nr": 30,
+   "kanal": "maplies",
+   "publish_at": "2027-01-04T15:00:00+01:00",
+   "song": "Voyage Voyage (Electro Edit)",
+   "start": "0:00",
+   "titel": "You're so cooked that you're Italy and you went on a date with a boot 🥾 #shorts",
+   "beschreibung": "Italy, Louisiana and an upside down New Zealand: which one looks most like a boot?\n\nDid you spot Gary the goose? He is in every scene.\nOriginal 3D animation, AI voice.",
+   "tags": [
+    "map lies",
+    "italy",
+    "louisiana",
+    "new zealand",
+    "geography",
+    "funny maps",
+    "3d animation",
+    "gary the goose"
+   ],
+   "datei": "",
+   "status": "offen",
+   "video": "",
+   "kurzfassung": 10
+  },
+  {
+   "nr": 31,
+   "kanal": "historyroyale",
+   "publish_at": "2027-01-04T16:00:00+01:00",
+   "song": "Voyage Voyage (Electro Edit)",
+   "start": "0:00",
+   "titel": "You're so cooked that you rode into battle on a carousel 🎠 #shorts",
+   "beschreibung": "Will Napoleon ever catch the pig?\n\nDid you spot Gary the goose? He is in every scene.\nOriginal 3D animation, AI voice.",
+   "tags": [
+    "history royale",
+    "napoleon",
+    "carousel",
+    "history",
+    "funny history",
+    "3d animation",
+    "gary the goose"
+   ],
+   "datei": "",
+   "status": "offen",
+   "video": "",
+   "kurzfassung": 11
+  },
+  {
+   "nr": 32,
+   "kanal": "gravity",
+   "publish_at": "2027-01-04T15:00:00+01:00",
+   "song": "Voyage Voyage (Electro Edit)",
+   "start": "0:00",
+   "titel": "You're so cooked that you adopted a black hole named Kevin 🕳️ #shorts",
+   "beschreibung": "What should Kevin eat next?\n\nDid you spot Gary the goose? He is in every scene.\nOriginal 3D animation, AI voice.",
+   "tags": [
+    "gravity check",
+    "black hole",
+    "space",
+    "physics",
+    "funny space",
+    "astronaut",
+    "3d animation",
+    "gary the goose"
+   ],
+   "datei": "",
+   "status": "offen",
+   "video": "",
+   "kurzfassung": 12
+  },
+  {
+   "nr": 33,
+   "kanal": "guessland",
+   "publish_at": "2027-01-04T22:00:00+01:00",
+   "song": "Voyage Voyage (Electro Edit)",
+   "start": "0:00",
+   "titel": "You're so cooked that you fixed the Leaning Tower of Pisa 🗼 #shorts",
+   "beschreibung": "What would you straighten next?\nThe tilt of the Earth really is why we have seasons.\n\nDid you spot Gary the goose? He is in every scene.\nOriginal 3D animation, AI voice.",
+   "tags": [
+    "guessland",
+    "leaning tower of pisa",
+    "italy",
+    "geography",
+    "earth",
+    "seasons",
+    "raccoon",
+    "3d animation",
+    "gary the goose"
+   ],
+   "datei": "",
+   "status": "offen",
+   "video": "",
+   "kurzfassung": 13
+  },
+  {
+   "nr": 34,
+   "kanal": "maplies",
+   "publish_at": "2027-01-04T22:00:00+01:00",
+   "song": "Voyage Voyage (Electro Edit)",
+   "start": "0:00",
+   "titel": "You're so cooked that you hung the world upside down 🙃 #shorts",
+   "beschreibung": "North up is only a habit: space has no up. Would you hang your map this way?\n\nDid you spot Gary the goose? He is in every scene.\nOriginal 3D animation, AI voice.",
+   "tags": [
+    "map lies",
+    "world map",
+    "upside down map",
+    "geography",
+    "penguin",
+    "polar bear",
+    "3d animation",
+    "gary the goose"
+   ],
+   "datei": "",
+   "status": "offen",
+   "video": "",
+   "kurzfassung": 14
+  },
+  {
+   "nr": 35,
+   "kanal": "historyroyale",
+   "publish_at": "2027-01-04T22:00:00+01:00",
+   "song": "Voyage Voyage (Electro Edit)",
+   "start": "0:00",
+   "titel": "You're so cooked that you brought a cannon to mini golf ⛳ #shorts",
+   "beschreibung": "Napoleon needs 812 shots, Gary needs one. What is your record?\n\nDid you spot Gary the goose? He is in every scene.\nOriginal 3D animation, AI voice.",
+   "tags": [
+    "history royale",
+    "napoleon",
+    "mini golf",
+    "cannon",
+    "history",
+    "funny history",
+    "3d animation",
+    "gary the goose"
+   ],
+   "datei": "",
+   "status": "offen",
+   "video": "",
+   "kurzfassung": 15
+  },
+  {
+   "nr": 36,
+   "kanal": "gravity",
+   "publish_at": "2027-01-04T21:30:00+01:00",
+   "song": "Voyage Voyage (Electro Edit)",
+   "start": "0:00",
+   "titel": "You're so cooked that you gave Saturn a bath 🪐 #shorts",
+   "beschreibung": "Saturn really is less dense than water. Jupiter is not. Which planet would you put in the tub?\n\nDid you spot Gary the goose? He is in every scene.\nOriginal 3D animation, AI voice.",
+   "tags": [
+    "gravity check",
+    "saturn",
+    "jupiter",
+    "planets",
+    "space",
+    "physics",
+    "funny science",
+    "3d animation",
+    "gary the goose"
+   ],
+   "datei": "",
+   "status": "offen",
+   "video": "",
+   "kurzfassung": 16
   }
  ]
 }
