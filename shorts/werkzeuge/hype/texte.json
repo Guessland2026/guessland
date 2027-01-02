@@ -840,5 +840,973 @@
     ]
    ]
   }
+ ],
+ "9": [
+  {
+   "id": "hook",
+   "p": 12,
+   "z": [
+    [
+     "N",
+     "You're so cooked, that you went for a swim. In the *Sahara.*",
+     {
+      "w": 0
+     }
+    ],
+    [
+     "R",
+     "It's low tide."
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "tuch",
+   "p": 37,
+   "z": [
+    [
+     "N",
+     "You reserved a spot. With a *towel.* There are nine million square kilometers.",
+     {
+      "w": 0
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "kamel",
+   "p": 76,
+   "z": [
+    [
+     "N",
+     "You found the lifeguard. That is a *camel.* He can't swim either.",
+     {
+      "w": 0
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "graben",
+   "p": 118,
+   "z": [
+    [
+     "N",
+     "So you dig for the sea. You found more *sand.*",
+     {
+      "w": 1
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "fata",
+   "p": 187,
+   "z": [
+    [
+     "N",
+     "Wait. Water! No. It's a *mirage!* It was never there!",
+     {
+      "w": 3
+     }
+    ],
+    [
+     "R",
+     "It's low tide."
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "gans",
+   "p": 255,
+   "z": [
+    [
+     "N",
+     "Why is there a goose? Why does he sell *ice cream?*",
+     {
+      "w": 2
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "ende",
+   "p": 999,
+   "z": [
+    [
+     "N",
+     "He has a *pool?*",
+     {
+      "w": 2
+     }
+    ],
+    [
+     "N",
+     "The sign says, no sand. You are only sand. All because",
+     {
+      "w": 1
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  }
+ ],
+ "10": [
+  {
+   "id": "hook",
+   "p": 12,
+   "z": [
+    [
+     "N",
+     "You're so cooked, that you're Italy. And you're on a date with a *boot.*",
+     {
+      "w": 0
+     }
+    ],
+    [
+     "B",
+     "Do we match?"
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "gummi",
+   "p": 35,
+   "z": [
+    [
+     "N",
+     "You have always looked for the other boot. This one is from a *garage sale.*",
+     {
+      "w": 0
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "nz",
+   "p": 73,
+   "z": [
+    [
+     "N",
+     "Then you meet New Zealand. Also a boot. But *upside down.*",
+     {
+      "w": 0
+     }
+    ],
+    [
+     "B",
+     "Do we match?"
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "lou",
+   "p": 119,
+   "z": [
+    [
+     "N",
+     "And then. Louisiana. An actual *boot.* You bring flowers.",
+     {
+      "w": 0
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "tanz",
+   "p": 176,
+   "z": [
+    [
+     "N",
+     "Left boot. Right boot. It's a match! I'm not *crying.*",
+     {
+      "w": 1
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "gans",
+   "p": 262,
+   "z": [
+    [
+     "N",
+     "Wait. Who is *wearing* you? Why is the goose wearing you?",
+     {
+      "w": 3
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "ende",
+   "p": 999,
+   "z": [
+    [
+     "N",
+     "He's going for a walk. In Italy. *And* Louisiana. All because",
+     {
+      "w": 1
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  }
+ ],
+ "11": [
+  {
+   "id": "hook",
+   "p": 12,
+   "z": [
+    [
+     "N",
+     "You're so cooked, that you rode into battle. On a *carousel.*",
+     {
+      "w": 0
+     }
+    ],
+    [
+     "K",
+     "We are gaining on them."
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "feind",
+   "p": 38,
+   "z": [
+    [
+     "N",
+     "The enemy is right in front of you. He is on a *pig.* With cotton candy.",
+     {
+      "w": 0
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "rohr",
+   "p": 79,
+   "z": [
+    [
+     "N",
+     "You send for more horses. They are also *plastic.*",
+     {
+      "w": 0
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "runde",
+   "p": 131,
+   "z": [
+    [
+     "N",
+     "You have been chasing him for two hours. You passed the ticket booth *four hundred* times.",
+     {
+      "w": 1
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "kreis",
+   "p": 196,
+   "z": [
+    [
+     "N",
+     "Sir! It's a circle! He is also *behind* you!",
+     {
+      "w": 3
+     }
+    ],
+    [
+     "K",
+     "We are gaining on them."
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "gans",
+   "p": 263,
+   "z": [
+    [
+     "N",
+     "And why is there a goose? Why is there a *turbo* button?",
+     {
+      "w": 2
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "ende",
+   "p": 999,
+   "z": [
+    [
+     "N",
+     "No. Goose. *Don't!*",
+     {
+      "w": 3
+     }
+    ],
+    [
+     "N",
+     "This is not a war. This is a blender. All because",
+     {
+      "w": 1
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  }
+ ],
+ "12": [
+  {
+   "id": "hook",
+   "p": 12,
+   "z": [
+    [
+     "N",
+     "You're so cooked, that you adopted a *black hole.* His name is Kevin.",
+     {
+      "w": 0
+     }
+    ],
+    [
+     "W",
+     "He's just hungry."
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "socke",
+   "p": 39,
+   "z": [
+    [
+     "N",
+     "He ate a sock. Then the other sock. Then the *washing machine.*",
+     {
+      "w": 0
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "arzt",
+   "p": 81,
+   "z": [
+    [
+     "N",
+     "You took him to the vet. There is no *vet* anymore.",
+     {
+      "w": 1
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "zeit",
+   "p": 127,
+   "z": [
+    [
+     "N",
+     "He ate *Tuesday.* It just goes Monday, Wednesday now.",
+     {
+      "w": 1
+     }
+    ],
+    [
+     "W",
+     "He's just hungry."
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "text",
+   "p": 204,
+   "z": [
+    [
+     "N",
+     "Kevin, no! Not the *subtitles!* I need those!",
+     {
+      "w": 3
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "gans",
+   "p": 266,
+   "z": [
+    [
+     "N",
+     "Why is there a goose? Goose. Do not *pet* him.",
+     {
+      "w": 2
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "ende",
+   "p": 999,
+   "z": [
+    [
+     "N",
+     "He put him in the *briefcase.*",
+     {
+      "w": 2
+     }
+    ],
+    [
+     "N",
+     "What else is in there? And all because",
+     {
+      "w": 1
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  }
+ ],
+ "13": [
+  {
+   "id": "hook",
+   "p": 12,
+   "z": [
+    [
+     "N",
+     "You're so cooked, that you *fixed* the Leaning Tower of Pisa.",
+     {
+      "w": 0
+     }
+    ],
+    [
+     "R",
+     "Much better."
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "fotos",
+   "p": 38,
+   "z": [
+    [
+     "N",
+     "Now all the tourists look *insane.*",
+     {
+      "w": 0
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "banane",
+   "p": 75,
+   "z": [
+    [
+     "N",
+     "You didn't stop there. You straightened a *banana.* You straightened a *camel.*",
+     {
+      "w": 0
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "bogen",
+   "p": 124,
+   "z": [
+    [
+     "N",
+     "You straightened a rainbow. It's just a *stripe* now.",
+     {
+      "w": 1
+     }
+    ],
+    [
+     "R",
+     "Much better."
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "erde",
+   "p": 203,
+   "z": [
+    [
+     "N",
+     "Not the *Earth!* It's supposed to lean! That's why we have summer!",
+     {
+      "w": 3
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "gans",
+   "p": 261,
+   "z": [
+    [
+     "N",
+     "Why is there a goose? Goose. Do not *lean* on that.",
+     {
+      "w": 2
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "ende",
+   "p": 999,
+   "z": [
+    [
+     "N",
+     "It's leaning again. He sells *tickets* now. All because",
+     {
+      "w": 1
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  }
+ ],
+ "14": [
+  {
+   "id": "hook",
+   "p": 12,
+   "z": [
+    [
+     "N",
+     "You're so cooked, that you hung the world *upside down.*",
+     {
+      "w": 0
+     }
+    ],
+    [
+     "B",
+     "Looks fine to me."
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "pingu",
+   "p": 37,
+   "z": [
+    [
+     "N",
+     "The penguins are on top now. They are being *rude* about it.",
+     {
+      "w": 0
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "baer",
+   "p": 74,
+   "z": [
+    [
+     "N",
+     "The polar bear is holding on. With *one* paw.",
+     {
+      "w": 1
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "meer",
+   "p": 126,
+   "z": [
+    [
+     "N",
+     "And the ocean is leaking. Into the *gift shop.*",
+     {
+      "w": 1
+     }
+    ],
+    [
+     "B",
+     "Looks fine to me."
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "kopf",
+   "p": 208,
+   "z": [
+    [
+     "N",
+     "Turn it around! Not *yourself!* The map!",
+     {
+      "w": 3
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "all",
+   "p": 249,
+   "z": [
+    [
+     "N",
+     "Hold on. Space has no *up.* The map was fine.",
+     {
+      "w": 1
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "ende",
+   "p": 999,
+   "z": [
+    [
+     "N",
+     "Then why is the goose hanging it *sideways?*",
+     {
+      "w": 2
+     }
+    ],
+    [
+     "N",
+     "It's art now. He sold it for nine million. All because",
+     {
+      "w": 1
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  }
+ ],
+ "15": [
+  {
+   "id": "hook",
+   "p": 12,
+   "z": [
+    [
+     "N",
+     "You're so cooked, that you brought a *cannon.* To mini golf.",
+     {
+      "w": 0
+     }
+    ],
+    [
+     "K",
+     "Hole in one.",
+     {
+      "laut": "hˈəʊl ɪn wˈʌn."
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "muehle",
+   "p": 39,
+   "z": [
+    [
+     "N",
+     "That is a windmill. It's hole three. You gave it a final *warning.*",
+     {
+      "w": 0
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "schuss",
+   "p": 88,
+   "z": [
+    [
+     "N",
+     "You fire. The ball is in *Belgium* now. We don't talk about Belgium.",
+     {
+      "w": 1
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "zettel",
+   "p": 141,
+   "z": [
+    [
+     "N",
+     "Par is three. You are on *eight hundred* and twelve.",
+     {
+      "w": 1
+     }
+    ],
+    [
+     "K",
+     "Hole in one.",
+     {
+      "laut": "hˈəʊl ɪn wˈʌn."
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "graben",
+   "p": 206,
+   "z": [
+    [
+     "N",
+     "Stop digging! It's plastic grass! That is a *birthday party!*",
+     {
+      "w": 3
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "gans",
+   "p": 262,
+   "z": [
+    [
+     "N",
+     "Why is there a goose? Why does he have a *tiny* club?",
+     {
+      "w": 2
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "ende",
+   "p": 999,
+   "z": [
+    [
+     "N",
+     "He just, *tapped* it in.",
+     {
+      "w": 1
+     }
+    ],
+    [
+     "N",
+     "The trophy is bigger than you. All because",
+     {
+      "w": 1
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  }
+ ],
+ "16": [
+  {
+   "id": "hook",
+   "p": 12,
+   "z": [
+    [
+     "N",
+     "You're so cooked, that you gave *Saturn* a bath.",
+     {
+      "w": 0
+     }
+    ],
+    [
+     "W",
+     "It floats."
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "ring",
+   "p": 36,
+   "z": [
+    [
+     "N",
+     "Okay. That's true. Saturn is lighter than water. But it left a *ring.*",
+     {
+      "w": 0
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "jup",
+   "p": 83,
+   "z": [
+    [
+     "N",
+     "Then you put in Jupiter. Jupiter does *not* float.",
+     {
+      "w": 1
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "mars",
+   "p": 129,
+   "z": [
+    [
+     "N",
+     "You used Mars as a *bath bomb.*",
+     {
+      "w": 1
+     }
+    ],
+    [
+     "W",
+     "It floats."
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "pluto",
+   "p": 207,
+   "z": [
+    [
+     "N",
+     "Where is Pluto? Don't pull the plug! Do *not* pull the plug!",
+     {
+      "w": 3
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "gans",
+   "p": 263,
+   "z": [
+    [
+     "N",
+     "Why is there a goose? Is he wearing the *rings?*",
+     {
+      "w": 2
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  },
+  {
+   "id": "ende",
+   "p": 999,
+   "z": [
+    [
+     "N",
+     "No. Not the *Sun.* Put the Sun down!",
+     {
+      "w": 3
+     }
+    ],
+    [
+     "N",
+     "It is quite cozy, actually. All because",
+     {
+      "w": 1
+     }
+    ]
+   ],
+   "nach": 0.08,
+   "vor": 0.08
+  }
  ]
 }

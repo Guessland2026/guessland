@@ -1,0 +1,1 @@
+const t=require('topojson-client'),u=require('us-atlas/states-10m.json');const f=t.feature(u,u.objects.states).features.find(q=>q.properties.name=='Louisiana');require('fs').writeFileSync('louisiana.json',JSON.stringify(f.geometry))

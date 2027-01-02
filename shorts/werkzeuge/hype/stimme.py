@@ -32,17 +32,17 @@ if __name__=='__main__':
     for k,sz in enumerate(T[n]):
         st=0 if k==0 else e+sz.get('vor',.10); e=st+(.10 if k==0 else .07); zl=[]
         for z in sz['z']:
-            w,s=z[:2];o=z[2] if len(z)>2 else {}; a=sag(w,s,o.get('w',0),o.get('laut')); t=e+o.get('pause',.06 if zl else 0); j=int(t*R); out[j:j+len(a)]+=a; d=len(a)/R-.05; e=t+d
-            g=gruppen(s); l=[sum(len(re.sub(r'\W','',q))+1.5+(3.6 if re.search(r'[.?!:]$',q) else 2 if q[-1]==',' else 0) for q in k2) for k2 in g]; l[-1]-=3; s0=sum(l); u=t
-            for k2,x in zip(g,l):
-                v=u+d*x/s0; C.append([round(u,3),round(v+(.12 if k2 is g[-1] else 0),3),re.sub(r'[.,:]$','',' '.join(k2)).upper(),w]); u=v
-            zl.append([w,round(t,3),round(e,3)])
+            w,roh=z[:2];s=roh.replace('*','');o=z[2] if len(z)>2 else {}; a=sag(w,s,o.get('w',0),o.get('laut')); t=e+o.get('pause',.06 if zl else 0); j=int(t*R); out[j:j+len(a)]+=a; d=len(a)/R-.05; e=t+d
+            g=gruppen(roh.replace('.*','*.').replace('!*','*!').replace('?*','*?')); stark=[any('*' in q for q in k2) for k2 in g]; g=[[q.replace('*','') for q in k2] for k2 in g]; l=[sum(len(re.sub(r'\W','',q))+1.5+(3.6 if re.search(r'[.?!:]$',q) else 2 if q[-1]==',' else 0) for q in k2) for k2 in g]; l[-1]-=3; s0=sum(l); u=t
+            for k2,x,h1 in zip(g,l,stark):
+                v=u+d*x/s0; C.append([round(u,3),round(v+(.12 if k2 is g[-1] else 0),3),re.sub(r'[.,:]$','',' '.join(k2)).upper(),w,int(h1),o.get('w',0)]); u=v
+            zl.append([w,round(t,3),round(e,3),o.get('w',0)])
         e+=sz.get('nach',.12); S.append({'id':sz['id'],'p':sz['p'],'t':round(st,3),'z':zl}); 
     D=round((e-.05)*FPS)/FPS; out=out[:int(D*R)]
     # Huellkurve je Bild und Sprecher fuer den Mund
     N=round(D*FPS); M={w:[0]*N for w in V}
     for sz in S:
-        for w,a,b in sz['z']:
+        for w,a,b,_ in sz['z']:
             for i in range(int(a*FPS),min(N,int(b*FPS)+1)):
                 q=out[int(i/FPS*R):int((i+1)/FPS*R)]; M[w][i]=round(float(min(1,np.sqrt((q**2).mean()+1e-9)/.2)),3)
     M={w:v for w,v in M.items() if max(v)>0}
