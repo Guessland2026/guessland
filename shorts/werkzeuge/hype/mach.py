@@ -21,9 +21,14 @@ for n in sys.argv[1:]:
         if z.startswith('// ERSETZT'): weg|=set(z.split()[2:])
         if z.startswith('// TAUSCH '): ers.append(z[10:].split(' => '))
     s=s.replace(f'/zeit_{k}.json',f'/zeit_{n}.json')
-    s=re.sub(r'const \{T,V,[^}]*\}=h;','const {T,V,stoff,leucht,glas,mesh,kug,box,zyl,kap,tor,dreh,gr,setz,cl,ez,sm,mix,back,aus,feder,sin,cam,zw,ab,bis,schlauch,form,wack,fell,lw}=h;',s,count=1)
+    s=s.replace(f'start({k})',f'start({n})')
+    alt=re.search(r'const \{(T,V,[^}]*)\}=h;',s); da=[q.strip() for q in alt[1].split(',')]
+    for q in 'T,V,stoff,leucht,glas,mesh,kug,box,zyl,kap,tor,dreh,gr,setz,cl,ez,sm,mix,back,aus,feder,sin,cam,zw,ab,bis,schlauch,form,wack,fell,lw'.split(','):
+        if q not in da and not re.search(r'(const |,)%s=(?!=)'%q,s[:s.index('h.film(Z')]) : da.append(q)
+    s=s.replace(alt[0],'const {'+','.join(da)+'}=h;',1)
     for a,b in ers:
         assert a in s,('fehlt',a); s=s.replace(a,b)
+    IMP="const X=await import('./lang.js')"+('' if re.search(r'import \{[^}]*\bN\b',s) else ",N=await import('./neu.js')")+';\n'
     L=[]
     for z in s.split('\n'):
         if re.match(r'(for\(.*?\))?ton\(',z):
@@ -35,5 +40,5 @@ for n in sys.argv[1:]:
             z=''.join(o)
         L.append(z)
     s='\n'.join(L); a=s.index('h.film(Z,{'); e=s.rindex('\n});') if '\n});' in s else s.rindex('\n},{v2')
-    s=s[:a]+"const X=await import('./lang.js'),N=await import('./neu.js');\n"+vor+'\n'+s[a:e]+'\n // ---- neue Szenen der Langfassung ----\n'+sz+'\n},{v2:true});\n'+s[e:].split('\n',2)[2] if s[e:].count('\n')>1 else s[:a]+"const X=await import('./lang.js'),N=await import('./neu.js');\n"+vor+'\n'+s[a:e]+'\n // ---- neue Szenen der Langfassung ----\n'+sz+'\n},{v2:true});\n'
+    s=s[:a]+IMP+vor+'\n'+s[a:e]+'\n // ---- neue Szenen der Langfassung ----\n'+sz+'\n},{v2:true});\n'+s[e:].split('\n',2)[2] if s[e:].count('\n')>1 else s[:a]+IMP+vor+'\n'+s[a:e]+'\n // ---- neue Szenen der Langfassung ----\n'+sz+'\n},{v2:true});\n'
     open(f'f{n}.js','w').write(s); print('f'+n,len(s))

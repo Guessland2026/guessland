@@ -37,3 +37,9 @@ Regeln: shorts/PLAN.md „Hype-Videos mit beliebtem Song". Baut 1080x1920, 24 Bi
 - Rendern seit 2.1.2027 mit `MSA=0` und eigenem FXAA-Schritt in h.js bei 0,9 Groesse: gleiche Schaerfe, halbe Zeit (rund 2 s je Bild, zwei Filme gleichzeitig).
 - Vorschau: `SKAL=.5 MSA=0 K=6 B=300 bash b.sh f21 m .15,.5,.88`.
 - Veroeffentlichen: `python3 raus.py 21 daten.json` aendert nur datei und status.
+
+## Langfassungen Nr. 29 bis 36
+- Texte: `python3 texte3.py` schreibt sie in texte.json, danach `stimme.py`. Vorschau: `bash v.sh 29 .2,.5,.85 3 4` (baut den Film, prueft auf Tippfehler, drei Bilder der Szenen 3 und 4).
+- `lang3.js`: Kamerafahrt `dolly`, gehen `geh`, Arme `arme`, Spritzer `spritz`, Fisch, Dinosaurier, Glutkloss, Strudel, Pyramide, Koralle, Tang, Schild `tafel3`, Schnecke (laesst sich gerade ziehen), Riesenrad (`vorn` ausblenden fuer Nahaufnahmen), Spiegelbild `abbild`, Autoscooter, Haeuserzeile. Weitere Figuren stehen in `teile/vor*.js`: Schneemann (33), Kompass (34), Ente (35), Socke (30), Komet (36). Neue Planeten in `neu.js`: venus, neptun, erde.
+- Jede `vor`-Datei hat `zub()` (alles Neue ausblenden) und `neu(szene, figuren…)`; `TAUSCH` haengt `EXTRA` in `nur` ein, damit alte und neue Szenen sich nicht stoeren.
+- Rendern: rund 1,7 s je Bild, zwei Filme gleichzeitig rund 35 bis 40 Minuten.

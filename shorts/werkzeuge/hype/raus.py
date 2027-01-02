@@ -5,7 +5,7 @@ def sh(c):
     r=subprocess.run(c,shell=True,cwd=R,capture_output=True,text=True)
     if r.returncode: sys.exit(c+'\n'+r.stdout+r.stderr)
     return r.stdout.strip()
-FUSS='\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01BE2QB1D6MkQjVJbRRF53n1'
+FUSS='\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01BE2QB3Zz2CkBNJr8Yw9LBn'
 p=f'{R}/shorts/hype/plan.json'; k=next(q for q in json.load(open(p))['videos'] if q['nr']==n)['kanal']; P=f'shorts/hype/{n}_{k}.mp4'
 sh('git pull --rebase -q'); shutil.copy(f'{H}/f{n}.mp4',f'{R}/{P}'); W=f'{R}/shorts/werkzeuge/hype'; os.makedirs(W+'/teile',exist_ok=True)
 for f in sorted(os.listdir(H)):
