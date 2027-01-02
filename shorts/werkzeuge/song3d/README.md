@@ -17,9 +17,9 @@ Adrian will, dass Grafik UND Animation jede Woche sichtbar besser werden. Zusät
 Ablauf: (1) Schwächen in den letzten fertigen Videos ansehen und die Liste danach ordnen. (2) Punkt bauen. (3) Dieselbe Szene vorher und nachher rendern und nebeneinander ansehen; bei Bewegung mehrere Bilder kurz hintereinander, nicht nur ein Standbild. (4) Nur behalten, wenn es klar besser ist, die Gesichter gleich bleiben und ein Video höchstens etwa 45 Minuten rechnet. (5) Hier Datum und Ergebnis eintragen, Adrian das Vorher-Nachher-Bild schicken und in einem Satz sagen, was besser ist. Liste nie leer werden lassen.
 | Woche ab | Schritt | Stand |
 |---|---|---|
-| 4.1. | Hände: Finger greifen, zeigen und halten wirklich, statt flach zu stehen | offen |
-| 11.1. | Gesichter: mehr Mimik (Brauen, Augen, Lächeln, Staunen) und Mund passend zum Takt der Zeilen | offen |
-| 18.1. | Bewegung: Gewicht, Ausholen und Nachfedern, Füße rutschen nicht, weiche Übergänge zwischen Posen | offen |
+| 4.1. | Hände: Finger greifen, zeigen und halten wirklich, statt flach zu stehen | in Arbeit 2.1. nachmittags (andere Läufe: nicht anfassen) |
+| 11.1. | Gesichter: mehr Mimik (Brauen, Augen, Lächeln, Staunen) und Mund passend zum Takt der Zeilen | in Arbeit 2.1. nachmittags (andere Läufe: nicht anfassen) |
+| 18.1. | Bewegung: Gewicht, Ausholen und Nachfedern, Füße rutschen nicht, weiche Übergänge zwischen Posen | in Arbeit 2.1. nachmittags (andere Läufe: nicht anfassen) |
 | 25.1. | Stoff und Haare: Jacken, Röcke, Locken und Ketten schwingen natürlich mit | offen |
 | 1.2. | Licht auf Gesichtern: jede Hautfarbe im Dunkeln und im Schnee klar erkennbar, weichere Schatten | offen |
 | 8.2. | Kamera und Schnitte: Fahrten wie im Kino, passende Übergänge statt Weißblitz | offen |
