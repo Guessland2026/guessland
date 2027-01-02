@@ -7,7 +7,7 @@ def sh(c):
     return r.stdout.strip()
 FUSS='\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>'
 p=f'{R}/shorts/hype/plan.json';P=f'shorts/hype/{n}_gravity.mp4';W=f'{R}/shorts/werkzeuge/pluto';os.makedirs(W,exist_ok=True)
-sh('git pull --rebase -q'); shutil.copy(f'{H}/f{n}.mp4',f'{R}/{P}')
+sh('git pull --rebase -q'); os.makedirs(W,exist_ok=True); shutil.copy(f'{H}/f{n}.mp4',f'{R}/{P}')
 for f in ['pluto.js','texte_pluto.py','neuton.py','raus_pluto.py','wart.sh','h.js','figur.js','stimme.py','ton.py',f'f{n}.js','LIESMICH.md']: shutil.copy(f'{H}/{f}' if f!='LIESMICH.md' else f'{H}/LIES_pluto.md',f'{W}/{f}')
 sh(f'git add --sparse {P} shorts/werkzeuge/pluto'); sh(f'git commit -qm "Pluto-Video {n} fertig (GravityCheck3D){FUSS}"'); sh('git pull --rebase -q && git push -q origin shorts-videos'); c=sh(f'git log -1 --format=%H -- {P}')
 L=f'https://raw.githubusercontent.com/guessland2026/guessland/{c}/{P}'
