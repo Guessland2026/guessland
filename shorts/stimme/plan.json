@@ -74,13 +74,14 @@
     "https://www.vasamuseet.se/en/vasa-history/disaster",
     "https://www.vasamuseet.se/en/visit/exhibitions/brickwrecks/brickwrecks-english-text/vasa/first-the-worst"
    ],
-   "status": "offen"
+   "status": "gebaut",
+   "datei": "shorts/stimme/vasa.mp4"
   },
   {
    "kanal": "guessland",
    "publish_at": "2027-01-10T20:00:00+01:00",
    "name": "aegypten_leer",
-   "title": "95% of Egypt lives on THIS tiny strip 🇪🇬 #shorts",
+   "title": "97% of Egypt lives on THIS tiny strip 🇪🇬 #shorts",
    "hook": "Almost everyone in Egypt lives right here.",
    "erzaehlung": "Almost everyone in Egypt lives right here. About 95 percent of the people, squeezed along one river and its delta. That is only around five percent of the land. Everything else is mostly desert. At night, you can see it from space: a glowing flower in the dark. Turn off the river, and the map goes black. One river carries a whole country.",
    "szenen": "Ägypten bei Nacht, Nil leuchtet wie eine Blume; 95-Prozent-Zähler gegen 5-Prozent-Fläche; Lichter gehen aus und wieder an.",
@@ -89,7 +90,8 @@
     "https://science.nasa.gov/earth/earth-observatory/the-nile-deltas-disappearing-farmland-149183/",
     "https://artsandculture.google.com/asset/city-lights-illuminate-the-nile/PwEiB8ii8fHvEA"
    ],
-   "status": "offen"
+   "status": "gebaut",
+   "datei": "shorts/stimme/aegypten_leer.mp4"
   },
   {
    "kanal": "maplies",
@@ -144,6 +146,16 @@
    "status": "gebaut",
    "art": "Sinnloses Duell",
    "datei": "shorts/stimme/duell_elfmeter.mp4"
+  },
+  {
+   "kanal": "historyroyale",
+   "publish_at": "2027-01-06T20:00:00+01:00",
+   "name": "duell_hasen",
+   "title": "Can Napoleon defend 3,000 rabbits? 🐇 #shorts",
+   "hook": "",
+   "status": "gebaut",
+   "art": "Sinnloses Duell",
+   "datei": "shorts/stimme/duell_hasen.mp4"
   }
  ]
 }
