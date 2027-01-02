@@ -46,7 +46,10 @@ FF={'f2':[(1,['ca','se','in','gb'],lambda:swap('se','006aa7','fecc00'),'Sweden: 
           (3,['gb','br','kr','nz'],nz,'New Zealand: the stars are RED')],
     'f4':[(0,['ca','it','jp','se'],ca,'Canada: the leaf is RED'),
           (2,['de','co','ke','no'],lambda:np_flag('ke')[::-1].copy(),'Kenya: BLACK goes on top'),
-          (1,['vn','tr','gr','us'],lambda:np_flag('tr')[:,::-1].copy(),'Turkey: the moon opens RIGHT')]}
+          (1,['vn','tr','gr','us'],lambda:np_flag('tr')[:,::-1].copy(),'Turkey: the moon opens RIGHT')],
+    'f5':[(1,['fr','br','jp','de'],lambda:swap('br','229e45','f8e509'),'Brazil: a YELLOW diamond on green'),
+          (3,['za','in','pt','cz'],lambda:np_flag('cz')[:,::-1].copy(),'Czechia: the triangle is on the LEFT'),
+          (0,['no','au','kr','us'],lambda:swap('no','00205b','ffffff'),'Norway: a BLUE cross, white edges')]}
 CW,CH=480,360
 def fake(k,st):
     L=FF[k]; T0=[0,6.6,13.2]; Q=4.4; DUR=20.6; D=[([np_flag(x) for x in codes],fk()) for _,codes,fk,_ in L]

@@ -437,6 +437,9 @@ def who(k,st):
 v3.Z.update(z10=['Italy','Ukraine','Cambodia'],z11=['Cuba','Ethiopia','Bulgaria'],z12=['Portugal','Iraq','Namibia'],z13=['Australia','Venezuela','Tanzania'],z14=['Norway','Algeria','Honduras'],z15=['Brazil','Finland','Zimbabwe'],z16=['South Africa','Myanmar','Belarus'],z17=['United Kingdom','Madagascar','Guatemala'],z18=['Japan','New Zealand','Senegal'])
 v3.MI.update(m9=['France','Thailand','Malawi'],m10=['Norway','Bolivia','Burundi'],m11=['Turkey','Ecuador','Moldova'],m12=['Portugal','Cambodia','Guinea'],m13=['Greece','Paraguay','Tajikistan'],m14=['Ukraine','Venezuela','Togo'],m15=['Argentina','Switzerland','Eritrea'],m16=['Brazil','Romania','Lesotho'])
 v3.BI.update(g7=[('Portugal','Guatemala'),('Romania','Burkina Faso'),('Turkey','Nigeria')],g8=[('Ireland','Iceland'),('Finland','Paraguay'),('Iran','Sudan')],g9=[('Greece','Tunisia'),('Germany','Cameroon'),('Mongolia','Algeria')],g10=[('Austria','Ireland'),('Sweden','Botswana'),('Dem. Rep. Congo','Kazakhstan')],g11=[('Hungary','Iceland'),('United Kingdom','Guyana'),('Ethiopia','Peru')],g12=[('Denmark','Sri Lanka'),('Ukraine','Thailand'),('Mexico','Iran')],g13=[('Bulgaria','Nepal'),('Japan','Botswana'),('Egypt','Angola')],g14=[('Czechia','Georgia'),('Italy','Iraq'),('Greenland','Argentina')],g15=[('Switzerland','Togo'),('Germany','Somalia'),('Spain','Afghanistan')],g16=[('Austria','Senegal'),('United Kingdom',"Côte d'Ivoire"),('France','Turkmenistan')])
+# 2.1.2027 (Lauf "Einfach gegen aufwendig"): Nachschub fuer die zwei staerksten Formate; Hook bei m ab Folge 17 als Ereignis (PLAN.md, 29.12.)
+v3.MI.update(m17=['United Kingdom','Tanzania','Uruguay'],m18=['Finland','Angola','Guatemala'])
+v3.Z.update(z19=['Iceland','Kazakhstan','Ghana'])
 if __name__=='__main__':
     s=('-s' in sys.argv) or None; os.makedirs(OUT,exist_ok=True)
     for a in [x for x in sys.argv[1:] if x!='-s']:
@@ -451,5 +454,5 @@ if __name__=='__main__':
         else:
             ss=s and [2.2,5.2,9.6,16.9]
             if a[0]=='z': mapquiz(a,v3.Z[a],'zoom','Name it before it zooms out!',OUT,ss)
-            elif a[0]=='m': mapquiz(a,v3.MI[a],'miss','Which country is MISSING?',OUT,ss)
+            elif a[0]=='m': mapquiz(a,v3.MI[a],'miss','One country VANISHED' if int(a[1:])>=17 else 'Which country is MISSING?',OUT,ss)
             else: bigger(a,v3.BI[a],OUT,ss)
