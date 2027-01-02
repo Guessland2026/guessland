@@ -378,6 +378,15 @@ cheetah=[
  (4,3.8,'The gap','{} s',3.63,2,'Cheetah wins','it is not even close'),
  (1,4.4,'Still the human GOAT','BOLT',None,0,'Is he the GOAT of sprinting?','Tell us in the comments!'),
 ],
+ronaldo=[
+ (1,3.8,'Ronaldo: the goal machine','{}+',990,0,'career goals','for club and country'),
+ (2,3.8,'For Portugal','{}',146,0,'international goals','a world record · 234 caps'),
+ (3,3.8,'Champions League','{}',140,0,'goals','the all-time record'),
+ (1,3.6,'Real Madrid','{}',450,0,'goals in 438 games','more than one a game'),
+ (4,3.6,'European nights','{}x',5,0,'Champions League winner',"and 5x Ballon d'Or"),
+ (2,3.8,'World Cups','{}',6,0,'tournaments with a goal','the first man ever'),
+ (3,4.4,'Our verdict','LEGEND',None,0,'but our GOAT is Messi','Who is YOUR GOAT? Comment!'),
+],
 )
 def video(k,st):
     L=S[k]; B=laden(k); T0=list(np.cumsum([0]+[s[1] for s in L])); DUR=T0[-1]; ev=[(0,'boom',.8)]; v2.SONG='/home/claude/prod/goat.mp3'
