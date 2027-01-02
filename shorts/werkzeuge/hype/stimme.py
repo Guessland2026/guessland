@@ -8,10 +8,11 @@ from kokoro_onnx import Kokoro
 K=Kokoro('/home/claude/tts/k.onnx','/home/claude/tts/v.bin');R=24000;FPS=24
 # Stimme, Tempo, Tonhoehe in Halbtoenen
 V={'N':('bm_george',1.13,-.6),'R':('am_puck',.92,-2.5),'B':('im_nicola',.95,-1),'K':('bm_lewis',.95,1.5),'W':('am_echo',.95,3.5),'M':('af_heart',1.1,1)}
-def sag(w,s,wut):
+def sag(w,s,wut,laut=None):   # laut = Lautschrift, wenn Kokoro etwas falsch liest
+
     v,t,h=V[w]; 
     if w=='N': t+=[0,.03,.07,.1][wut]; h+=[0,.5,1.5,2.4][wut]
-    a,_=K.create(s,voice=v,speed=t*2**(-h/12 if 0 else 0),lang='en-gb' if v[0]=='b' else 'en-us')
+    a,_=K.create(laut or s,voice=v,speed=t,lang='en-gb' if v[0]=='b' else 'en-us',is_phonemes=bool(laut))
     i=np.where(np.abs(a)>.012)[0]; a=a[max(0,i[0]-300):i[-1]+1400]
     if h: a=librosa.effects.pitch_shift(a,sr=R,n_steps=h,n_fft=1024)
     if w=='M': a=sosfilt(butter(2,[400,3800],'band',fs=R,output='sos'),a)
@@ -31,7 +32,7 @@ if __name__=='__main__':
     for k,sz in enumerate(T[n]):
         st=0 if k==0 else e+sz.get('vor',.10); e=st+(.10 if k==0 else .07); zl=[]
         for z in sz['z']:
-            w,s=z[:2];o=z[2] if len(z)>2 else {}; a=sag(w,s,o.get('w',0)); t=e+o.get('pause',.06 if zl else 0); j=int(t*R); out[j:j+len(a)]+=a; d=len(a)/R-.05; e=t+d
+            w,s=z[:2];o=z[2] if len(z)>2 else {}; a=sag(w,s,o.get('w',0),o.get('laut')); t=e+o.get('pause',.06 if zl else 0); j=int(t*R); out[j:j+len(a)]+=a; d=len(a)/R-.05; e=t+d
             g=gruppen(s); l=[sum(len(re.sub(r'\W','',q))+1.5+(3.6 if re.search(r'[.?!:]$',q) else 2 if q[-1]==',' else 0) for q in k2) for k2 in g]; l[-1]-=3; s0=sum(l); u=t
             for k2,x in zip(g,l):
                 v=u+d*x/s0; C.append([round(u,3),round(v+(.12 if k2 is g[-1] else 0),3),re.sub(r'[.,:]$','',' '.join(k2)).upper(),w]); u=v

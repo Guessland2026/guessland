@@ -16,7 +16,10 @@
    "z": [
     [
      "R",
-     "G'day, mate."
+     "G'day, mate.",
+     {
+      "laut": "ɡədˈeɪ, mˈeɪt."
+     }
     ],
     [
      "N",
@@ -34,7 +37,10 @@
     ],
     [
      "R",
-     "G'day, mate."
+     "G'day, mate.",
+     {
+      "laut": "ɡədˈeɪ, mˈeɪt."
+     }
     ]
    ]
   },
@@ -77,7 +83,10 @@
     ],
     [
      "R",
-     "G'day, mate."
+     "G'day, mate.",
+     {
+      "laut": "ɡədˈeɪ, mˈeɪt."
+     }
     ]
    ]
   },
