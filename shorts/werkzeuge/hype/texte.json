@@ -1,0 +1,835 @@
+{
+ "1": [
+  {
+   "id": "hook",
+   "p": 12,
+   "z": [
+    [
+     "N",
+     "You're so cooked, that you flew to Australia. And landed in Austria."
+    ]
+   ]
+  },
+  {
+   "id": "alpen",
+   "p": 38,
+   "z": [
+    [
+     "R",
+     "G'day, mate."
+    ],
+    [
+     "N",
+     "There is snow. There is yodeling. You brought a surfboard."
+    ]
+   ]
+  },
+  {
+   "id": "kuh",
+   "p": 61,
+   "z": [
+    [
+     "N",
+     "You meet a kangaroo. That is a cow."
+    ],
+    [
+     "R",
+     "G'day, mate."
+    ]
+   ]
+  },
+  {
+   "id": "beutel",
+   "p": 84,
+   "z": [
+    [
+     "N",
+     "You look for the pouch. There is no pouch. So you install one.",
+     {
+      "w": 1
+     }
+    ]
+   ]
+  },
+  {
+   "id": "drin",
+   "p": 117,
+   "z": [
+    [
+     "N",
+     "You are in the pouch now. The cow wants to speak to a manager.",
+     {
+      "w": 1
+     }
+    ]
+   ]
+  },
+  {
+   "id": "surf",
+   "p": 189,
+   "z": [
+    [
+     "N",
+     "You surf the Alps. Sir. Sir! That is not a wave!",
+     {
+      "w": 2
+     }
+    ],
+    [
+     "R",
+     "G'day, mate."
+    ]
+   ]
+  },
+  {
+   "id": "gans",
+   "p": 240,
+   "z": [
+    [
+     "N",
+     "And why is there a goose?",
+     {
+      "w": 1
+     }
+    ]
+   ]
+  },
+  {
+   "id": "ende",
+   "p": 999,
+   "z": [
+    [
+     "N",
+     "No. No! Cows do not hop!",
+     {
+      "w": 3
+     }
+    ],
+    [
+     "N",
+     "The goose is in the pouch. I need to lie down. Because",
+     {
+      "w": 1
+     }
+    ]
+   ]
+  }
+ ],
+ "2": [
+  {
+   "id": "hook",
+   "p": 12,
+   "z": [
+    [
+     "N",
+     "You're so cooked, that you're Italy. And you forgot Sicily."
+    ],
+    [
+     "B",
+     "Did I forget something?"
+    ]
+   ]
+  },
+  {
+   "id": "meer",
+   "p": 37,
+   "z": [
+    [
+     "N",
+     "You had one job. Stay in the sea. You went shopping."
+    ]
+   ]
+  },
+  {
+   "id": "schuh",
+   "p": 71,
+   "z": [
+    [
+     "N",
+     "You try on a shoe. You are a shoe.",
+     {
+      "w": 1
+     }
+    ]
+   ]
+  },
+  {
+   "id": "fund",
+   "p": 108,
+   "z": [
+    [
+     "N",
+     "Lost and found asks what you lost. You say, a football.",
+     {
+      "w": 1
+     }
+    ],
+    [
+     "N",
+     "It's an island!",
+     {
+      "w": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "regen",
+   "p": 146,
+   "z": [
+    [
+     "N",
+     "Meanwhile, Sicily walks home. Alone. In the rain."
+    ]
+   ]
+  },
+  {
+   "id": "tuer",
+   "p": 230,
+   "z": [
+    [
+     "B",
+     "Did I forget something?"
+    ],
+    [
+     "N",
+     "She is not mad. That is just the volcano.",
+     {
+      "w": 1
+     }
+    ]
+   ]
+  },
+  {
+   "id": "ende",
+   "p": 999,
+   "z": [
+    [
+     "N",
+     "And why is there a goose in your spot?",
+     {
+      "w": 2
+     }
+    ],
+    [
+     "N",
+     "Italy is a goose now. All because",
+     {
+      "w": 1
+     }
+    ]
+   ]
+  }
+ ],
+ "3": [
+  {
+   "id": "hook",
+   "p": 12,
+   "z": [
+    [
+     "N",
+     "You're so cooked, that you invaded the frozen food aisle. You think it's Russia."
+    ]
+   ]
+  },
+  {
+   "id": "wagen",
+   "p": 44,
+   "z": [
+    [
+     "K",
+     "I have a plan."
+    ],
+    [
+     "N",
+     "Your plan is a shopping cart. With one bad wheel."
+    ]
+   ]
+  },
+  {
+   "id": "erbsen",
+   "p": 79,
+   "z": [
+    [
+     "N",
+     "You take the peas prisoner. You question them. The peas say nothing.",
+     {
+      "w": 1
+     }
+    ]
+   ]
+  },
+  {
+   "id": "winter",
+   "p": 133,
+   "z": [
+    [
+     "N",
+     "Then comes winter. Somebody opened the freezer.",
+     {
+      "w": 1
+     }
+    ],
+    [
+     "K",
+     "I have a plan."
+    ]
+   ]
+  },
+  {
+   "id": "kasse",
+   "p": 198,
+   "z": [
+    [
+     "N",
+     "You retreat. To the self checkout.",
+     {
+      "w": 1
+     }
+    ],
+    [
+     "M",
+     "Unexpected item in bagging area."
+    ],
+    [
+     "N",
+     "It's you! You are the item!",
+     {
+      "w": 3
+     }
+    ]
+   ]
+  },
+  {
+   "id": "ende",
+   "p": 999,
+   "z": [
+    [
+     "N",
+     "And why is the goose wearing your hat?",
+     {
+      "w": 2
+     }
+    ],
+    [
+     "N",
+     "The goose is emperor now. All because",
+     {
+      "w": 1
+     }
+    ]
+   ]
+  }
+ ],
+ "4": [
+  {
+   "id": "hook",
+   "p": 12,
+   "z": [
+    [
+     "N",
+     "You're so cooked, that you flew to the moon. Because the fridge was empty."
+    ]
+   ]
+  },
+  {
+   "id": "start",
+   "p": 41,
+   "z": [
+    [
+     "N",
+     "There is a shop downstairs. You built a rocket. Out of the fridge."
+    ],
+    [
+     "W",
+     "It's made of cheese."
+    ]
+   ]
+  },
+  {
+   "id": "cracker",
+   "p": 77,
+   "z": [
+    [
+     "N",
+     "You packed forty crackers. You packed zero fuel.",
+     {
+      "w": 1
+     }
+    ]
+   ]
+  },
+  {
+   "id": "biss",
+   "p": 124,
+   "z": [
+    [
+     "N",
+     "You bite the moon. You are wearing a helmet.",
+     {
+      "w": 1
+     }
+    ]
+   ]
+  },
+  {
+   "id": "reibe",
+   "p": 196,
+   "z": [
+    [
+     "N",
+     "It's a rock! It's four billion years old! Put down the grater!",
+     {
+      "w": 3
+     }
+    ],
+    [
+     "W",
+     "It's made of cheese."
+    ]
+   ]
+  },
+  {
+   "id": "gans",
+   "p": 260,
+   "z": [
+    [
+     "N",
+     "Why is there a goose? Why does he have a fork?",
+     {
+      "w": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "ende",
+   "p": 999,
+   "z": [
+    [
+     "N",
+     "Wait. Who bit the moon?",
+     {
+      "w": 1
+     }
+    ],
+    [
+     "N",
+     "It is cheese. It was cheese the whole time. I don't believe it.",
+     {
+      "w": 1
+     }
+    ]
+   ]
+  }
+ ],
+ "5": [
+  {
+   "id": "hook",
+   "p": 12,
+   "z": [
+    [
+     "N",
+     "You're so cooked, that you stole the equator."
+    ],
+    [
+     "R",
+     "It was just lying there."
+    ]
+   ]
+  },
+  {
+   "id": "sack",
+   "p": 39,
+   "z": [
+    [
+     "N",
+     "It's forty thousand kilometers long. You put it in a backpack."
+    ]
+   ]
+  },
+  {
+   "id": "haelfte",
+   "p": 74,
+   "z": [
+    [
+     "N",
+     "Now the world has no middle. The top half is sliding off.",
+     {
+      "w": 1
+     }
+    ]
+   ]
+  },
+  {
+   "id": "treffen",
+   "p": 112,
+   "z": [
+    [
+     "N",
+     "Penguins are meeting polar bears. It is very awkward.",
+     {
+      "w": 1
+     }
+    ]
+   ]
+  },
+  {
+   "id": "seil",
+   "p": 158,
+   "z": [
+    [
+     "N",
+     "You use it as a jump rope. The penguin is really good.",
+     {
+      "w": 1
+     }
+    ],
+    [
+     "R",
+     "It was just lying there."
+    ]
+   ]
+  },
+  {
+   "id": "schleife",
+   "p": 243,
+   "z": [
+    [
+     "N",
+     "Put it back! Not like that! You gift wrapped the Earth!",
+     {
+      "w": 3
+     }
+    ]
+   ]
+  },
+  {
+   "id": "ende",
+   "p": 999,
+   "z": [
+    [
+     "N",
+     "Who is it for? Oh no. The goose.",
+     {
+      "w": 1
+     }
+    ],
+    [
+     "N",
+     "He's walking the Earth. Like a dog. And only because",
+     {
+      "w": 1
+     }
+    ]
+   ]
+  }
+ ],
+ "6": [
+  {
+   "id": "hook",
+   "p": 12,
+   "z": [
+    [
+     "N",
+     "You're so cooked, that you washed the world map. And Greenland shrank."
+    ],
+    [
+     "B",
+     "It was like that before."
+    ]
+   ],
+   "nach": 0.06,
+   "vor": 0.07
+  },
+  {
+   "id": "socke",
+   "p": 36,
+   "z": [
+    [
+     "N",
+     "You washed it hot. With one red sock. The ocean is pink now."
+    ]
+   ],
+   "nach": 0.06,
+   "vor": 0.07
+  },
+  {
+   "id": "tasche",
+   "p": 68,
+   "z": [
+    [
+     "N",
+     "Greenland fits in your hand. Honestly? That's closer to its real size."
+    ]
+   ],
+   "nach": 0.06,
+   "vor": 0.07
+  },
+  {
+   "id": "leine",
+   "p": 109,
+   "z": [
+    [
+     "N",
+     "You hang up the continents. Africa is dripping. Russia needs nine pegs.",
+     {
+      "w": 1
+     }
+    ]
+   ],
+   "nach": 0.06,
+   "vor": 0.07
+  },
+  {
+   "id": "eisen",
+   "p": 207,
+   "z": [
+    [
+     "N",
+     "Now you're ironing the Himalayas. Stop! They're supposed to be like that!",
+     {
+      "w": 3
+     }
+    ],
+    [
+     "B",
+     "It was like that before."
+    ]
+   ],
+   "nach": 0.06,
+   "vor": 0.07
+  },
+  {
+   "id": "fehlt",
+   "p": 255,
+   "z": [
+    [
+     "N",
+     "And New Zealand is missing. New Zealand is always missing.",
+     {
+      "w": 1
+     }
+    ]
+   ],
+   "nach": 0.06,
+   "vor": 0.07
+  },
+  {
+   "id": "ende",
+   "p": 999,
+   "z": [
+    [
+     "N",
+     "Why is the goose wearing New Zealand?",
+     {
+      "w": 2
+     }
+    ],
+    [
+     "N",
+     "Why does it suit him? And all because",
+     {
+      "w": 1
+     }
+    ]
+   ],
+   "nach": 0.06,
+   "vor": 0.07
+  }
+ ],
+ "7": [
+  {
+   "id": "hook",
+   "p": 12,
+   "z": [
+    [
+     "N",
+     "You're so cooked, that you surrendered to a robot vacuum."
+    ],
+    [
+     "K",
+     "I have a plan."
+    ]
+   ]
+  },
+  {
+   "id": "zeh",
+   "p": 35,
+   "z": [
+    [
+     "N",
+     "It bumped your toe. Once. You declared war."
+    ]
+   ]
+  },
+  {
+   "id": "burg",
+   "p": 72,
+   "z": [
+    [
+     "N",
+     "You built a fort. Out of cushions. It ate the flag."
+    ]
+   ]
+  },
+  {
+   "id": "laden",
+   "p": 118,
+   "z": [
+    [
+     "N",
+     "It goes back to its base. You think it's retreating. Sir. It is charging.",
+     {
+      "w": 1
+     }
+    ]
+   ]
+  },
+  {
+   "id": "teppich",
+   "p": 186,
+   "z": [
+    [
+     "N",
+     "So you hide. On the carpet. It does carpets, sir!",
+     {
+      "w": 3
+     }
+    ],
+    [
+     "K",
+     "I have a plan."
+    ]
+   ]
+  },
+  {
+   "id": "gans",
+   "p": 262,
+   "z": [
+    [
+     "N",
+     "Why is there a goose on it? Why does he have a sword?",
+     {
+      "w": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "ende",
+   "p": 999,
+   "z": [
+    [
+     "N",
+     "The goose rules the living room. You are in exile. On the bath mat. All because",
+     {
+      "w": 1
+     }
+    ]
+   ]
+  }
+ ],
+ "8": [
+  {
+   "id": "hook",
+   "p": 12,
+   "z": [
+    [
+     "N",
+     "You're so cooked, that you unplugged gravity. To charge your phone."
+    ],
+    [
+     "W",
+     "Two more minutes."
+    ]
+   ]
+  },
+  {
+   "id": "sofa",
+   "p": 43,
+   "z": [
+    [
+     "N",
+     "Your couch has left. So has your neighbor."
+    ]
+   ]
+  },
+  {
+   "id": "meer",
+   "p": 81,
+   "z": [
+    [
+     "N",
+     "The ocean is upstairs now. The cow is fine with it.",
+     {
+      "w": 1
+     }
+    ]
+   ]
+  },
+  {
+   "id": "decke",
+   "p": 122,
+   "z": [
+    [
+     "N",
+     "You are on the ceiling. Your phone is at four percent.",
+     {
+      "w": 1
+     }
+    ],
+    [
+     "W",
+     "Two more minutes."
+    ]
+   ]
+  },
+  {
+   "id": "mond",
+   "p": 187,
+   "z": [
+    [
+     "N",
+     "The moon is leaving. It packed a suitcase!",
+     {
+      "w": 2
+     }
+    ]
+   ]
+  },
+  {
+   "id": "rein",
+   "p": 259,
+   "z": [
+    [
+     "N",
+     "Plug it back in. Gently. I said gently!",
+     {
+      "w": 3
+     }
+    ]
+   ]
+  },
+  {
+   "id": "ende",
+   "p": 999,
+   "z": [
+    [
+     "N",
+     "Okay. Good. Why is there a goose?",
+     {
+      "w": 1
+     }
+    ],
+    [
+     "N",
+     "Why is he making toast? No. Not that plug! No!",
+     {
+      "w": 3
+     }
+    ]
+   ]
+  }
+ ]
+}

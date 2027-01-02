@@ -1,0 +1,20 @@
+# Hype-Werkzeug (3D-Spielzeugfiguren, „You're so cooked that …")
+Regeln: shorts/PLAN.md „Hype-Videos mit beliebtem Song". Baut 1080x1920, 24 Bilder, nur Stimme und leise eigene Geräusche.
+
+**Einrichten (rund 2 Minuten):** Ordner nach /home/claude/hype kopieren, dort `npm init -y; npm i three@0.170.0`. Playwright und Chromium sind in der Cloud schon da. Stimme: `pip install --break-system-packages kokoro-onnx soundfile librosa`, dazu /home/claude/tts/k.onnx und v.bin (Links in shorts/gravity/PLAN.md). `t/` enthält Schriften (frei, OFL), Länderformen und Landmaske; nur für neue Länder `formen.py` (braucht world-atlas, topojson-client, shapely, scipy und laender.json/land.json).
+
+**Ein neues Video Nr. n:**
+1. `texte.json`: Szenen mit id, p (Messgerät in %), z = Zeilen [Sprecher, Text, {"w": Wut 0–3}]. N Erzähler, R Waschbär, B Italien, K Napoleon, W Newt, M Maschine. Figuren sagen nur ihren Running Gag. Ziel 22 bis 32 s.
+2. `python3 stimme.py n` → vo_n.wav und zeit_n.json (Zeiten, Untertitel, Mundbewegung).
+3. `f<n>.js` schreiben (Vorlage f3.js, f5.js). Jede Szene: `{s:()=>Szene, f(u,t,M,d,S){…}}`, u = Zeit in der Szene, `ab(S,k)`/`bis(S,k)` = Beginn/Ende von Zeile k. `HOOK()` ist Anfang UND letztes Bild, das ergibt den Loop.
+4. Ansehen: `bash b.sh f<n> m .15,.5,.88` (drei Bilder je Szene) → bl_f<n>.jpg, einzelne Zeiten `bash b.sh f<n> s 1 5.2`.
+5. Bauen: `bash bau.sh n` → f<n>.mp4 (15 bis 35 Minuten). Mehrere nacheinander: Nummern in schlange.txt, `bash schlange.sh`.
+
+**Dateien:** h.js (Renderer, Stoffe `stoff()`, Fell `fell()`, Licht `szene()`, Kamera `cam()`, Schärfentiefe, Hook-Schrift, Messgerät, Untertitel) · figur.js (Waschbär, Newt, Napoleon, Gary, Auge, Mund, Glieder) · figur2.js (Italien, Sizilien, Kuh, Pinguin, Eisbär, Weltkugel auch halbiert, Mond mit Biss, Länder als Kissen) · kulisse.js (Alm, Supermarkt, Kasse, Küche, Kühlschrank, Mond, Wolken, Waschsalon, Wohnzimmer, Saugroboter, Steckdose …) · ton.py (Geräusche).
+
+**Erfahrungen:**
+- Köpfe sind rund 1,6 breit: für die Totale Abstand 8 bis 10, für das Gesicht 5 bis 6, `fov` um 30.
+- Hook: 0,85 s Gesicht ganz nah, dann zieht die Kamera auf und zeigt den Unsinn. Augen in den ersten 2,5 s offen lassen (`takt:4.6,ph:2.0`).
+- Oben bis y 330 liegt das Messgerät, unten ab y 1340 der Untertitel (`uy` je Szene verschiebt ihn). Schilder und Augen dort vermeiden.
+- Figur und Gary müssen in jeder Szene per `nur(szene, …)` in die Szene gehängt werden.
+- Nichts Längliches an Mund oder Nase (ein Eiszapfen sah aus wie eine Zigarette).
