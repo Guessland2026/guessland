@@ -1,0 +1,6 @@
+import * as W from './karibik.js';import * as M from './mehr.js';const {film,rolle,frau,hier,P,kam,himmel,licht,boden,halte,glas,telefon,redet}=M;
+const b=(s)=>{himmel(s,0x3a90f0,0xffe2b0);licht(s,'tag');boden(s,'koernig',0x8a90a0)};
+film({sek:1,szenen:[
+[2,(s,c,F)=>{b(s);const f=F(rolle('drake','schwarz',{laune:.7})),g=F(frau({laune:.9}));const gl=glas(),te=telefon();return(u,p,t)=>{hier(f,-.45,0,.2);hier(g,.45,0,-.2);P.steh(f,t);P.steh(g,t);halte(f,'R',gl,[-.34,.72,.50],[-.8,-.5,0]);f.greif('L',[.55,1.05,.35],[.9,-.5,0]);halte(g,'L',te,[.34,.95,.45],[.8,-.5,0]);redet(f,t);redet(g,t+1);kam(c,p,0,[0,1.9,4.3],[0,1.9,4.3],[0,1.75,0])}}],
+[2,(s,c,F)=>{b(s);const f=F(rolle('badbunny','oase',{laune:.7})),g=F(frau({laune:-.6,frisur:'bob',haar:0x8a4a20,kleid:0x3a70d0}));return(u,p,t)=>{hier(f,-.45,0,.2);hier(g,.45,0,-.2);P.tanz(f,t,1.5,0);P.trauer(g,t);W.zeigefinger(f,'R');f.greif('R',[-.3,1.1,.45],[-.8,-.5,0]);redet(f,t);kam(c,p,0,[0,1.7,5.0],[0,1.7,5.0],[0,1.4,0])}}],
+[2,(s,c,F)=>{b(s);const f=F(rolle('kanye','pablo',{laune:.7})),g=F(frau({laune:.9,frisur:'locken',skin:0x7a4c30,kleid:0xffc22e}));return(u,p,t)=>{hier(f,-.45,0,.2);hier(g,.45,0,-.2);P.rap(f,t);P.jubel(g,t);redet(f,t);g.sing(.9);kam(c,p,0,[0,1.9,5.4],[0,1.9,5.4],[0,1.6,0])}}]]});

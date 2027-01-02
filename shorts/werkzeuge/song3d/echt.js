@@ -11,6 +11,7 @@ const H={
  haut:`float hh=vG.y;float po=(en(vE*150.)-.5)*weit(150.)*.0005+(en(vE*62.)-.5)*weit(62.)*.00025;
   float st=WEIB>.5?en(vec3(atan(vE.x,vE.z)*42.,vE.y*5.,1.)):en(vE*88.)*.6+en(vE*41.)*.4;float ha=(st-.5)*.0085*weit(88.);eH=mix(po*(1.-.6*vG.x),ha,hh);eD=mix(1.,.62+.76*st,hh);`,
  haar:`float a=atan(vE.x,vE.z);float st=en(vec3(a*34.,vE.y*3.2,2.))*.5+en(vec3(a*88.,vE.y*5.,5.))*.5;eH=(st-.5)*.010;eD=.55+.9*st;`,
+ straehne:`float st=en(vec3(vG.x*11.,vG.y*2.2,1.))*.6+en(vec3(vG.x*27.,vG.y*4.,4.))*.4;eH=(st-.5)*.0022*weit(40.);eD=.84+.32*st;`,
  locke:`float st=en(vE*70.);eH=(st-.5)*.004;eD=.7+.6*st;`,
  stoff:`float fa=er(vec3(vE.x*4.2,vE.y*8.5+vE.x*3.,vE.z*4.2)+SEED);float kl=ef(vE*15.+SEED);eH=fa*.0230+kl*.0035;eD=.92+.09*fa+.05*(kl-.5);`,
  leder:`float fa=er(vec3(vE.x*4.6,vE.y*10.+vE.x*4.,vE.z*4.6)+SEED);float kl=ef(vE*24.+SEED),ko=en(vE*95.);eH=fa*.0230+kl*.0030+ko*.0008*weit(95.);eD=.90+.12*fa;`,
