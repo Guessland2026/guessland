@@ -113,11 +113,11 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 | Two flags are SWAPPED (swap.py sw1–sw3) | Guessland | 5.1. | 12.1., spätestens 19.1. | 3 Videos gebaut (Südamerika 5.1., Europa 7.1., Afrika 9.1., jeweils 20:00) |
 | Stop the counter (siehe „Wochenentscheidung“) | Map Lies | offen | 7 Tage nach Start | noch nicht gebaut |
 | Who is still alive? (siehe „Wochenentscheidung“) | History Royale | offen | 7 Tage nach Start | noch nicht gebaut |
-| Sinnlose Duelle „Can X defend Y?“ | History Royale | offen | 7 Tage nach Start | 3 Ideen, noch nicht gebaut |
+| Sinnlose Duelle „Can X defend Y?“ (werkzeuge/erklaer) | History Royale | 6.1. | 13.1., spätestens 20.1. | 3 Videos mit Stimme gebaut (6.1., 8.1., 11.1., jeweils 20:00; höchstens 2 pro Woche) |
 | „You're so cooked“, Hype-Song, Song am Handy | Guessland, Map Lies, History Royale, GravityCheck3D | offen | 7 Tage nach Start | Runde 1 mit 4 Ideen, noch nicht gebaut |
-| Mit Stimme: Erklärvideos (stimme/plan.json) | Guessland | 6.1. | 13.1., spätestens 20.1. | 3 geplant (6.1., 8.1., 10.1., jeweils 20:00) |
-| Mit Stimme: „Your map hides this“ (stimme/plan.json) | Map Lies | 8.1. | 15.1., spätestens 22.1. | 3 geplant (8.1., 10.1., 12.1., jeweils 20:00) |
-| Mit Stimme: Erklärvideos (stimme/plan.json) | History Royale | 5.1. | 12.1., spätestens 19.1. | 3 geplant (5.1., 7.1., 9.1., jeweils 20:00) |
+| Mit Stimme: Erklärvideos (stimme/plan.json) | Guessland | 6.1. | 13.1., spätestens 20.1. | 3 Videos gebaut (6.1., 8.1., 10.1., jeweils 20:00) |
+| Mit Stimme: „Your map hides this“ (stimme/plan.json) | Map Lies | 8.1. | 15.1., spätestens 22.1. | 3 Videos gebaut (8.1., 10.1., 12.1., jeweils 20:00) |
+| Mit Stimme: Erklärvideos (stimme/plan.json) | History Royale | 5.1. | 12.1., spätestens 19.1. | 3 Videos gebaut (5.1., 7.1., 9.1., jeweils 20:00) |
 
 ### Hype-Videos mit beliebtem Song (Auftrag von Adrian, 2.1.2027: komplett random, immer dieselbe Hook, immer mit dem Hype mitgehen; Guessland, Map Lies, History Royale, GravityCheck3D)
 - **Hype-Regel:** Vor jeder Runde nachsehen, welcher Song und welches Meme gerade laufen: charts.youtube.com/charts/TopShortsSongs/us/daily und /global/daily (offizielle Liste der in Shorts meistgenutzten Songs), tokchart.com, dazu 2 bis 3 aktuelle Videos mit dem Song Bild für Bild ansehen. Song und Erzählmuster gehören zusammen. Läuft ein Trend aus, sofort wechseln.
@@ -165,6 +165,7 @@ Guessland täglich 2 Videos: mittags eines aus eigener Produktion, abends ein Re
 - **Guessland und History Royale: Erklärvideos (Adrian, 2.1.2027, ersetzt „3 clues, 1 country“ und „Wait, THAT is older?“):** je 3 Folgen mit Hook, Erzählung, Szenen, Quellen und Termin in shorts/stimme/plan.json. Oxford gegen Azteken gab es schon (28.12. oder früher), nicht wiederholen. Diese Plätze (20:00 Uhr) für die Erklärvideos frei halten. Der Wochenlauf (montags) baut alle Einträge mit status „offen“, früheste zuerst, sie zählen zu seinen höchstens 10 neuen Videos. Ist der Termin weniger als 24 Stunden entfernt, den nächsten freien Tag um 20:00 Uhr nehmen. Nach dem Bau status auf „gebaut“ setzen.
 - **Map Lies, „Your map hides this“:** verblüffende Kartentatsachen als gezeigte Route, 3 Folgen mit Erzählung und Terminen ebenfalls in shorts/stimme/plan.json.
 - Alle Fakten vor dem Bauen auf einer geöffneten guten Quelle prüfen.
+- **Gebaut am 2.1.2027:** alle 9 Erklärvideos und die 3 Duelle, Werkzeug und Anleitung: werkzeuge/erklaer/LIESMICH.md. Feste Stimmen: History Royale `bm_george`, Guessland `af_heart`, Map Lies `am_puck`. Nach dem Sprechen immer gegenhören (`hoer.py`): Kokoro liest Jahreszahlen sonst als Tausender („one thousand five hundred …“) und „lives“ falsch; die Korrekturen stehen in `stimme.py`.
 - **Nicht dabei:** Block Hits (dort läuft der Originalsong) und GOAT Vault (fester Kanal-Song, keine auswertbaren Zahlen). Klappt der Test, GOAT Vault neu überlegen.
 
 ## Sportkanal „GOAT Vault" (seit 23.12.2026, früher „The Streets Will Never Forget")

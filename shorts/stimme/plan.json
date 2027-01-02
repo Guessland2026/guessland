@@ -7,11 +7,11 @@
    "name": "zehn_tage",
    "title": "These 10 days NEVER happened 📅 #shorts",
    "hook": "Ten days in history never happened.",
-   "erzaehlung": "Ten days in history never happened. In Rome, people went to bed on October 4, 1582. They woke up on October 15. Nobody had overslept. The old calendar was a tiny bit too long, and after centuries it had drifted ten days away from the Sun. So Pope Gregory the Thirteenth simply deleted ten days. But not every country agreed. Cross a border, and you could travel ten days back in time.",
+   "erzaehlung": "Ten days in history never happened. In Rome, people went to bed on October 4, 1582. They woke up on October 15. Nobody had overslept. The old calendar was a tiny bit too long. Over the centuries, it drifted ten days. So Pope Gregory the Thirteenth deleted ten days. But not every country agreed. Cross a border, and you went ten days back in time. So what happened in Rome, on October 10? Nothing.",
    "szenen": "Kalenderblätter 5 bis 14 reißen ab; Schlafender wacht auf; Sonne und Kalender laufen auseinander; Stempel; Karte mit zwei Daten an einer Grenze. Ende führt zurück zum Kalender.",
    "quellen": [
-    "https://blog.oup.com/2011/10/gregorian-calendar/",
-    "https://encyclopediavirginia.org/entries/the-gregorian-calendar/"
+    "https://www.habsburger.net/en/chapter/counting-days-afresh",
+    "https://atlasobscura.com/articles/when-the-pope-made-10-days-disappear"
    ],
    "status": "gebaut",
    "datei": "shorts/stimme/zehn_tage.mp4"
@@ -22,11 +22,11 @@
    "name": "namibia_arm",
    "title": "Why does this country have an ARM? 🤔 #shorts",
    "hook": "Why does this country have an arm?",
-   "erzaehlung": "Why does this country have an arm? This is Namibia, and that strip is about 450 kilometers long. In 1890, it was a German colony, and Germany wanted a river route to the other side of Africa. So it made a deal with Britain and got this strip, all the way to the Zambezi. One problem. Just downstream is this: Victoria Falls, one of the biggest waterfalls on Earth. The ships never came. The arm is still there.",
+   "erzaehlung": "Why does this country have an arm? This is Namibia. And that strip is about 450 kilometers long. In 1890, it was a German colony. And Germany wanted a river route to the other side of Africa. So it made a deal with Britain, and got this strip. All the way to the Zambezi River. Ships go in here, and come out in the Indian Ocean. Right? One problem. Just downstream is this. Victoria Falls. The river route never worked. But the arm is still there.",
    "szenen": "Umriss ohne Namen, der Streifen leuchtet; Land füllt sich mit Flagge; geplante Route als Linie nach Osten; Schiff fährt los und stoppt am Wasserfall; zurück zum Umriss. Sachlich bleiben, keine Wertung.",
    "quellen": [
-    "https://en.wikipedia.org/wiki/Caprivi_Strip",
-    "https://www.amusingplanet.com/2020/04/the-caprivi-strip.html"
+    "https://www.amusingplanet.com/2020/04/the-caprivi-strip.html",
+    "https://www.thenewhumanitarian.org/news/1999/03/31/caprivi-irin-background-report-caprivi-strip"
    ],
    "status": "gebaut",
    "datei": "shorts/stimme/namibia_arm.mp4"
@@ -37,12 +37,11 @@
    "name": "tanzplage",
    "title": "In 1518, a city could NOT stop dancing 💃 #shorts",
    "hook": "In 1518, a city could not stop dancing.",
-   "erzaehlung": "In 1518, a city could not stop dancing. It began in Strasbourg, with one woman in the street. No music. She just danced, for days. Then dozens joined her. Some reports say up to four hundred. The city had an idea: let them dance it out. They built a stage and hired musicians. It got worse. Weeks later, it stopped. And the reason? Historians still argue about it.",
+   "erzaehlung": "In 1518, a city could not stop dancing. It began in Strasbourg, with one woman in the street. No music. She just danced. For days. Then dozens joined her. Some reports say, up to four hundred. The city had an idea. Let them dance it out. They built a stage, and hired a band. It got worse. Weeks later, it stopped. And the reason? Historians still argue about it.",
    "szenen": "Eine Figur tanzt allein in der Gasse; Zähler wächst; Bühne und Musiker; Menge wird größer; leere Gasse. Todesfälle nicht ausschmücken, weil Historiker über sie streiten.",
    "quellen": [
-    "https://en.wikipedia.org/wiki/Dancing_plague_of_1518",
-    "https://publicdomainreview.org/essay/the-dancing-plague-of-1518/",
-    "https://www.popsci.com/science/dancing-plague-medieval-strasbourg/"
+    "https://www.history.com/articles/what-was-the-dancing-plague-of-1518",
+    "https://www.nationalgeographic.com/history/article/dancing-plague-of-1518-strasbourg-choreomania"
    ],
    "status": "gebaut",
    "datei": "shorts/stimme/tanzplage.mp4"
@@ -53,11 +52,12 @@
    "name": "kanada_linie",
    "title": "HALF of Canada lives below this line 🇨🇦 #shorts",
    "hook": "Half of Canada lives below this line.",
-   "erzaehlung": "Half of Canada lives below this line. Look how much country is left above it. The famous straight border is up here, and most Canadians live south of it. Around half live in one narrow strip, from Windsor to Quebec City. Why there? Good soil, milder weather near the Great Lakes, and the Saint Lawrence River. So where is the rest of Canada? Mostly forest, rock, ice and a lot of space.",
+   "erzaehlung": "Half of Canada lives below this line. Look how much country is left above it. The famous straight border is up here. And most Canadians live south of it. About half live in one narrow strip. From Windsor, to Quebec City. Why there? The Great Lakes, good farmland, and a river that leads to the sea. And the rest of Canada? Mostly forest, rock, ice, and a lot of space. All of that, for the other half.",
    "szenen": "Karte von ganz Kanada, Linie fährt von Norden nach Süden und stoppt überraschend tief (rund 45,7 Grad); Lichtpunkte für Menschen; 49. Breitengrad; Korridor leuchtet.",
    "quellen": [
     "https://brilliantmaps.com/half-canada/",
-    "https://en.wikipedia.org/wiki/Quebec_City%E2%80%93Windsor_Corridor"
+    "https://www.voronoiapp.com/demographics/The-Southern-Concentration-of-Canadas-Population-8482",
+    "https://thecanadianencyclopedia.ca/en/article/quebec-city-windsor-corridor"
    ],
    "status": "gebaut",
    "datei": "shorts/stimme/kanada_linie.mp4"
@@ -68,11 +68,12 @@
    "name": "vasa",
    "title": "The ship that sank before it left the harbour 🚢 #shorts",
    "hook": "This warship sank before it left the harbour.",
-   "erzaehlung": "This warship sank before it left the harbour. Stockholm, 1628. The Vasa was the pride of Sweden, with two decks of heavy bronze guns. Crowds came to watch her first trip. A light wind hit the sails. She leaned over. Water poured in through the open gun ports. She had sailed about thirteen hundred meters. Too narrow, too top-heavy. 333 years later, they pulled her up, and you can still visit her today.",
+   "erzaehlung": "This warship sank before it left the harbour. Stockholm, 1628. The Vasa, the pride of Sweden. 64 bronze guns. Thousands came to watch her very first trip. Then, a gust of wind. She leaned over. And water poured in, through the open gun ports. She had sailed about thirteen hundred meters. Too narrow. And far too heavy on top. 333 years later, they pulled her up. And you can still visit her today.",
    "szenen": "Schiff legt ab, Zuschauer jubeln; Meterzähler bis 1300; Neigung, Wasser in den Luken; Querschnitt zeigt zu viel Gewicht oben; Hebung 1961.",
    "quellen": [
-    "https://www.vasamuseet.se/en/vasa-history/disaster",
-    "https://www.vasamuseet.se/en/visit/exhibitions/brickwrecks/brickwrecks-english-text/vasa/first-the-worst"
+    "https://www.vasamuseet.se/en/explore/vasa-history/timeline",
+    "https://www.vrak.se/en/explore/dive-deep-among-the-wrecks/1600-talet/1628-vasa",
+    "https://www.usni.org/magazines/naval-history/2010/april/museum-report"
    ],
    "status": "gebaut",
    "datei": "shorts/stimme/vasa.mp4"
@@ -83,12 +84,11 @@
    "name": "aegypten_leer",
    "title": "97% of Egypt lives on THIS tiny strip 🇪🇬 #shorts",
    "hook": "Almost everyone in Egypt lives right here.",
-   "erzaehlung": "Almost everyone in Egypt lives right here. About 95 percent of the people, squeezed along one river and its delta. That is only around five percent of the land. Everything else is mostly desert. At night, you can see it from space: a glowing flower in the dark. Turn off the river, and the map goes black. One river carries a whole country.",
+   "erzaehlung": "Almost everyone in Egypt lives right here. About 97 percent of the people, along one river and its delta. That is less than five percent of the land. Everything else is mostly desert. At night, you can see it from space. A glowing flower in the dark. Turn off the river... and the map goes black. One river carries a whole country.",
    "szenen": "Ägypten bei Nacht, Nil leuchtet wie eine Blume; 95-Prozent-Zähler gegen 5-Prozent-Fläche; Lichter gehen aus und wieder an.",
    "quellen": [
-    "https://www.cia.gov/the-world-factbook/about/archives/2022/countries/egypt",
-    "https://science.nasa.gov/earth/earth-observatory/the-nile-deltas-disappearing-farmland-149183/",
-    "https://artsandculture.google.com/asset/city-lights-illuminate-the-nile/PwEiB8ii8fHvEA"
+    "https://science.nasa.gov/earth/earth-observatory/city-lights-illuminate-the-nile-79807/",
+    "https://eol.jsc.nasa.gov/Collections/EarthObservatory/articles/NileRiverDeltaNight.htm"
    ],
    "status": "gebaut",
    "datei": "shorts/stimme/aegypten_leer.mp4"
@@ -99,7 +99,7 @@
    "name": "detroit_sueden",
    "title": "Drive SOUTH from the USA... and land in Canada?! 🤯 #shorts",
    "hook": "Go south from here, and you reach Canada.",
-   "erzaehlung": "Go south from here, and you reach Canada. No, that is not a mistake. This is Detroit. Canada is supposed to be up there, right? But watch the border. It bends, follows the river, and slips underneath the city. So straight south across the water is Windsor, Canada. Your head draws a straight line. The real border never did.",
+   "erzaehlung": "Go south from here, and you reach Canada. No, that is not a mistake. This is Detroit. Canada is supposed to be up there, right? But watch the border. It bends, follows the river, and slips underneath the city. So straight south, across the water, is Windsor. In Canada. Your head draws a straight line. The real border never did.",
    "szenen": "Auto startet, Kompass zeigt nach Süden; Zuschauer erwartet Ohio; Grenze zeichnet sich als leuchtende Linie um Detroit; Ankunft in Windsor; Karte zoomt heraus.",
    "quellen": [
     "https://www.kottke.org/18/07/the-geography-of-the-us-is-weirder-than-you-think",
@@ -114,11 +114,11 @@
    "name": "maine_afrika",
    "title": "Which US state is closest to AFRICA? Not Florida 🌍 #shorts",
    "hook": "Which US state is closest to Africa?",
-   "erzaehlung": "Which US state is closest to Africa? Florida? Nope. North Carolina? Closer, but no. Pick one now. The answer is all the way up here: Maine. From its eastern tip to Morocco, it is about 5,076 kilometers. Florida is more than a thousand kilometers farther away. Why does it feel wrong? Because the coast does not run straight down. It leans far out to the east.",
+   "erzaehlung": "Which US state is closest to Africa? Florida? Nope. North Carolina? Closer, but no. Pick one. Now. The answer is all the way up here. Maine. From its eastern tip to Morocco, it is about 5,076 kilometers. Florida is more than a thousand kilometers farther away. Why does it feel wrong? Because the coast does not run straight down. It leans far out to the east.",
    "szenen": "Florida leuchtet und fällt weg, dann North Carolina; 4 Sekunden Ratezeit; Linie von Maine nach Marokko mit Kilometerzähler; Küste kippt sichtbar nach Osten.",
    "quellen": [
     "https://www.sciencealert.com/which-us-state-is-closest-to-africa",
-    "Großkreis selbst gerechnet: Maine 5.077 km, Hatteras 6.005 km, Florida (Palm Beach) rund 6.570 km"
+    "https://blogs.sas.com/content/graphicallyspeaking/2021/05/20/myth-busting-maine-is-closest-us-state-to-africa/"
    ],
    "status": "gebaut",
    "datei": "shorts/stimme/maine_afrika.mp4"
@@ -128,12 +128,12 @@
    "publish_at": "2027-01-12T20:00:00+01:00",
    "name": "reno_la",
    "title": "This DESERT city is farther west than Los Angeles 🏜️ #shorts",
-   "hook": "Los Angeles is on the west coast. This desert city is farther west.",
-   "erzaehlung": "Los Angeles is on the west coast. This desert city is farther west. It is Reno, in Nevada. You have to cross California's mountains to get there, so it has to be east, right? Now draw a line straight up from Los Angeles. Reno is on the left. California does not stand up straight. It leans, like a slice of pizza sliding off a plate.",
+   "hook": "Los Angeles is on the west coast.",
+   "erzaehlung": "Los Angeles is on the west coast. This desert city is farther west. It is Reno, in Nevada. From the coast, you have to cross the mountains to get there. So it has to be east, right? Now draw a line, straight up from Los Angeles. Reno is on the left. California does not stand up straight. It leans, like a slice of pizza, sliding off a plate. So next time, don't trust the map in your head.",
    "szenen": "LA am Meer, Reno in der Wüste; Ratezeit A oder B; senkrechte Linie fährt von LA hoch; Reno liegt links; Kalifornien wird als schräge Form hervorgehoben.",
    "quellen": [
-    "https://interestingfacts.com/?p=630",
-    "eigene Koordinaten: Los Angeles 118,24 W, Reno 119,81 W"
+    "https://www.atlasobscura.com/articles/map-surprises-location-mistakes",
+    "https://www.almanac.com/gps-unplugged-map-fun-facts"
    ],
    "status": "gebaut",
    "datei": "shorts/stimme/reno_la.mp4"
@@ -143,30 +143,43 @@
    "publish_at": "2027-01-08T20:00:00+01:00",
    "name": "duell_elfmeter",
    "title": "Can Julius Caesar save THIS penalty? ⚽ #shorts",
-   "hook": "",
+   "hook": "Can Julius Caesar save this penalty?",
    "status": "gebaut",
    "art": "Sinnloses Duell",
-   "datei": "shorts/stimme/duell_elfmeter.mp4"
+   "datei": "shorts/stimme/duell_elfmeter.mp4",
+   "erzaehlung": "Can Julius Caesar save this penalty? Round one. He orders the ball to stop. It stops. Round two. The striker is now a catapult. Round three. Caesar does what Romans do. He builds a wall. Saved! And then the wall falls over. Goal. Winner. The catapult. It has no idea."
   },
   {
    "kanal": "historyroyale",
    "publish_at": "2027-01-06T20:00:00+01:00",
    "name": "duell_hasen",
    "title": "Can Napoleon defend 3,000 rabbits? 🐇 #shorts",
-   "hook": "",
+   "hook": "Can Napoleon defend three thousand rabbits?",
    "status": "gebaut",
    "art": "Sinnloses Duell",
-   "datei": "shorts/stimme/duell_hasen.mp4"
+   "datei": "shorts/stimme/duell_hasen.mp4",
+   "erzaehlung": "Can Napoleon defend three thousand rabbits? Round one. One rabbit. Napoleon is confident. Round two. Three hundred rabbits. Round three. All of them. He calls the cavalry. The cavalry is also rabbits. Winner. This one. And the strange part? One old memoir says it really happened.",
+   "quellen": [
+    "https://www.mentalfloss.com/article/51364/time-napoleon-was-attacked-rabbits",
+    "https://justhistoryposts.com/2023/01/27/a-brief-moment-of-history-when-napoleon-took-on-rabbits/"
+   ]
   },
   {
    "kanal": "historyroyale",
    "publish_at": "2027-01-11T20:00:00+01:00",
    "name": "duell_kasse",
    "title": "Can Genghis Khan beat a self-checkout? 🛒 #shorts",
-   "hook": "",
+   "hook": "Can Genghis Khan beat a self-checkout?",
    "status": "gebaut",
    "art": "Sinnloses Duell",
-   "datei": "shorts/stimme/duell_kasse.mp4"
+   "datei": "shorts/stimme/duell_kasse.mp4",
+   "erzaehlung": "Can Genghis Khan beat a self-checkout? He has conquered an empire. Now, he needs milk. Round one. Unexpected item in the bagging area. It is his horse. Round two. He demands surrender. Do you have a loyalty card? Round three. He brings the whole army. Please wait for assistance. They have been waiting since Tuesday. Winner. The machine."
   }
- ]
+ ],
+ "stimmen": {
+  "historyroyale": "bm_george",
+  "guessland": "af_heart",
+  "maplies": "am_puck"
+ },
+ "werkzeug": "shorts/werkzeuge/erklaer/LIESMICH.md"
 }
