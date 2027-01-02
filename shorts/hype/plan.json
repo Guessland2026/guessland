@@ -1,5 +1,5 @@
 {
- "hinweis": "Hype-Videos, Regeln in shorts/PLAN.md „Hype-Videos mit beliebtem Song“. 2 pro Tag und Kanal. Adrian lädt am Handy mit Song privat hoch, Titel „Hype <nr>“. status: offen, gebaut, geplant. Ab Nummer 21: Langfassungen (50 bis 57 Sekunden), 21 bis 36 ersetzen 1 bis 16. status „ersetzt“: nie hochladen oder einplanen. Neue eigene Videos ab Nummer 37.",
+ "hinweis": "Hype-Videos, Regeln in shorts/PLAN.md „Hype-Videos mit beliebtem Song“. 2 pro Tag und Kanal. Adrian lädt am Handy mit Song privat hoch, Titel „Hype <nr>“. status: offen, gebaut, geplant. Ab Nummer 21: Langfassungen (50 bis 57 Sekunden), 21 bis 36 ersetzen 1 bis 16. status „ersetzt“: nie hochladen oder einplanen. Neue eigene Videos ab Nummer 37. PLUTO-REIHE (Feld reihe „pluto“, ab Nr. 41, nur GravityCheck3D): 3 pro Tag ZUSÄTZLICH zu den 2 anderen Hype-Videos, die Grenze von 2 pro Tag gilt für sie nicht. Plätze slots.pluto. Nächste freie Nummer: 47 (37 bis 40 frei lassen).",
  "slots": {
   "guessland": [
    "14:00",
@@ -16,6 +16,11 @@
   "gravity": [
    "15:00",
    "21:30"
+  ],
+  "pluto": [
+   "12:00",
+   "18:30",
+   "22:30"
   ]
  },
  "artifact": "09b22b91-58a0-467f-9c31-66e4c81c93f0",
@@ -733,6 +738,156 @@
    "status": "offen",
    "video": "",
    "kurzfassung": 16
+  },
+  {
+   "nr": 41,
+   "kanal": "gravity",
+   "reihe": "pluto",
+   "publish_at": "2027-01-03T12:00:00+01:00",
+   "song": "Voyage Voyage (Electro Edit)",
+   "start": "0:00",
+   "titel": "I'm so far out on Pluto that Manuel Neuer is guarding my fridge 🧤 #shorts",
+   "beschreibung": "Which legend would you want guarding your fridge? 👇\n\nDid you spot Gary the goose?\nOriginal 3D animation, AI voice. Just for fun, not real.",
+   "tags": [
+    "gravitycheck3d",
+    "pluto",
+    "funny animation",
+    "3d animation",
+    "sports legends",
+    "random",
+    "manuel neuer",
+    "lewis hamilton",
+    "simone biles",
+    "cristiano ronaldo"
+   ],
+   "datei": "",
+   "status": "offen",
+   "video": ""
+  },
+  {
+   "nr": 42,
+   "kanal": "gravity",
+   "reihe": "pluto",
+   "publish_at": "2027-01-03T18:30:00+01:00",
+   "song": "Voyage Voyage (Electro Edit)",
+   "start": "0:00",
+   "titel": "I'm so far out on Pluto that Mike Tyson is fighting the ocean 🌊 #shorts",
+   "beschreibung": "Who wins: Mike Tyson or the ocean? 👇\n\nDid you spot Gary the goose?\nOriginal 3D animation, AI voice. Just for fun, not real.",
+   "tags": [
+    "gravitycheck3d",
+    "pluto",
+    "funny animation",
+    "3d animation",
+    "sports legends",
+    "random",
+    "mike tyson",
+    "tiger woods",
+    "serena williams",
+    "tony hawk"
+   ],
+   "datei": "",
+   "status": "offen",
+   "video": ""
+  },
+  {
+   "nr": 43,
+   "kanal": "gravity",
+   "reihe": "pluto",
+   "publish_at": "2027-01-03T22:30:00+01:00",
+   "song": "Voyage Voyage (Electro Edit)",
+   "start": "0:00",
+   "titel": "I'm so far out on Pluto that Shaq sits in front of me in class 🏫 #shorts",
+   "beschreibung": "Who would you want to sit next to in class? 👇\n\nDid you spot Gary the goose?\nOriginal 3D animation, AI voice. Just for fun, not real.",
+   "tags": [
+    "gravitycheck3d",
+    "pluto",
+    "funny animation",
+    "3d animation",
+    "sports legends",
+    "random",
+    "shaq",
+    "usain bolt",
+    "wayne gretzky",
+    "michael schumacher"
+   ],
+   "datei": "",
+   "status": "offen",
+   "video": ""
+  },
+  {
+   "nr": 44,
+   "kanal": "gravity",
+   "reihe": "pluto",
+   "publish_at": "2027-01-04T12:00:00+01:00",
+   "song": "Voyage Voyage (Electro Edit)",
+   "start": "0:00",
+   "titel": "I'm so far out on Pluto that LeBron James dunked my printer 🖨️ #shorts",
+   "beschreibung": "What should LeBron dunk next? 👇\n\nDid you spot Gary the goose?\nOriginal 3D animation, AI voice. Just for fun, not real.",
+   "tags": [
+    "gravitycheck3d",
+    "pluto",
+    "funny animation",
+    "3d animation",
+    "sports legends",
+    "random",
+    "lebron james",
+    "steph curry",
+    "phil taylor",
+    "tiger woods"
+   ],
+   "datei": "",
+   "status": "offen",
+   "video": ""
+  },
+  {
+   "nr": 45,
+   "kanal": "gravity",
+   "reihe": "pluto",
+   "publish_at": "2027-01-04T18:30:00+01:00",
+   "song": "Voyage Voyage (Electro Edit)",
+   "start": "0:00",
+   "titel": "I'm so far out on Pluto that Manuel Neuer caught the bouquet 💐 #shorts",
+   "beschreibung": "Would you invite Gary to your wedding? 👇\n\nDid you spot Gary the goose?\nOriginal 3D animation, AI voice. Just for fun, not real.",
+   "tags": [
+    "gravitycheck3d",
+    "pluto",
+    "funny animation",
+    "3d animation",
+    "sports legends",
+    "random",
+    "manuel neuer",
+    "roger federer",
+    "lionel messi",
+    "wedding"
+   ],
+   "datei": "",
+   "status": "offen",
+   "video": ""
+  },
+  {
+   "nr": 46,
+   "kanal": "gravity",
+   "reihe": "pluto",
+   "publish_at": "2027-01-04T22:30:00+01:00",
+   "song": "Voyage Voyage (Electro Edit)",
+   "start": "0:00",
+   "titel": "I'm so far out on Pluto that Simone Biles jumped out of my toaster 🍞 #shorts",
+   "beschreibung": "What would jump out of your toaster? 👇\n\nDid you spot Gary the goose?\nOriginal 3D animation, AI voice. Just for fun, not real.",
+   "tags": [
+    "gravitycheck3d",
+    "pluto",
+    "funny animation",
+    "3d animation",
+    "sports legends",
+    "random",
+    "simone biles",
+    "muhammad ali",
+    "tom brady",
+    "magnus carlsen"
+   ],
+   "datei": "",
+   "status": "offen",
+   "video": ""
   }
  ]
 }
