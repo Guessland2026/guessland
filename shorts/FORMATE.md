@@ -83,6 +83,27 @@ Gemessene Wiedergabe: „fit inside Africa“ 107 %, „Your world map is lying�
 ## Einfach gegen aufwendig
 Wöchentliche Prüfung für Guessland (Vermutung von Adrian: aufwendige Videos laufen schwächer). Beim Neuschreiben dieser Datei behalten.
 
+**Stand 02.01.2027, 9:05 Uhr Wien: erstes klares Urteil** (öffentliche Videos ab 48 Stunden, ohne doppelte Uploads)
+
+| Gruppe | Videos | Median Aufrufe | Angesehen (Median) | Abos | Urteil |
+|---|---|---|---|---|---|
+| A einfach | 55 | 1.041 (gleich alt wie B, 7 Videos: 987) | 67 % (gleich alt: 64 %) | 32 | Vergleichswert |
+| B Relief-Karten-Quiz (gl3) | 12 | 1.767 | 84 % | 11 | **klar besser** (rund 1,8-fach) |
+| C „What if“ | 4 | 82 (187, 132, 31, 22) | 34 % (nur 1 Video mit über 50 ausgewerteten Aufrufen) | 0 | **klar schwächer**, seit 30.12. pausiert |
+| D Sprecher-Reels | 12 | 47 | 60 % (5 Videos) | 1 | **klar schwächer**, seit 30.12. nur sonntags |
+
+- **Hatte Adrian recht?** Bei „What if“ und Sprecher-Reels ja, beim aufwendigen Karten-Quiz nein. Es zählt wohl eher die Aufgabe (sofort mitsuchen) als der Aufwand.
+- **Fairer Vergleich:** Nur 7 einfache Videos sind gleich alt, darunter 3 schwache „One touch“. Ohne diese liegt A bei 1.012, B bleibt rund 75 % vorn.
+- **Innerhalb von B:** fehlendes Land 2.490 (88 %), Zoom 1.640 (83 %), Größe 1.078 (79 %), je 4 Videos. Der Vorsprung kommt also von den Suchrätseln. Beim Größenvergleich bringt der neue Look keinen Vorteil (einfache Fassungen: 2.590 und 1.332, aber älter).
+- **Innerhalb von A:** falsche Flagge 1.294 (92 %, 3 Videos), Arena 1.175 (75 %, 11), Landkampf 1.062 (59 %, 6), Hindernislauf 1.053 (65 %, 7), Emoji 958 (71 %, 6), One touch 476 (3), Ball 291 (5), Weihnachten 111 (3).
+- **Uhrzeit und Feiertage:** B hatte 18:00 Uhr öfter mit dem fehlenden Land, darum lassen sich Uhrzeit und Format nicht trennen. A lag aber auch um 0:00 und 6:00 nur bei rund 1.000. Die schwachen Weihnachtsfragen zählen bei „gleich alt“ nicht mit, B lief ganz zwischen den Feiertagen.
+- **Titel:** Ereignis („One country vanished“ 3.703) und Ansage („level 3 is brutal“ 2.815) vor der reinen Frage (2.087).
+- **Unter 48 Stunden, nicht gewertet:** falsche Flagge 2.402, fehlendes Land 2.111, Größe „TWICE as big“ 1.577.
+- **Geändert:** 4 neue Suchrätsel (2-mal fehlendes Land, 1-mal Zoom, 1-mal falsche Flagge) auf die freien Plätze am 17. und 18.1. Einzige Änderung am Bild: Beim fehlenden Land steht ab m17 „One country VANISHED“ statt der Frage. Keine Termine verschoben. Die schwachen Formate waren schon pausiert.
+- **Nächster Lauf prüft:** Hauptstadt (k) und „Whose flag“ (f) aus v4 sind noch ohne Zahlen. Liegen sie unter dem Schnitt, durch Suchrätsel ersetzen.
+
+### Frühere Stände
+
 **Stand 26.12.2026, 9:00 Uhr Wien** (öffentliche Videos ab 48 Stunden)
 
 | Gruppe | Videos | Median Aufrufe | Angesehen (Median) | Abos | Urteil |
