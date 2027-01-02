@@ -6,7 +6,7 @@ const kind_=(i,o)=>leute(i,{laune:.6,...o});
 // er prostet im Vordergrund zu
 const prost=(s,F,x0=-.62,ry=.62)=>{const x=F(ich({laune:.5})),e=W.weinglas(0xb8283a);return(u,p,t)=>{hier(x,x0,.55,ry);P.steh(x,t);const y=ez(cl(p*3.2));halte(x,'L',e,[.30,lerp(.70,1.02,y)+.015*Math.sin(t*4),.46],[.9,-.4,0]);e.scale.setScalar(1.7);e.position.y+=.13;e.position.z+=.09;x.greif('R',[-.24,.08,.30],[-.9,-.2,-.3]);x.head.rotation.set(-.04,.02,.04*Math.sin(t*4));redet(x,t,.8)}};
 // Songzeit 1:02 bis 1:31
-film({sek:1,stimmung:'traurig',szenen:[
+film({sek:1,stimmung:'traurig',saenger:['kanye'],szenen:[
 // Er findet immer etwas, das nicht stimmt: Riesenlupe vor dem Auge
 [2.17,(s,c,F)=>{saal(s);const x=F(ich({laune:-.2})),f=F(sie());const l=W.riesenlupe(.185);lampe(s,0xffd8a8,9,[.7,2.5,2.2],5);return(u,p,t)=>{hier(f,.62,-1.45,-.35);P.steh(f,t);f.greif('L',[.05,.46,.34],[.9,-.4,0]);f.greif('R',[-.05,.52,.34],[-.9,-.4,0]);f.head.rotation.set(-.18,.25,.14);f.blick(0,.5,.1);hier(x,-.10,.10,.10);P.steh(x,t);x.b.rotation.x=.08;const y=lerp(.75,1.235,ez(cl(p*3.2)));halte(x,'R',l,[-.13,y-.36,.60],[-.9,-.4,0]);l.position.set(-.115,y+.015,.55);l.rotation.set(-.06,0,0);l.userData.auge(.9*Math.sin(t*4.2),.6*Math.sin(t*2.6));x.greif('L',[.32,.30,.42],[.9,-.4,0]);x.head.rotation.set(.04,.06*Math.sin(t*3),.05);redet(x,t);kam(c,p,t,[.25,1.95,4.2],[-.05,2.02,3.2],[0,1.95,0],[-.02,2.02,0])}}],
 // ... wieder: selbst am schiefen Bild und an ihrer Torte
